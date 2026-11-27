@@ -15,16 +15,11 @@ export const profile = {
   heroDescription:
     "From data security to solutions that fit your business needs, I match the approach to the problem, not the other way around.",
   statement:
-    "I'm an AI/ML engineer who helps growing and enterprise companies build solutions that actually work and automate repetitive work.",
+    "I'm an AI/ML Engineer helping growing and enterprise companies build practical AI solutions and automate repetitive work.",
   intro: [
     [
-      {
-        text: "From the data layer to final delivery, I build effective solutions tailored to what your business actually needs.",
-      },
-    ],
-    [
-      { text: "Outside work, I lead " },
-      { text: "TechFusion", href: "https://techfusion.id" },
+      { text: "I also lead" },
+      { text: "TechFusion", href: "https://www.instagram.com/techfusion.id" },
       {
         text: " (7k+ followers) and a coding club at ",
       },
@@ -33,7 +28,7 @@ export const profile = {
         href: "https://discord.gg/kaburajadulu",
       },
       {
-        text: " (26k+ members), create content everyday, and contribute to open source. Open to collaboration. ",
+        text: " (26k+ members), create content daily, and contribute to open source. Open to collaboration. ",
       },
       { text: "Get in touch", href: "mailto:why@wahyuikbal.com" },
     ],

@@ -4,7 +4,6 @@ import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import { fumadocsMdx } from 'fumadocs-mdx/vite';
 import { nitro } from 'nitro/vite';
-import { cloudflare } from "@cloudflare/vite-plugin";
 
 export default defineConfig({
   server: {
@@ -13,7 +12,6 @@ export default defineConfig({
   plugins: [
     fumadocsMdx(),
     tailwindcss(),
-    cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart({
       prerender: {
         enabled: true,
@@ -22,7 +20,7 @@ export default defineConfig({
     react(),
     // please see https://tanstack.com/start/latest/docs/framework/react/guide/hosting#nitro for guides on hosting
     nitro({
-      preset: 'vercel',
+      preset: 'cloudflare',
     }),
   ],
   resolve: {
