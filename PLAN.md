@@ -1,0 +1,5 @@
+- hero nya jadikan satu 
+- selected work nya 
+- og images
+- toggle theme kenapa opacity nya rendah bgt ya
+- samain brands hover dari brands ama company
