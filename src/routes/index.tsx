@@ -1,26 +1,132 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
-import { baseOptions } from '@/lib/layout.shared';
+import { createFileRoute } from "@tanstack/react-router";
+import { SectionHeading } from "@/components/blocks";
+import { BrandLink } from "@/components/brand-mark";
+import { ArticleList } from "@/components/section/article-list";
+import {
+  ContributionGraph,
+  FeaturedRepos,
+} from "@/components/section/contribution-graph";
+import { ExperienceFan } from "@/components/section/experience-fan";
+import { ProfileConnections } from "@/components/section/profile-connections";
+import { SuggestionBar } from "@/components/section/suggestion-bar";
+import { WorkCarousel } from "@/components/section/work-carousel";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { Component as HoverLink } from "@/components/ui/hover-link-animation";
+import {
+  currentCompany,
+  previousCompanies,
+  profile,
+  sections,
+} from "@/data/portfolio";
+import { loadHomeData } from "@/server/portfolio";
 
-export const Route = createFileRoute('/')({
-  component: Home,
+export const Route = createFileRoute("/")({
+  loader: () => loadHomeData(),
+  component: HomePage,
 });
 
-function Home() {
+function HomePage() {
+  const { articles, contributions, socialCounts } = Route.useLoaderData();
+
   return (
-    <HomeLayout {...baseOptions()}>
-      <div className="flex flex-col flex-1 justify-center px-4 py-8 text-center">
-        <h1 className="font-medium text-xl mb-4">Fumadocs on Tanstack Start.</h1>
-        <Link
-          to="/docs/$"
-          params={{
-            _splat: '',
-          }}
-          className="px-3 py-2 rounded-lg bg-fd-primary text-fd-primary-foreground font-medium text-sm mx-auto"
-        >
-          Open Docs
-        </Link>
-      </div>
-    </HomeLayout>
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+
+      <main className="flex-1">
+        <div className="page-width pt-10 sm:pt-14">
+          <section aria-label="Introduction" className="pb-6">
+            <div className="flex items-center gap-4">
+              <img
+                src={profile.avatar}
+                alt={profile.name}
+                width={32}
+                height={32}
+                className="size-8 shrink-0 rounded-xl object-cover ring-1 ring-border sm:size-12"
+              />
+              <div className="min-w-0">
+                <h1 className="font-heading text-lg tracking-normal text-foreground sm:text-xl">
+                  {profile.name}
+                </h1>
+                <p className="text-xs font-medium text-muted-foreground">
+                  {profile.role} · {profile.location}
+                </p>
+              </div>
+            </div>
+            <div className="mt-8 max-w-2xl space-y-7 leading-relaxed text-muted-foreground sm:mt-10">
+              <p className="text-xl font-semibold text-foreground">
+                {profile.statement}
+              </p>
+              {profile.intro.map((paragraph) => (
+                <p
+                  key={paragraph.map((part) => part.text).join("")}
+                  className="text-base"
+                >
+                  {paragraph.map((part) =>
+                    "href" in part ? (
+                      <HoverLink
+                        key={part.text}
+                        as="a"
+                        href={part.href}
+                        highlightColor="var(--background)"
+                        className="text-foreground"
+                      >
+                        {part.text}
+                      </HoverLink>
+                    ) : (
+                      <span key={part.text}>{part.text}</span>
+                    ),
+                  )}
+                </p>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-col gap-4 text-sm text-muted-foreground sm:mt-10 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                <span>{profile.currentLabel}</span>
+                <BrandLink brand={currentCompany} size="xs" />
+              </p>
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:max-w-[26rem] sm:justify-end">
+                <span>{profile.previousLabel}</span>
+                {previousCompanies.map((company) => (
+                  <BrandLink key={company.name} brand={company} size="xs" />
+                ))}
+              </p>
+            </div>
+          </section>
+
+          <hr className="mb-6 border-border" />
+
+          <ProfileConnections counts={socialCounts} />
+
+          <div className="mt-12 sm:mt-20">
+            <SectionHeading
+              title={sections.work.title}
+              badge={
+                <span className="rounded-full border border-border bg-paper-soft px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                  In progress
+                </span>
+              }
+            />
+
+            <WorkCarousel />
+
+            <div className="pt-16 pb-10 sm:pt-24 sm:pb-12">
+              <FeaturedRepos />
+              <ContributionGraph data={contributions} />
+            </div>
+          </div>
+
+          {/* Speaking spills wider than the page-width sections around it. */}
+          <div className="-mx-5 overflow-x-clip pt-16 pb-10 sm:-mx-8 sm:pt-24 sm:pb-12">
+            <ExperienceFan />
+          </div>
+
+          <ArticleList articles={articles} />
+
+          <SuggestionBar />
+        </div>
+      </main>
+
+      <SiteFooter />
+    </div>
   );
 }
