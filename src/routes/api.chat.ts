@@ -36,44 +36,29 @@ export const Route = createFileRoute("/api/chat")({
           return new Response("Chat is not configured", { status: 503 });
         }
 
-        const body = (await request.json()) as { text?: string };
+        const body = (await request.json()) as {
+          text?: string;
+          messages?: Array<{ role: string; content: string }>;
+        };
         const text = body.text?.trim();
         if (!text) return new Response("Missing text", { status: 400 });
 
+        const messages = body.messages ?? [];
         const result = streamText({
           model: openrouter.chat(
             process.env.OPENROUTER_MODEL ?? "anthropic/claude-sonnet-5.5",
           ),
           instructions: systemPrompt,
-          prompt: text,
+          messages: [
+            ...messages.map((m) => ({
+              role: m.role as "user" | "assistant",
+              content: m.content,
+            })),
+            { role: "user", content: text },
+          ],
         });
 
-        const encoder = new TextEncoder();
-        const stream = new ReadableStream({
-          async start(controller) {
-            try {
-              for await (const chunk of result.textStream) {
-                controller.enqueue(
-                  encoder.encode(
-                    `data: ${JSON.stringify({ type: "text-delta", text: chunk })}\n\n`,
-                  ),
-                );
-              }
-            } catch (error) {
-              controller.error(error);
-              return;
-            }
-            controller.close();
-          },
-        });
-
-        return new Response(stream, {
-          headers: {
-            "content-type": "text/event-stream; charset=utf-8",
-            "cache-control": "no-cache, no-transform",
-            connection: "keep-alive",
-          },
-        });
+        return result.toDataStreamResponse();
       },
     },
   },

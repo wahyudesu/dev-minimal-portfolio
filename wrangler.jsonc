@@ -1,10 +1,10 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "dev-portfolio",
-	// Set this to today's date
-	"compatibility_date": "2026-11-27",
-	"main": "@tanstack/react-start/server-entry",
-	"observability": {
-		"enabled": true,
-	},
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dev-portfolio",
+  // Set this to today's date
+  "compatibility_date": "2026-11-27",
+  "main": "@tanstack/react-start/server-entry",
+  "observability": {
+    "enabled": true
+  }
 }

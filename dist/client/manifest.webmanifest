@@ -1,0 +1,16 @@
+{
+  "name": "Wahyu Ikbal Maulana — AI/ML Engineer",
+  "short_name": "Wahyu Ikbal",
+  "description": "AI/ML engineer helping growing and enterprise companies build solutions that actually work.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

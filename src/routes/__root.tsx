@@ -9,6 +9,7 @@ import { NotFound } from "@/components/not-found";
 import { PortfolioShell } from "@/components/side-panels";
 import appCss from "@/styles/app.css?url";
 
+const siteUrl = "https://wahyuikbal.com";
 const description =
   "AI/ML engineer helping growing and enterprise companies build solutions that actually work — from data security to production. Leading TechFusion and a coding club at KaburAjaDulu, creating content, and contributing to open source.";
 
@@ -20,8 +21,26 @@ export const Route = createRootRoute({
       { title: "Wahyu Ikbal Maulana — AI/ML Engineer" },
       { name: "description", content: description },
       { name: "theme-color", content: "#ffffff" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: siteUrl },
+      { property: "og:title", content: "Wahyu Ikbal Maulana — AI/ML Engineer" },
+      { property: "og:description", content: description },
+      { property: "og:image", content: `${siteUrl}/og` },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:url", content: siteUrl },
+      {
+        name: "twitter:title",
+        content: "Wahyu Ikbal Maulana — AI/ML Engineer",
+      },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: `${siteUrl}/og` },
+      { name: "robots", content: "index, follow" },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+    ],
   }),
   component: RootComponent,
   notFoundComponent: NotFound,

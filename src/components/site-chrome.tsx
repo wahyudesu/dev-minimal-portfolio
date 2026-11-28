@@ -11,7 +11,7 @@ export function ThemeToggle() {
       title="Theme"
       description="Switch between light and dark mode."
     >
-      <AnimatedThemeToggler className="size-8 p-0 text-muted-foreground hover:bg-muted hover:text-foreground" />
+      <AnimatedThemeToggler className="size-8 p-0 text-foreground hover:bg-muted" />
     </HelpPopover>
   );
 }

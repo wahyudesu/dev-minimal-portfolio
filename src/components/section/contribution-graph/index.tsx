@@ -13,6 +13,7 @@ export function ContributionGraph({ data }: { data: CalendarDay[] | null }) {
       fullData={data ?? CONTRIBUTIONS}
       label="contributions"
       hue="var(--success)"
+      cell={16}
     />
   );
 }

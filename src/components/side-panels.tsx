@@ -17,6 +17,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useChat } from "@ai-sdk/react";
 import { Bubble, BubbleContent } from "@/components/ui/bubble";
 import { Button } from "@/components/ui/button";
 import { HelpPopover } from "@/components/ui/help-popover";
@@ -206,7 +207,7 @@ function Sidebar() {
         )}
       >
         <div className="flex h-full w-[min(26rem,100vw)] flex-col">
-          <div className="flex h-20 shrink-0 items-center justify-end border-b border-border px-3">
+          <div className="flex h-20 shrink-0 items-center justify-end px-3 sm:hidden">
             <Button
               variant="ghost"
               size="icon"
@@ -216,13 +217,36 @@ function Sidebar() {
               <X className="size-4" />
             </Button>
           </div>
-          <div className="flex-1 overflow-y-auto p-5">
+          <div className="flex-1 overflow-y-auto p-5 sm:p-6">
             {active === "game" && <GamePanel />}
             {active === "resume" && <ResumePanel />}
             {active === "chat" && <ChatPanel />}
           </div>
         </div>
       </aside>
+
+      <div
+        className="fixed inset-x-0 bottom-0 z-50 sm:hidden transform transition-transform duration-300 ease-in-out"
+        style={{ transform: open ? "translateY(0)" : "translateY(100%)" }}
+      >
+        <div className="bg-background border-t border-border shadow-xl rounded-t-2xl">
+          <div className="flex h-16 shrink-0 items-center justify-end px-3">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={close}
+              aria-label="Close panel"
+            >
+              <X className="size-4" />
+            </Button>
+          </div>
+          <div className="flex-1 overflow-y-auto p-5 pb-20">
+            {active === "game" && <GamePanel />}
+            {active === "resume" && <ResumePanel />}
+            {active === "chat" && <ChatPanel />}
+          </div>
+        </div>
+      </div>
     </>
   );
 }
@@ -340,173 +364,56 @@ type ChatMessage = {
   isStreaming?: boolean;
 };
 
-const TYPING_SPEED = 18;
-const THINKING_DELAY = 400;
-
-function typeText(
-  targetId: string,
-  fullText: string,
-  setMessages: React.Dispatch<React.SetStateAction<ChatMessage[]>>,
-): Promise<void> {
-  return new Promise((resolve) => {
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i < fullText.length) {
-        i++;
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === targetId ? { ...m, text: fullText.slice(0, i) } : m,
-          ),
-        );
-      } else {
-        clearInterval(interval);
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === targetId ? { ...m, isStreaming: false } : m,
-          ),
-        );
-        resolve();
-      }
-    }, TYPING_SPEED);
-  });
-}
-
 function ChatPanel() {
   const { chatKick, clearChatKick } = useSidebar();
-  const [messages, setMessages] = useState<ChatMessage[]>([
+  const [draft, setDraft] = useState("");
+  const [showSuggestions, setShowSuggestions] = useState(true);
+  const [initialMessages, setInitialMessages] = useState<ChatMessage[]>([
     {
       id: "greeting",
       from: "me",
       text: "Ask me something…",
     },
   ]);
-  const [draft, setDraft] = useState("");
-  const [showSuggestions, setShowSuggestions] = useState(true);
-  const [isReplying, setIsReplying] = useState(false);
-  const messagesRef = useRef<ChatMessage[]>(messages);
-  const idRef = useRef(1);
   const handledKickRef = useRef(0);
-  const abortRef = useRef<AbortController | null>(null);
 
-  const sendText = useCallback(async (raw: string) => {
-    const text = raw.trim();
-    if (!text) return;
-    setShowSuggestions(false);
-    setIsReplying(true);
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-
-    const userId = `user-${idRef.current++}`;
-    setMessages((prev) => [...prev, { id: userId, from: "you", text }]);
-    setDraft("");
-
-    await new Promise((r) => setTimeout(r, THINKING_DELAY));
-    if (controller.signal.aborted) return;
-
-    const regexReply = matchRegexReply(text);
-    const replyId = `reply-${idRef.current++}`;
-
-    if (regexReply) {
-      setMessages((prev) => [
-        ...prev,
-        { id: replyId, from: "me", text: "", isStreaming: true },
-      ]);
-      void typeText(replyId, regexReply, setMessages);
-      setIsReplying(false);
-      return;
-    }
-
-    setMessages((prev) => [
-      ...prev,
-      { id: replyId, from: "me", text: "", isStreaming: true },
-    ]);
-
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
-        signal: controller.signal,
+  const { messages, append, isLoading, stop, status } = useChat({
+    api: "/api/chat",
+    initialMessages: initialMessages.map((m) => ({
+      id: m.id,
+      role: m.from === "you" ? "user" : "assistant",
+      content: m.text,
+    })),
+    onFinish: () => {
+      setShowSuggestions(false);
+    },
+    onError: () => {
+      append({
+        role: "assistant",
+        content: "(connection issue — please try again)",
       });
+    },
+  });
 
-      if (!response.ok) {
-        throw new Error(`Chat request failed: ${response.status}`);
-      }
-
-      const reader = response.body?.getReader();
-      if (!reader) {
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === replyId
-              ? { ...m, isStreaming: false, text: "(no stream)" }
-              : m,
-          ),
-        );
-        setIsReplying(false);
-        return;
-      }
-
-      const decoder = new TextDecoder();
-      let accumulated = "";
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done || controller.signal.aborted) break;
-        const chunk = decoder.decode(value);
-        for (const line of chunk.split("\n")) {
-          const trimmed = line.trimStart();
-          if (trimmed.startsWith("data: ")) {
-            const jsonStr = trimmed.slice(6).trim();
-            if (!jsonStr) continue;
-            try {
-              const parsed = JSON.parse(jsonStr);
-              if (
-                (parsed.type === "text-delta" ||
-                  parsed.type === "text_delta") &&
-                typeof parsed.text === "string"
-              ) {
-                accumulated += parsed.text;
-                setMessages((prev) =>
-                  prev.map((m) =>
-                    m.id === replyId ? { ...m, text: accumulated } : m,
-                  ),
-                );
-              }
-            } catch {}
-          }
-        }
-      }
-    } catch (_err) {
-      if (controller.signal.aborted) return;
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.id === replyId
-            ? {
-                ...m,
-                isStreaming: false,
-                text: "(connection issue — please try again)",
-              }
-            : m,
-        ),
-      );
-    } finally {
-      setIsReplying(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    messagesRef.current = messages;
-  }, [messages]);
-
-  const sendRef = useRef(sendText);
-  sendRef.current = sendText;
+  const sendText = useCallback(
+    async (raw: string) => {
+      const text = raw.trim();
+      if (!text) return;
+      setShowSuggestions(false);
+      setDraft("");
+      await append({ role: "user", content: text });
+    },
+    [append],
+  );
 
   useEffect(() => {
     if (!chatKick || chatKick.id <= handledKickRef.current) return;
     handledKickRef.current = chatKick.id;
-    sendRef.current(chatKick.text);
+    sendText(chatKick.text);
     clearChatKick();
-  }, [chatKick, clearChatKick]);
+  }, [chatKick, clearChatKick, sendText]);
+
+  const displayMessages = messages.slice(1);
 
   return (
     <div className="flex h-full flex-col">
@@ -516,25 +423,26 @@ function ChatPanel() {
         <MessageScroller className="mt-4 min-h-0 flex-1">
           <MessageScrollerViewport className="pr-1">
             <MessageScrollerContent className="gap-4 px-1 py-1">
-              {messages.map((message) => (
+              {displayMessages.map((message) => (
                 <MessageScrollerItem
                   key={message.id}
                   messageId={message.id}
-                  scrollAnchor={message.from === "you"}
+                  scrollAnchor={message.role === "user"}
                 >
-                  <Message align={message.from === "you" ? "end" : "start"}>
+                  <Message align={message.role === "user" ? "end" : "start"}>
                     <MessageContent>
                       <Bubble
-                        align={message.from === "you" ? "end" : "start"}
-                        variant={message.from === "you" ? "default" : "muted"}
+                        align={message.role === "user" ? "end" : "start"}
+                        variant={message.role === "user" ? "default" : "muted"}
                       >
-                        <BubbleContent>{message.text}</BubbleContent>
-                        {message.isStreaming && (
-                          <span
-                            className="inline-block w-0.5 animate-pulse bg-current opacity-70"
-                            style={{ height: "1em" }}
-                          />
-                        )}
+                        <BubbleContent>{message.content}</BubbleContent>
+                        {status === "streaming" &&
+                          message.id === messages[messages.length - 1]?.id && (
+                            <span
+                              className="inline-block w-0.5 animate-pulse bg-current opacity-70"
+                              style={{ height: "1em" }}
+                            />
+                          )}
                       </Bubble>
                     </MessageContent>
                   </Message>
@@ -546,7 +454,7 @@ function ChatPanel() {
         </MessageScroller>
       </MessageScrollerProvider>
 
-      {isReplying && !showSuggestions && (
+      {isLoading && !showSuggestions && (
         <p className="mt-2 flex items-center gap-1.5 text-xs italic text-muted-foreground">
           <span className="flex gap-0.5">
             <span
@@ -565,7 +473,7 @@ function ChatPanel() {
         </p>
       )}
 
-      {showSuggestions && !isReplying && (
+      {showSuggestions && !isLoading && (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {suggestions.map((suggestion) => (
             <Button
@@ -607,7 +515,7 @@ function ChatPanel() {
             type="submit"
             size="icon-xs"
             aria-label="Send message"
-            disabled={!draft.trim() || isReplying}
+            disabled={!draft.trim() || isLoading}
           >
             <Send className="size-4" />
           </InputGroupButton>

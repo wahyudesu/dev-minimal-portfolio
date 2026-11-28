@@ -15,6 +15,8 @@ import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as WorkRouteRouteImport } from './routes/work/route'
 import { Route as ApiChatRouteImport } from './routes/api.chat'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
+import { Route as OgIndexRouteImport } from './routes/og/index'
+import { Route as OgSplatRouteImport } from './routes/og/$'
 import { Route as WorkIndexRouteImport } from './routes/work/index'
 import { Route as WorkSlugRouteImport } from './routes/work/$slug'
 import { Route as WorkChar123slugChar125DotmdRouteImport } from './routes/work/{$slug}[.]md'
@@ -50,6 +52,16 @@ const ApiSearchRoute = ApiSearchRouteImport.update({
   path: '/api/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OgIndexRoute = OgIndexRouteImport.update({
+  id: '/og/',
+  path: '/og/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OgSplatRoute = OgSplatRouteImport.update({
+  id: '/og/$',
+  path: '/og/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -79,8 +91,10 @@ export interface FileRoutesByFullPath {
   '/llms.txt': typeof LlmsDottxtRoute
   '/api/chat': typeof ApiChatRoute
   '/api/search': typeof ApiSearchRoute
+  '/og/$': typeof OgSplatRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/{$slug}.md': typeof WorkChar123slugChar125DotmdRoute
+  '/og/': typeof OgIndexRoute
   '/work/': typeof WorkIndexRoute
   '/og/work/$': typeof OgWorkSplatRoute
 }
@@ -90,8 +104,10 @@ export interface FileRoutesByTo {
   '/llms.txt': typeof LlmsDottxtRoute
   '/api/chat': typeof ApiChatRoute
   '/api/search': typeof ApiSearchRoute
+  '/og/$': typeof OgSplatRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/{$slug}.md': typeof WorkChar123slugChar125DotmdRoute
+  '/og': typeof OgIndexRoute
   '/work': typeof WorkIndexRoute
   '/og/work/$': typeof OgWorkSplatRoute
 }
@@ -103,8 +119,10 @@ export interface FileRoutesById {
   '/llms.txt': typeof LlmsDottxtRoute
   '/api/chat': typeof ApiChatRoute
   '/api/search': typeof ApiSearchRoute
+  '/og/$': typeof OgSplatRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/{$slug}.md': typeof WorkChar123slugChar125DotmdRoute
+  '/og/': typeof OgIndexRoute
   '/work/': typeof WorkIndexRoute
   '/og/work/$': typeof OgWorkSplatRoute
 }
@@ -117,8 +135,10 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/api/chat'
     | '/api/search'
+    | '/og/$'
     | '/work/$slug'
     | '/work/{$slug}.md'
+    | '/og/'
     | '/work/'
     | '/og/work/$'
   fileRoutesByTo: FileRoutesByTo
@@ -128,8 +148,10 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/api/chat'
     | '/api/search'
+    | '/og/$'
     | '/work/$slug'
     | '/work/{$slug}.md'
+    | '/og'
     | '/work'
     | '/og/work/$'
   id:
@@ -140,8 +162,10 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/api/chat'
     | '/api/search'
+    | '/og/$'
     | '/work/$slug'
     | '/work/{$slug}.md'
+    | '/og/'
     | '/work/'
     | '/og/work/$'
   fileRoutesById: FileRoutesById
@@ -153,6 +177,8 @@ export interface RootRouteChildren {
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiSearchRoute: typeof ApiSearchRoute
+  OgSplatRoute: typeof OgSplatRoute
+  OgIndexRoute: typeof OgIndexRoute
   OgWorkSplatRoute: typeof OgWorkSplatRoute
 }
 
@@ -198,6 +224,20 @@ declare module '@tanstack/react-router' {
       path: '/api/search'
       fullPath: '/api/search'
       preLoaderRoute: typeof ApiSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/og/': {
+      id: '/og/'
+      path: '/og'
+      fullPath: '/og/'
+      preLoaderRoute: typeof OgIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/og/$': {
+      id: '/og/$'
+      path: '/og/$'
+      fullPath: '/og/$'
+      preLoaderRoute: typeof OgSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/': {
@@ -254,6 +294,8 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsDottxtRoute: LlmsDottxtRoute,
   ApiChatRoute: ApiChatRoute,
   ApiSearchRoute: ApiSearchRoute,
+  OgSplatRoute: OgSplatRoute,
+  OgIndexRoute: OgIndexRoute,
   OgWorkSplatRoute: OgWorkSplatRoute,
 }
 export const routeTree = rootRouteImport

@@ -89,7 +89,7 @@ export const AnimatedThemeToggler = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.33 }}
           >
-            <Sun className="size-[18px]" strokeWidth={1.8} />
+            <Sun className="size-[18px] text-foreground" strokeWidth={1.8} />
           </motion.span>
         ) : (
           <motion.span
@@ -99,7 +99,7 @@ export const AnimatedThemeToggler = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.33 }}
           >
-            <Moon className="size-[18px]" strokeWidth={1.8} />
+            <Moon className="size-[18px] text-foreground" strokeWidth={1.8} />
           </motion.span>
         )}
       </AnimatePresence>
