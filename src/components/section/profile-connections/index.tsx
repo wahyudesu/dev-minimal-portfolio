@@ -84,7 +84,7 @@ export function ProfileConnections({ counts }: { counts: SocialCounts }) {
                 key={collaboration.name}
                 brand={collaboration}
                 size="xs"
-                className="gap-1 text-xs text-muted-foreground hover:text-foreground"
+                className="gap-1 text-xs text-muted-foreground"
               />
             ) : (
               <span

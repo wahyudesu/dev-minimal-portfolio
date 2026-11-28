@@ -53,9 +53,6 @@ function HomePage() {
               </div>
             </div>
             <div className="mt-8 max-w-2xl space-y-7 leading-relaxed text-muted-foreground sm:mt-10">
-              <p className="text-xl font-semibold text-foreground">
-                {profile.statement}
-              </p>
               {profile.intro.map((paragraph) => (
                 <p
                   key={paragraph.map((part) => part.text).join("")}

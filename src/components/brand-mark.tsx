@@ -30,7 +30,7 @@ export function BrandLink({
       target="_blank"
       rel="noreferrer"
       className={cn(
-        "inline-flex w-fit items-center gap-1.5 text-sm font-medium text-foreground transition-opacity hover:opacity-80",
+        "inline-flex w-fit items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:opacity-80",
         className,
       )}
     >

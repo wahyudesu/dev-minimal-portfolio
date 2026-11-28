@@ -1,0 +1,1 @@
+import{n as e}from"./Match-BzJNbuIh.js";import{n as t,t as n}from"./site-chrome-Cltdedgb.js";import{t as r}from"./jsx-runtime-LKYXHABd.js";var i=r();function a(){return(0,i.jsxs)(`div`,{className:`flex min-h-screen flex-col`,children:[(0,i.jsx)(t,{}),(0,i.jsx)(`main`,{className:`flex-1`,children:(0,i.jsx)(e,{})}),(0,i.jsx)(n,{})]})}export{a as component};

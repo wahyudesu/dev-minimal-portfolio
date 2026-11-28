@@ -18,7 +18,12 @@ export const profile = {
     "I'm an AI/ML Engineer helping growing and enterprise companies build practical AI solutions and automate repetitive work.",
   intro: [
     [
-      { text: "I also lead" },
+      {
+        text: "I'm an AI/ML Engineer helping growing and enterprise companies build practical AI solutions and automate repetitive work.",
+      },
+    ],
+    [
+      { text: "I also lead " },
       { text: "TechFusion", href: "https://www.instagram.com/techfusion.id" },
       {
         text: " (7k+ followers) and a coding club at ",
