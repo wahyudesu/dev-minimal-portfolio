@@ -311,84 +311,11 @@ export const quotes = [
   },
 ];
 
-export type WorkItem = {
-  slug: string;
-  title: string;
-  blurb: string;
-  /** Solid poster color; replaced by the MDX cover image later. */
-  color: string;
-  /** Placeholder tags until the owner picks the real ones. */
-  tags: string[];
-  /** Long-form story shown on the item's own page. */
-  body: string[];
-};
-
-export const workItems: WorkItem[] = [
-  {
-    slug: "website",
-    title: "Bisa Website",
-    blurb:
-      "Company profile and business websites — fast, responsive and easy to maintain. Coming soon.",
-    color: "#1d4ed8",
-    tags: ["Website", "Coming soon"],
-    // Placeholder narrative until the real story is written.
-    body: [
-      "More on this project is coming soon — the story, the constraints and what shipped.",
-    ],
-  },
-  {
-    slug: "fastapi-project-template",
-    title: "FastAPI Project Template",
-    blurb:
-      "A production-ready FastAPI starter — structured, tested and deploy-ready for AI and data services. Coming soon.",
-    color: "#0f766e",
-    tags: ["FastAPI", "Python", "Coming soon"],
-    // Placeholder narrative until the real story is written.
-    body: [
-      "More on this project is coming soon — the story, the constraints and what shipped.",
-    ],
-  },
-  {
-    slug: "database-report-automation",
-    title: "Database Report Automation",
-    blurb:
-      "Automated reporting pipelines that turn raw database queries into scheduled, shareable reports. Coming soon.",
-    color: "#b45309",
-    tags: ["Data Engineering", "Automation", "Coming soon"],
-    // Placeholder narrative until the real story is written.
-    body: [
-      "More on this project is coming soon — the story, the constraints and what shipped.",
-    ],
-  },
-  {
-    slug: "rag-chatbot-aktuaria",
-    title: "RAG Chatbot Aktuaria",
-    blurb:
-      "Retrieval-augmented chatbot for actuarial documents — ask questions, get grounded answers with sources. Coming soon.",
-    color: "#7c3aed",
-    tags: ["RAG", "AI", "Coming soon"],
-    // Placeholder narrative until the real story is written.
-    body: [
-      "More on this project is coming soon — the story, the constraints and what shipped.",
-    ],
-  },
-  {
-    slug: "tax-rag-chatbot",
-    title: "Tax RAG Chatbot",
-    blurb:
-      "Retrieval-augmented chatbot for tax regulations — grounded answers with citations from tax rules. Coming soon.",
-    color: "#be185d",
-    tags: ["RAG", "AI", "Coming soon"],
-    // Placeholder narrative until the real story is written.
-    body: [
-      "More on this project is coming soon — the story, the constraints and what shipped.",
-    ],
-  },
-];
-
 export type Talk = {
-  /** Event poster, served from /public/speaking. */
+  /** Event poster, served from /public/speaking (optimized -440/-660 webp variants). */
   image: string;
+  /** Responsive candidate list for the poster variants. */
+  srcSet: string;
   /** Width/height of the poster; sizes the speaking card. */
   aspect: number;
   title: string;
@@ -397,44 +324,57 @@ export type Talk = {
 
 export const talks: Talk[] = [
   {
-    image: "/speaking/sorcerer.jpg",
+    image: "/speaking/sorcerer-660.webp",
+    srcSet:
+      "/speaking/sorcerer-440.webp 440w, /speaking/sorcerer-660.webp 660w",
     aspect: 0.8,
     title: "Data Sorcerers — Sorcery Talks: Data Power Play, Web Scraping",
     href: "https://www.linkedin.com/posts/data-sorcerers_sorcery-talks-data-power-play-activity-7408702984945053698-iu_B",
   },
   {
-    image: "/speaking/dewatalks.jpg",
+    image: "/speaking/dewatalks-660.webp",
+    srcSet:
+      "/speaking/dewatalks-440.webp 440w, /speaking/dewatalks-660.webp 660w",
     aspect: 0.8,
     title: "Dewatalks — Building websites with AI",
     href: "https://www.instagram.com/p/DPgI0cUjh6d/",
   },
   {
-    image: "/speaking/artifisial.webp",
+    image: "/speaking/artifisial-660.webp",
+    srcSet:
+      "/speaking/artifisial-440.webp 440w, /speaking/artifisial-660.webp 660w",
     aspect: 0.8,
     title: "Artifisial — Community Meet Up #3: AI for Students",
     href: "https://www.instagram.com/p/DQ8Wrb_kZBj/",
   },
   {
-    image: "/speaking/jagoanhosting.webp",
+    image: "/speaking/jagoanhosting-660.webp",
+    srcSet:
+      "/speaking/jagoanhosting-440.webp 440w, /speaking/jagoanhosting-660.webp 660w",
     aspect: 0.8,
     title:
       "JagoanHosting — Tech Corner: AI Agent Harness, Basics to Production",
     href: "https://www.instagram.com/p/DfTmhWQgivp/",
   },
   {
-    image: "/speaking/fydemy.webp",
+    image: "/speaking/fydemy-660.webp",
+    srcSet: "/speaking/fydemy-440.webp 440w, /speaking/fydemy-660.webp 660w",
     aspect: 0.8,
     title: "Fydemy — SME Accelerator Hackathon Batch 2",
     href: "https://www.instagram.com/p/DYoGdGJyLmc/",
   },
   {
-    image: "/speaking/temanremote.jpg",
+    image: "/speaking/temanremote-660.webp",
+    srcSet:
+      "/speaking/temanremote-440.webp 440w, /speaking/temanremote-660.webp 660w",
     aspect: 1,
     title: "TemanRemote — Kerja Remote Jepang",
     href: "https://goakal.com/temanremote/japan",
   },
   {
-    image: "/speaking/gdgoc.pens.webp",
+    image: "/speaking/gdgoc.pens-660.webp",
+    srcSet:
+      "/speaking/gdgoc.pens-440.webp 440w, /speaking/gdgoc.pens-660.webp 660w",
     aspect: 0.8,
     title:
       "GDGoC PENS — Tech Talk 1: Learning Data Science During the Era of AI",

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(curl -sS --no-cache -L https://react.doctor/docs/rules/react-doctor/no-giant-component)",
+      "Shell(curl -sS --no-cache -L https://react.doctor/docs/rules/react-doctor/no-ref-current-in-render)",
+      "Shell(curl -sS --no-cache -L https://react.doctor/docs/rules/react-doctor/no-array-index-as-key)",
+      "Shell(SCRATCH=\"/tmp/commandcode-1000/-home-wahyudesu-Workspace-dev-portfolio/30027d43-a470-49d0-8166-ac677708c835/scratchpad\"; curl -s --max-time 150 \"https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Fwahyuikbal.com&strategy=mobile&category=performance&category=accessibility&category=best-practices&category=seo\" -o \"$SCRATCH/psi-mobile.json\"; echo \"mobile: $(wc -c < \"$SCRATCH/psi-mobile.json\") bytes\"; curl -s --max-time 150 \"https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Fwahyuikbal.com&strategy=desktop&category=performance&category=accessibility&category=best-practices&category=seo\" -o \"$SCRATCH/psi-desktop.json\"; echo \"desktop: $(wc -c < \"$SCRATCH/psi-desktop.json\") bytes\")",
+      "Shell(which google-chrome google-chrome-stable chromium chromium-browser chrome 2>/dev/null; ls /opt/google/chrome/chrome 2>/dev/null; echo \"---\"; node --version)",
+      "Shell(npx --yes lighthouse@12 https://wahyuikbal.com --output=json --output-path=/lh-mobile.json --only-categories=performance,accessibility,best-practices,seo --chrome-flags=--headless=new --no-sandbox --disable-gpu --quiet 2 >& 1)",
+      "Shell(curl -sL -H \"Cache-Control: no-cache\" -H \"Pragma: no-cache\" https://react.doctor/docs/rules/react-doctor/only-export-components)",
+      "Shell(curl -sL -H \"Cache-Control: no-cache\" -H \"Pragma: no-cache\" https://react.doctor/docs/rules/react-doctor/anchor-has-content)",
+      "Shell(curl -sL -H \"Cache-Control: no-cache\" -H \"Pragma: no-cache\" https://react.doctor/docs/rules/react-doctor/use-lazy-motion)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

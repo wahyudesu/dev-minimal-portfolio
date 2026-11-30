@@ -1,6 +1,8 @@
 import { llms, loader } from "fumadocs-core/source";
-import { defineDocs } from "fumadocs-mdx/macro";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
+import { pageSchema } from "fumadocs-core/source/schema";
+import { defineDocs } from "fumadocs-mdx/macro";
+import { z } from "zod";
 import { docsRoute } from "./shared";
 
 export const docs = defineDocs({
@@ -10,6 +12,13 @@ export const docs = defineDocs({
     postprocess: {
       includeProcessedMarkdown: true,
     },
+    schema: pageSchema.extend({
+      /** Every work entry names the company it was built for. */
+      company: z.string(),
+      /** Cover image path under /public, required for every entry. */
+      image: z.string(),
+      tags: z.array(z.string()).default([]),
+    }),
   },
 });
 

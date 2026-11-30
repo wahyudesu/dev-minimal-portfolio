@@ -1,10 +1,7 @@
 import { ArrowUpRight, Star } from "lucide-react";
-import {
-  type CalendarDay,
-  CalendarHeatmap,
-  CONTRIBUTIONS,
-} from "@/components/calendar-heatmap";
+import { CalendarHeatmap } from "@/components/calendar-heatmap";
 import { featuredRepos } from "@/data/portfolio";
+import { type CalendarDay, CONTRIBUTIONS } from "@/lib/heatmap";
 
 /** Contribution grid fed by real GitHub data, falling back to the sample series. */
 export function ContributionGraph({ data }: { data: CalendarDay[] | null }) {

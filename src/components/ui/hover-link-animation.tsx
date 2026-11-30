@@ -1,8 +1,10 @@
 import {
-  motion,
+  domAnimation,
+  LazyMotion,
   useReducedMotion,
   type ValueAnimationTransition,
 } from "motion/react";
+import * as m from "motion/react-m";
 import type * as React from "react";
 import { useMemo } from "react";
 
@@ -36,7 +38,7 @@ export const Component = ({
   gapRatio = 0.04,
   ...rest
 }: HighlightHoverProps) => {
-  const MotionTag = useMemo(() => motion.create(Tag), [Tag]);
+  const MotionTag = useMemo(() => m.create(Tag), [Tag]);
   const reduceMotion = useReducedMotion();
   const transition = reduceMotion ? { duration: 0 } : effect;
 
@@ -46,31 +48,36 @@ export const Component = ({
   };
 
   return (
-    <MotionTag
-      whileHover="hover"
-      whileFocus="hover"
-      className={cn("group/hh relative inline-block cursor-pointer", className)}
-      style={
-        {
-          "--hh-bar": `${barThickness}em`,
-          "--hh-gap": `${gapRatio}em`,
-          "--hh-highlight": highlightColor,
-        } as React.CSSProperties
-      }
-      {...rest}
-    >
-      <motion.span
-        aria-hidden="true"
-        variants={barAnim}
-        className="absolute left-0 w-full bg-current opacity-60 transition-opacity duration-200 ease-out group-hover/hh:opacity-100 group-focus/hh:opacity-100"
-        style={{
-          height: "var(--hh-bar)",
-          bottom: "calc(-1 * var(--hh-gap))",
-        }}
-      />
-      <span className="relative transition-colors duration-200 ease-out group-hover/hh:[color:var(--hh-highlight)] group-focus/hh:[color:var(--hh-highlight)]">
-        {children}
-      </span>
-    </MotionTag>
+    <LazyMotion features={domAnimation}>
+      <MotionTag
+        whileHover="hover"
+        whileFocus="hover"
+        className={cn(
+          "group/hh relative inline-block cursor-pointer",
+          className,
+        )}
+        style={
+          {
+            "--hh-bar": `${barThickness}em`,
+            "--hh-gap": `${gapRatio}em`,
+            "--hh-highlight": highlightColor,
+          } as React.CSSProperties
+        }
+        {...rest}
+      >
+        <m.span
+          aria-hidden="true"
+          variants={barAnim}
+          className="absolute left-0 w-full bg-current opacity-60 transition-opacity duration-200 ease-out group-hover/hh:opacity-100 group-focus/hh:opacity-100"
+          style={{
+            height: "var(--hh-bar)",
+            bottom: "calc(-1 * var(--hh-gap))",
+          }}
+        />
+        <span className="relative transition-colors duration-200 ease-out group-hover/hh:[color:var(--hh-highlight)] group-focus/hh:[color:var(--hh-highlight)]">
+          {children}
+        </span>
+      </MotionTag>
+    </LazyMotion>
   );
 };

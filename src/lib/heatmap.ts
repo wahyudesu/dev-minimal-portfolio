@@ -22,6 +22,31 @@ export function mulberry32(seed: number) {
   };
 }
 
+export type CalendarDay = { t: number; value: number };
+
+const SERIES_END = Date.UTC(2026, 7, 21);
+
+function generateSeries(seed: number, days = 183): CalendarDay[] {
+  const rand = mulberry32(seed);
+  const out: CalendarDay[] = [];
+  let momentum = 0;
+  for (let i = days - 1; i >= 0; i -= 1) {
+    const t = SERIES_END - i * DAY_MS;
+    const weekday = new Date(t).getUTCDay();
+    const weekend = weekday === 0 || weekday === 6;
+    momentum += (rand() - 0.5) * 0.9;
+    momentum = Math.max(-1.4, Math.min(1.8, momentum));
+    const base = (weekend ? 0.9 : 3.4) + momentum * (weekend ? 0.7 : 2.1);
+    const quiet = rand() > (weekend ? 0.45 : 0.86);
+    const value = quiet ? 0 : Math.max(0, Math.round(base + rand() * 5));
+    out.push({ t, value });
+  }
+  return out;
+}
+
+/** Deterministic sample series shown when live GitHub data is unavailable. */
+export const CONTRIBUTIONS = generateSeries(20_260_823);
+
 /** Step 0–1 of the intensity scale as a colour on `hue`. */
 export function intensityColor(level: number, hue: string) {
   const clamped = Math.max(0, Math.min(1, level));
