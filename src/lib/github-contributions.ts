@@ -1,4 +1,4 @@
-import type { CalendarDay } from "@/components/calendar-heatmap";
+import type { CalendarDay } from "@/lib/heatmap";
 
 /**
  * Real GitHub contribution data, scraped from the public contributions page

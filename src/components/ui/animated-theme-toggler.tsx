@@ -1,7 +1,8 @@
 import { useTheme } from "fumadocs-ui/provider/base";
 import { Moon, Sun } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, domAnimation, LazyMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { useCallback, useRef, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
 import { cn } from "@/lib/cn";
@@ -10,18 +11,31 @@ type AnimatedThemeTogglerProps = {
   className?: string;
 };
 
+/** The applied theme lives on <html class>; next-themes' head script sets it before first paint. */
+const getDarkSnapshot = () =>
+  document.documentElement.classList.contains("dark");
+
+function subscribeToTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  // The class may already be applied before hydration finishes; catch up now.
+  onChange();
+  return () => observer.disconnect();
+}
+
 export const AnimatedThemeToggler = ({
   className,
 }: AnimatedThemeTogglerProps) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const darkMode = mounted && resolvedTheme === "dark";
+  const { setTheme } = useTheme();
+  const darkMode = useSyncExternalStore(
+    subscribeToTheme,
+    getDarkSnapshot,
+    () => false,
+  );
 
   const onToggle = useCallback(async () => {
     if (!buttonRef.current) return;
@@ -80,29 +94,31 @@ export const AnimatedThemeToggler = ({
       )}
       type="button"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        {darkMode ? (
-          <motion.span
-            key="sun-icon"
-            initial={{ opacity: 0, scale: 0.55, rotate: 25 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.33 }}
-          >
-            <Sun className="size-[18px] text-foreground" strokeWidth={1.8} />
-          </motion.span>
-        ) : (
-          <motion.span
-            key="moon-icon"
-            initial={{ opacity: 0, scale: 0.55, rotate: -25 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.33 }}
-          >
-            <Moon className="size-[18px] text-foreground" strokeWidth={1.8} />
-          </motion.span>
-        )}
-      </AnimatePresence>
+      <LazyMotion features={domAnimation}>
+        <AnimatePresence mode="wait" initial={false}>
+          {darkMode ? (
+            <m.span
+              key="sun-icon"
+              initial={{ opacity: 0, scale: 0.55, rotate: 25 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.33 }}
+            >
+              <Sun className="size-[18px] text-foreground" strokeWidth={1.8} />
+            </m.span>
+          ) : (
+            <m.span
+              key="moon-icon"
+              initial={{ opacity: 0, scale: 0.55, rotate: -25 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.33 }}
+            >
+              <Moon className="size-[18px] text-foreground" strokeWidth={1.8} />
+            </m.span>
+          )}
+        </AnimatePresence>
+      </LazyMotion>
     </button>
   );
 };

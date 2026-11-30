@@ -10,7 +10,54 @@ export type BounceCardImage =
       src: string;
       alt?: string /** Width/height; defaults to 1 (square). */;
       aspect?: number;
+      srcSet?: string;
     };
+
+type BounceCard = {
+  id: string;
+  src: string;
+  srcSet: string;
+  alt: string;
+  aspect: number;
+};
+
+type BounceEngineSettings = {
+  slots: Slot[];
+  cardSize: number;
+  delay: number;
+  stagger: number;
+  bounciness: number;
+  enableHover: boolean;
+  pushDistance: number;
+  hoverScale: number;
+  clickable: boolean;
+};
+
+type BounceCardsProps = {
+  images?: BounceCardImage[];
+  className?: string;
+  style?: CSSProperties;
+  /** img sizes hint passed through to every card image. */
+  sizes?: string;
+  containerWidth?: number;
+  containerHeight?: number;
+  cardSize?: number;
+  spread?: number;
+  rotation?: number;
+  arc?: number;
+  animationDelay?: number;
+  animationStagger?: number;
+  bounciness?: number;
+  enableHover?: boolean;
+  pushDistance?: number;
+  hoverScale?: number;
+  borderWidth?: number;
+  borderColor?: string;
+  radius?: number;
+  shadow?: boolean;
+  transformStyles?: string[];
+  onCardClick?: (index: number) => void;
+};
 
 const PATTERN = [1, 0.5, -0.3, -1, 0.2, 0.75, -0.6, 0.35, -0.85, 0.1];
 
@@ -31,86 +78,48 @@ const parseTransform = (value: string): Slot | null => {
 
 const toCard = (item: BounceCardImage) =>
   typeof item === "string"
-    ? { src: item, alt: "", aspect: 1 }
-    : { src: item.src, alt: item.alt ?? "", aspect: item.aspect ?? 1 };
+    ? { src: item, srcSet: "", alt: "", aspect: 1 }
+    : {
+        src: item.src,
+        srcSet: item.srcSet ?? "",
+        alt: item.alt ?? "",
+        aspect: item.aspect ?? 1,
+      };
 
-export default function BounceCards({
-  images = [],
-  className = "",
-  style,
-  containerWidth = 400,
-  containerHeight = 400,
-  cardSize = 200,
-  spread = 85,
-  rotation = 10,
-  arc = 0,
-  animationDelay = 0.5,
-  animationStagger = 0.06,
-  bounciness = 0.6,
-  enableHover = true,
-  pushDistance = 160,
-  hoverScale = 1.06,
-  borderWidth = 5,
-  borderColor,
-  radius = 25,
-  shadow = true,
-  transformStyles,
+const deriveCards = (images: BounceCardImage[]): BounceCard[] => {
+  const seen = new Map<string, number>();
+  return images.map((item) => {
+    const card = toCard(item);
+    const identity = JSON.stringify([
+      card.src,
+      card.srcSet,
+      card.alt,
+      card.aspect,
+    ]);
+    const nth = seen.get(identity) ?? 0;
+    seen.set(identity, nth + 1);
+    return { ...card, id: nth === 0 ? identity : `${identity}#${nth}` };
+  });
+};
+
+const useBounceEngine = ({
+  settings,
   onCardClick,
 }: {
-  images?: BounceCardImage[];
-  className?: string;
-  style?: CSSProperties;
-  containerWidth?: number;
-  containerHeight?: number;
-  cardSize?: number;
-  spread?: number;
-  rotation?: number;
-  arc?: number;
-  animationDelay?: number;
-  animationStagger?: number;
-  bounciness?: number;
-  enableHover?: boolean;
-  pushDistance?: number;
-  hoverScale?: number;
-  borderWidth?: number;
-  borderColor?: string;
-  radius?: number;
-  shadow?: boolean;
-  transformStyles?: string[];
+  settings: BounceEngineSettings;
   onCardClick?: (index: number) => void;
-}) {
+}) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const wakeRef = useRef<(() => void) | null>(null);
-  const cards = images.map(toCard);
-  const count = cards.length;
-  const middle = (count - 1) / 2;
-  const reach = Math.max(1, middle);
-  const slots = cards.map((_, i) => {
-    const custom = transformStyles ? parseTransform(transformStyles[i]) : null;
-    if (custom) return custom;
-    const offset = i - middle;
-    return {
-      x: offset * spread,
-      y: arc * (offset / reach) ** 2,
-      rotate: rotation * PATTERN[i % PATTERN.length],
-    };
-  });
-  const settings = {
-    slots,
-    cardSize: Math.max(10, cardSize),
-    delay: Math.max(0, animationDelay),
-    stagger: Math.max(0, animationStagger),
-    bounciness: clamp(bounciness, 0, 1),
-    enableHover,
-    pushDistance,
-    hoverScale: clamp(hoverScale, 0.5, 2),
-    clickable: typeof onCardClick === "function",
-  };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
   const clickRef = useRef(onCardClick);
-  clickRef.current = onCardClick;
+  const wakeRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    settingsRef.current = settings;
+    clickRef.current = onCardClick;
+    wakeRef.current?.();
+  });
 
   useEffect(() => {
     const root = rootRef.current;
@@ -362,9 +371,105 @@ export default function BounceCards({
     };
   }, []);
 
-  useEffect(() => {
-    wakeRef.current?.();
+  return { rootRef, cardRefs };
+};
+
+function BounceCardItem({
+  card,
+  index,
+  clickable,
+  sizes,
+  cardRef,
+}: {
+  card: BounceCard;
+  index: number;
+  clickable: boolean;
+  sizes?: string;
+  cardRef: (el: HTMLDivElement | null) => void;
+}) {
+  return (
+    <div
+      ref={cardRef}
+      className={`bounce-cards__card${clickable ? " bounce-cards__card--clickable" : ""}`}
+      style={
+        {
+          zIndex: index + 1,
+          "--bounce-cards-aspect": card.aspect,
+        } as CSSProperties
+      }
+      {...(clickable
+        ? {
+            role: "button",
+            tabIndex: 0,
+            "aria-label": card.alt || `Card ${index + 1}`,
+          }
+        : null)}
+    >
+      {card.src && (
+        <img
+          src={card.src}
+          srcSet={card.srcSet || undefined}
+          sizes={card.srcSet ? sizes : undefined}
+          alt={card.alt}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+      )}
+    </div>
+  );
+}
+
+export default function BounceCards({
+  images = [],
+  className = "",
+  style,
+  sizes,
+  containerWidth = 400,
+  containerHeight = 400,
+  cardSize = 200,
+  spread = 85,
+  rotation = 10,
+  arc = 0,
+  animationDelay = 0.5,
+  animationStagger = 0.06,
+  bounciness = 0.6,
+  enableHover = true,
+  pushDistance = 160,
+  hoverScale = 1.06,
+  borderWidth = 5,
+  borderColor,
+  radius = 25,
+  shadow = true,
+  transformStyles,
+  onCardClick,
+}: BounceCardsProps) {
+  const cards = deriveCards(images);
+  const count = cards.length;
+  const middle = (count - 1) / 2;
+  const reach = Math.max(1, middle);
+  const slots = cards.map((_, i) => {
+    const custom = transformStyles ? parseTransform(transformStyles[i]) : null;
+    if (custom) return custom;
+    const offset = i - middle;
+    return {
+      x: offset * spread,
+      y: arc * (offset / reach) ** 2,
+      rotate: rotation * PATTERN[i % PATTERN.length],
+    };
   });
+  const settings: BounceEngineSettings = {
+    slots,
+    cardSize: Math.max(10, cardSize),
+    delay: Math.max(0, animationDelay),
+    stagger: Math.max(0, animationStagger),
+    bounciness: clamp(bounciness, 0, 1),
+    enableHover,
+    pushDistance,
+    hoverScale: clamp(hoverScale, 0.5, 2),
+    clickable: typeof onCardClick === "function",
+  };
+  const { rootRef, cardRefs } = useBounceEngine({ settings, onCardClick });
 
   return (
     <div
@@ -391,29 +496,16 @@ export default function BounceCards({
       }
     >
       {cards.map((card, i) => (
-        <div
-          // biome-ignore lint/suspicious/noArrayIndexKey: card order is the identity; refs are positional
-          key={i}
-          ref={(el) => {
+        <BounceCardItem
+          key={card.id}
+          card={card}
+          index={i}
+          clickable={settings.clickable}
+          sizes={sizes}
+          cardRef={(el) => {
             cardRefs.current[i] = el;
           }}
-          className={`bounce-cards__card${settings.clickable ? " bounce-cards__card--clickable" : ""}`}
-          style={
-            {
-              zIndex: i + 1,
-              "--bounce-cards-aspect": card.aspect,
-            } as CSSProperties
-          }
-          {...(settings.clickable
-            ? {
-                role: "button",
-                tabIndex: 0,
-                "aria-label": card.alt || `Card ${i + 1}`,
-              }
-            : null)}
-        >
-          {card.src && <img src={card.src} alt={card.alt} draggable={false} />}
-        </div>
+        />
       ))}
     </div>
   );

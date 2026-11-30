@@ -1,18 +1,17 @@
-import * as React from "react";
 import { cn } from "cn";
+import * as React from "react";
+import { ChartState, Keyframes } from "@/components/heatmap-chrome";
 import {
+  type CalendarDay,
   type ChartStatus,
+  CONTRIBUTIONS,
   DAY_MS,
   EASE,
-  TRACK,
   intensityColor,
-  mulberry32,
+  TRACK,
   useElementWidth,
   usePrefersReducedMotion,
 } from "@/lib/heatmap";
-import { ChartState, Keyframes, Stat } from "@/components/heatmap-chrome";
-
-export type CalendarDay = { t: number; value: number };
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTH_FMT = new Intl.DateTimeFormat("en-US", {
@@ -26,28 +25,6 @@ const DAY_FMT = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   timeZone: "UTC",
 });
-
-const SERIES_END = Date.UTC(2026, 7, 21);
-
-function generateSeries(seed: number, days = 183): CalendarDay[] {
-  const rand = mulberry32(seed);
-  const out: CalendarDay[] = [];
-  let momentum = 0;
-  for (let i = days - 1; i >= 0; i -= 1) {
-    const t = SERIES_END - i * DAY_MS;
-    const weekday = new Date(t).getUTCDay();
-    const weekend = weekday === 0 || weekday === 6;
-    momentum += (rand() - 0.5) * 0.9;
-    momentum = Math.max(-1.4, Math.min(1.8, momentum));
-    const base = (weekend ? 0.9 : 3.4) + momentum * (weekend ? 0.7 : 2.1);
-    const quiet = rand() > (weekend ? 0.45 : 0.86);
-    const value = quiet ? 0 : Math.max(0, Math.round(base + rand() * 5));
-    out.push({ t, value });
-  }
-  return out;
-}
-
-export const CONTRIBUTIONS = generateSeries(20_260_823);
 
 function weekStart(t: number) {
   return t - new Date(t).getUTCDay() * DAY_MS;
@@ -172,12 +149,6 @@ export function CalendarHeatmap({
     >
       <Keyframes />
 
-      <p className="mb-3 text-xs text-muted-foreground">
-        <Stat ready={status === "ready"}>
-          {streaks.current} day current streak · {streaks.longest} day longest
-        </Stat>
-      </p>
-
       <ChartState
         status={status}
         height={h}
@@ -192,7 +163,7 @@ export function CalendarHeatmap({
               width={w}
               height={h}
               viewBox={`0 0 ${w} ${h}`}
-              className="block select-none"
+              className="mx-auto block select-none"
               role="img"
               aria-label={`${label} over the last 6 months. Longest streak ${streaks.longest} days.`}
               onPointerLeave={() => setHovered(null)}
@@ -265,7 +236,7 @@ export function CalendarHeatmap({
       >
         {hovered
           ? `${hovered.value === 0 ? "No" : hovered.value} ${label} on ${DAY_FMT.format(hovered.t)}`
-          : " "}
+          : " "}
       </p>
     </div>
   );

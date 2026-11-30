@@ -19,14 +19,22 @@ import {
   sections,
 } from "@/data/portfolio";
 import { loadHomeData } from "@/server/portfolio";
+import { loadWorkItems } from "@/server/work";
 
 export const Route = createFileRoute("/")({
-  loader: () => loadHomeData(),
+  loader: async () => {
+    const [home, workItems] = await Promise.all([
+      loadHomeData(),
+      loadWorkItems(),
+    ]);
+    return { ...home, workItems };
+  },
   component: HomePage,
 });
 
 function HomePage() {
-  const { articles, contributions, socialCounts } = Route.useLoaderData();
+  const { articles, contributions, socialCounts, workItems } =
+    Route.useLoaderData();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -104,7 +112,7 @@ function HomePage() {
               }
             />
 
-            <WorkCarousel />
+            <WorkCarousel items={workItems} />
 
             <div className="pt-16 pb-10 sm:pt-24 sm:pb-12">
               <FeaturedRepos />

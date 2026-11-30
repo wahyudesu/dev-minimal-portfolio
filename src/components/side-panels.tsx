@@ -347,7 +347,14 @@ function ResumePanel() {
         />
       </svg>
       <Button
-        render={<a href="/resume/CV.pdf" target="_blank" rel="noreferrer" />}
+        render={
+          <a
+            href="/resume/CV.pdf"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="View CV (PDF)"
+          />
+        }
       >
         View CV (PDF)
       </Button>

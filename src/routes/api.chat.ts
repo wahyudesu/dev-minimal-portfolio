@@ -1,14 +1,19 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
+import { createFileRoute } from "@tanstack/react-router";
 import { streamText } from "ai";
-import { currentCompany, profile, sections, workItems } from "@/data/portfolio";
+import { currentCompany, profile, sections } from "@/data/portfolio";
+import { source } from "@/lib/source";
 
 const openrouter = createOpenRouter({
   apiKey: process.env.OPENROUTER_API_KEY,
 });
 
-const workSummary = workItems
-  .map((item) => `- ${item.title}: ${item.blurb}`)
+const workSummary = source
+  .getPages()
+  .map(
+    (page) =>
+      `- ${page.data.title} (${page.data.company}): ${page.data.description ?? ""}`,
+  )
   .join("\n");
 
 const systemPrompt = [

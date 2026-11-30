@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/blocks";
 import BounceCards from "@/components/bounce-cards";
 import { sections, talks } from "@/data/portfolio";
 
-/** Poster rows scale down on phones; 7 cards at desktop spread won't fit 360px. */
+/** Mobile swaps the fan for a one-poster-per-swipe carousel; the fan spread won't fit 360px. */
 function useCompact() {
   const [compact, setCompact] = useState(false);
   useEffect(() => {
@@ -19,17 +19,6 @@ function useCompact() {
 
 export function ExperienceFan() {
   const compact = useCompact();
-  const cardSize = compact ? 132 : 195;
-  // Mobile: split into two rows (first row capped at 5) so the fan isn't cramped.
-  const rows = compact
-    ? [
-        talks.slice(0, Math.min(5, Math.ceil(talks.length / 2))),
-        talks.slice(Math.min(5, Math.ceil(talks.length / 2))),
-      ]
-    : [talks];
-  const rowDelay = compact
-    ? [0.2, 0.2 + Math.min(5, Math.ceil(talks.length / 2)) * 0.28]
-    : [0.2];
   return (
     <section
       id="experience"
@@ -39,34 +28,59 @@ export function ExperienceFan() {
       <div className="">
         <SectionHeading title={sections.experience.title} />
       </div>
-      <div className="-mx-5 flex touch-pan-y flex-col items-center gap-2 overflow-x-auto [overflow-y:clip] pb-14 sm:-mx-8 sm:flex-row sm:justify-center sm:gap-0 sm:pb-16">
-        {rows.map((row, r) => (
+      {compact ? (
+        <div className="flex snap-x snap-mandatory overflow-x-auto pb-14">
+          {talks.map((talk) => (
+            <a
+              key={talk.image}
+              href={talk.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-[55%] shrink-0 snap-center items-center justify-center px-3"
+            >
+              <img
+                src={talk.image}
+                srcSet={talk.srcSet}
+                sizes="(max-width: 400px) 55vw, 220px"
+                alt={talk.title}
+                loading="lazy"
+                style={{ aspectRatio: talk.aspect }}
+                className="h-auto w-full max-w-[220px] rounded-2xl border-[3px] border-(--speaking-card-border) object-cover shadow-[0_1px_2px_rgba(0,0,0,0.12),0_10px_28px_-6px_rgba(0,0,0,0.32)]"
+              />
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div className="-mx-8 flex touch-pan-y justify-center pb-16">
           <BounceCards
-            key={r}
-            images={row.map((talk) => ({
+            images={talks.map((talk) => ({
               src: talk.image,
+              srcSet: talk.srcSet,
               alt: talk.title,
               aspect: talk.aspect,
             }))}
-            containerWidth={compact ? 340 : 500}
-            containerHeight={compact ? 150 : 320}
-            cardSize={cardSize}
-            spread={compact ? 52 : 78}
-            rotation={compact ? 8 : 15}
-            arc={compact ? 22 : 60}
+            sizes="195px"
+            containerWidth={500}
+            containerHeight={320}
+            cardSize={195}
+            spread={78}
+            rotation={15}
+            arc={60}
             pushDistance={0}
             hoverScale={1}
             bounciness={0}
-            animationDelay={rowDelay[r]}
+            animationDelay={0.2}
             animationStagger={0.28}
-            borderWidth={compact ? 3 : 4}
-            radius={compact ? 16 : 25}
+            borderWidth={4}
+            radius={25}
             shadow
             enableHover
-            onCardClick={(i) => window.open(row[i].href, "_blank", "noopener")}
+            onCardClick={(i) =>
+              window.open(talks[i].href, "_blank", "noopener")
+            }
           />
-        ))}
-      </div>
+        </div>
+      )}
       <p className="absolute bottom-1.5 left-1/2 z-10 -translate-x-1/2 rounded-full border border-border bg-background/85 px-4 py-1.5 text-sm backdrop-blur-sm">
         <span className="font-semibold tabular-nums">{talks.length}+</span>{" "}
         <span className="text-muted-foreground">speaking events</span>

@@ -2,6 +2,13 @@ import type { Article } from "@/data/portfolio";
 
 const FEED_URL = "https://medium.com/feed/@wahyuikbal";
 
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 function unwrapCdata(value: string) {
   const trimmed = value.trim();
   if (trimmed.startsWith("<![CDATA[") && trimmed.endsWith("]]>")) {
@@ -59,12 +66,7 @@ function readingTimeOf(text: string) {
 function dateOf(value: string) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("en-US", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(date);
+  return dateFormatter.format(date);
 }
 
 function cleanLink(value: string) {

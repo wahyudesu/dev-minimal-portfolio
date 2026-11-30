@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-label="Bisa Website cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <circle cx="1080" cy="120" r="240" fill="#ffffff" opacity="0.08"/>
+  <circle cx="160" cy="720" r="320" fill="#000000" opacity="0.12"/>
+  <text x="80" y="150" font-family="system-ui, sans-serif" font-size="32" font-weight="600" letter-spacing="8" fill="#ffffff" opacity="0.75">TECHFUSION</text>
+  <text x="80" y="430" font-family="system-ui, sans-serif" font-size="76" font-weight="600" letter-spacing="-1" fill="#ffffff">Bisa Website</text>
+  <text x="80" y="720" font-family="system-ui, sans-serif" font-size="28" fill="#ffffff" opacity="0.7">Dummy cover — replace with a real project image</text>
+</svg>

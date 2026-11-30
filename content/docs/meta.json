@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "website",
+    "fastapi-project-template",
+    "database-report-automation",
+    "rag-chatbot-aktuaria",
+    "tax-rag-chatbot",
+    "ai-sop-writer",
+    "wa-order-bot",
+    "umkm-sales-dashboard"
+  ]
+}

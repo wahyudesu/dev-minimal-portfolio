@@ -36,6 +36,8 @@ const serverLoader = createServerFn({ method: "GET" })
       slug,
       title: page.data.title,
       description: page.data.description ?? "",
+      company: page.data.company,
+      image: page.data.image,
     };
   });
 
@@ -50,7 +52,10 @@ function Content({ path, slug }: { path: string; slug: string }) {
   return (
     <>
       <header className="mt-6">
-        <h1 className="font-heading text-2xl leading-tight font-normal tracking-normal text-balance text-foreground sm:text-3xl">
+        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          {page.company}
+        </p>
+        <h1 className="mt-1.5 font-heading text-2xl leading-tight font-normal tracking-normal text-balance text-foreground sm:text-3xl">
           {page.title}
         </h1>
         {page.description && (
@@ -59,6 +64,12 @@ function Content({ path, slug }: { path: string; slug: string }) {
           </p>
         )}
       </header>
+
+      <img
+        src={page.image}
+        alt={page.title}
+        className="mt-8 aspect-16/10 w-full rounded-2xl border border-border object-cover"
+      />
 
       <div className="prose mt-8 max-w-none">
         <MDX

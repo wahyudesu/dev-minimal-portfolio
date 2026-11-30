@@ -10,6 +10,11 @@ export default defineConfig({
   server: {
     port: 3000,
   },
+  optimizeDeps: {
+    // Pre-bundle the fumadocs macro: discovering it on the first SSR request
+    // re-runs the optimizer mid-request and breaks the SSR module graph.
+    include: ["fumadocs-mdx/runtime/macro"],
+  },
   plugins: [
     fumadocsMdx(),
     cloudflare({ viteEnvironment: { name: "ssr" } }),

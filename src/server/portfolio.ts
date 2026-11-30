@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
-import type { CalendarDay } from "@/components/calendar-heatmap";
 import type { Article } from "@/data/portfolio";
 import { getContributions } from "@/lib/github-contributions";
+import type { CalendarDay } from "@/lib/heatmap";
 import { getMediumArticles } from "@/lib/medium";
 import { getSocialCounts, type SocialCounts } from "@/lib/social-data";
 
