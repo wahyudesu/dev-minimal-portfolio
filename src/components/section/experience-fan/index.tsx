@@ -37,11 +37,9 @@ export function ExperienceFan() {
     <section
       id="experience"
       aria-label={sections.experience.title}
-      className="relative"
+      className="relative mt-16 sm:mt-24"
     >
-      <div className="">
-        <SectionHeading title={sections.experience.title} />
-      </div>
+      <SectionHeading title={sections.experience.title} />
       {compact ? (
         <div className="flex snap-x snap-mandatory overflow-x-auto pb-14">
           {talks.map((talk) =>

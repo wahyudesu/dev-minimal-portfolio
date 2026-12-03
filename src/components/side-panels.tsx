@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { FileText, Gamepad2, MessageSquare, X } from "lucide-react";
+import { FileText, Gamepad2, Maximize2, MessageSquare, X } from "lucide-react";
 import {
   createContext,
   lazy,
@@ -13,6 +13,7 @@ import {
 } from "react";
 import type { ChatKick } from "@/components/chat-panel";
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from "@/hooks/use-mobile";
 import {
   Tooltip,
   TooltipContent,
@@ -177,6 +178,33 @@ function EscapeCloses() {
 
 function Sidebar() {
   const { open, active, chatKick, clearChatKick, close } = useSidebar();
+  const isMobile = useIsMobile();
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    if (!open) setExpanded(false);
+  }, [open]);
+
+  // Scrolling the page behind the sheet closes it. The hook reports `false`
+  // until it mounts, so the listener waits a couple of frames before arming.
+  useEffect(() => {
+    // Fullscreen scrolls the panel body only; the page behind cannot move.
+    if (!open || !isMobile || expanded) return;
+    let armed = false;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        armed = true;
+      });
+    });
+    const onScroll = () => {
+      if (armed) close();
+    };
+    window.addEventListener("scroll", onScroll, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll, true);
+    };
+  }, [open, close, isMobile, expanded]);
 
   return (
     <>
@@ -226,33 +254,52 @@ function Sidebar() {
       <div
         inert={!open}
         aria-hidden={!open}
-        className="fixed inset-x-0 bottom-0 z-50 sm:hidden transform transition-transform duration-300 ease-in-out"
-        style={{ transform: open ? "translateY(0)" : "translateY(100%)" }}
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-50 flex flex-col bg-background border-t border-border shadow-xl transition-[transform,height,border-radius] duration-300 ease-in-out sm:hidden",
+          expanded ? "h-dvh rounded-none" : "h-[75dvh] rounded-t-2xl",
+        )}
+        style={{
+          transform: open ? "translateY(0)" : "translateY(100%)",
+          // Keep an inert sheet off-screen so its box cannot show through.
+          visibility: open ? undefined : "hidden",
+        }}
       >
-        <div className="bg-background border-t border-border shadow-xl rounded-t-2xl">
-          <div className="flex h-16 shrink-0 items-center justify-end px-3">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={close}
-              aria-label="Close panel"
+        <div className="flex h-16 shrink-0 items-center justify-end gap-1 px-3">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setExpanded((value) => !value)}
+            aria-label={expanded ? "Exit fullscreen" : "Fullscreen"}
+            aria-pressed={expanded}
+          >
+            <Maximize2 className={cn("size-4", expanded && "rotate-45")} />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={close}
+            aria-label="Close panel"
+          >
+            <X className="size-4" />
+          </Button>
+        </div>
+        <div
+          className={cn(
+            "min-h-0 flex-1 overflow-y-auto p-5",
+            expanded ? "pb-[env(safe-area-inset-bottom)]" : "pb-20",
+          )}
+        >
+          {active === "game" && <GamePanel />}
+          {active === "resume" && <ResumePanel />}
+          {active === "chat" && (
+            <Suspense
+              fallback={
+                <p className="text-xs text-muted-foreground">Loading chat…</p>
+              }
             >
-              <X className="size-4" />
-            </Button>
-          </div>
-          <div className="flex-1 overflow-y-auto p-5 pb-20">
-            {active === "game" && <GamePanel />}
-            {active === "resume" && <ResumePanel />}
-            {active === "chat" && (
-              <Suspense
-                fallback={
-                  <p className="text-xs text-muted-foreground">Loading chat…</p>
-                }
-              >
-                <ChatPanel chatKick={chatKick} clearChatKick={clearChatKick} />
-              </Suspense>
-            )}
-          </div>
+              <ChatPanel chatKick={chatKick} clearChatKick={clearChatKick} />
+            </Suspense>
+          )}
         </div>
       </div>
     </>

@@ -114,7 +114,7 @@ function HomePage() {
           <div className="mt-16 sm:mt-24">
             <SectionHeading
               title={sections.work.title}
-              badge={<Badge variant="outline">In progress</Badge>}
+              badge={<Badge variant="destructive">In progress</Badge>}
             />
 
             <WorkCarousel items={workItems} />
@@ -126,7 +126,7 @@ function HomePage() {
           </div>
 
           {/* Speaking spills wider than the page-width sections around it. */}
-          <div className="-mx-5 overflow-x-clip pt-10 pb-10 sm:-mx-8 sm:pt-12 sm:pb-12">
+          <div className="-mx-5 overflow-x-clip pb-10 sm:-mx-8 sm:pb-12">
             <ExperienceFan />
           </div>
 

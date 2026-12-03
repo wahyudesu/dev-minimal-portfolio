@@ -90,8 +90,10 @@ export function WorkCarousel({ items }: { items: WorkItem[] }) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="top-1/2 -left-3 hidden -translate-y-1/2 sm:inline-flex" />
-        <CarouselNext className="top-1/2 -right-3 hidden -translate-y-1/2 sm:inline-flex" />
+        <div className="mt-4 flex justify-end gap-2">
+          <CarouselPrevious className="static inset-auto translate-0 rotate-0" />
+          <CarouselNext className="static inset-auto translate-0 rotate-0" />
+        </div>
       </Carousel>
     </section>
   );
