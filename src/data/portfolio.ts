@@ -11,7 +11,7 @@ export const profile = {
   name: "Wahyu Ikbal Maulana",
   role: "AI/ML Engineer",
   location: "Surabaya, Indonesia",
-  avatar: "/avatar.jpg",
+  avatar: "/avatar.webp",
   heroDescription:
     "From data security to solutions that fit your business needs, I match the approach to the problem, not the other way around.",
   statement:
@@ -77,6 +77,9 @@ export const sections = {
   experience: {
     title: "Speaking",
   },
+  credentials: {
+    title: "Selected Credentials",
+  },
 };
 
 export type FeaturedRepo = {
@@ -135,7 +138,7 @@ export type Company = {
 export const currentCompany: Company = {
   name: "Insignia.ai",
   url: "https://insignia.co.id",
-  logo: "https://insignia.co.id/favicon.ico?favicon.33nv1wf6pte1d.ico",
+  logo: "/brands/insignia.webp",
   initial: "I",
   tint: "oklch(0.62 0.19 30)",
 };
@@ -144,21 +147,21 @@ export const previousCompanies: Company[] = [
   {
     name: "Perfect10.ai",
     url: "https://perfect10.id",
-    logo: "https://perfect10.id/icon.png",
+    logo: "/brands/perfect10.webp",
     initial: "P",
     tint: "oklch(0.58 0.2 255)",
   },
   {
     name: "AIWorkerX",
     url: "https://aiworkerx.com",
-    logo: "https://aiworkerx.com/icon.png",
+    logo: "/brands/aiworkerx.webp",
     initial: "A",
     tint: "oklch(0.62 0.2 340)",
   },
   {
     name: "80& Company",
     url: "https://80and.co",
-    logo: "https://80and.co/favicon.ico",
+    logo: "/brands/80and.webp",
     initial: "80",
     tint: "oklch(0.55 0.12 200)",
   },
@@ -246,27 +249,27 @@ export const collaborations: Collaboration[] = [
   {
     name: "Data Sorcerer",
     href: "https://data-sorcerers.com",
-    logo: "https://data-sorcerers.com/brand/company-icon.png",
+    logo: "/brands/data-sorcerers.webp",
   },
   {
     name: "JagoanHosting",
     href: "https://jagoanhosting.com",
-    logo: "https://asset.jagoanhosting.com/wp-content/uploads/2024/01/cropped-cropped-cropped-cropped-logo-JH-e1704162514796-2-e1704178548518-192x192.png",
+    logo: "/brands/jagoanhosting.webp",
   },
   {
     name: "dibimbing",
     href: "https://dibimbing.id",
-    logo: "https://dibimbing-cdn.sgp1.cdn.digitaloceanspaces.com/dibimbing.jpeg",
+    logo: "/brands/dibimbing.webp",
   },
   {
     name: "GDGoC Surabaya",
     href: "https://gdg.community.dev/gdg-on-campus-politeknik-elektronika-negeri-surabaya-surabaya-indonesia",
-    logo: "https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2.0,f_auto,g_center,h_64,q_auto:good,w_64/v1/gcs/platform-data-goog/contentbuilder/GDG_Bevy_Favicon_y29LtMy.png",
+    logo: "/brands/gdgoc.webp",
   },
   {
     name: "Fydemy",
     href: "https://fydemy.com",
-    logo: "https://fydemy.com/fav.svg",
+    logo: "/brands/fydemy.svg",
   },
   { name: "TemanRemote" },
   { name: "Dentech" },
@@ -312,13 +315,15 @@ export const quotes = [
 ];
 
 export type Talk = {
-  /** Event poster, served from /public/speaking (optimized -440/-660 webp variants). */
+  /** Event poster, served from /public/speaking (optimized -220/-440/-660 webp variants). */
   image: string;
   /** Responsive candidate list for the poster variants. */
   srcSet: string;
   /** Width/height of the poster; sizes the speaking card. */
   aspect: number;
   title: string;
+  /** Month + year shown in the info list under the fan. */
+  date: string;
   href: string;
 };
 
@@ -326,58 +331,93 @@ export const talks: Talk[] = [
   {
     image: "/speaking/sorcerer-660.webp",
     srcSet:
-      "/speaking/sorcerer-440.webp 440w, /speaking/sorcerer-660.webp 660w",
+      "/speaking/sorcerer-220.webp 220w, /speaking/sorcerer-440.webp 440w, /speaking/sorcerer-660.webp 660w",
     aspect: 0.8,
     title: "Data Sorcerers — Sorcery Talks: Data Power Play, Web Scraping",
+    date: "December 2025",
     href: "https://www.linkedin.com/posts/data-sorcerers_sorcery-talks-data-power-play-activity-7408702984945053698-iu_B",
   },
   {
     image: "/speaking/dewatalks-660.webp",
     srcSet:
-      "/speaking/dewatalks-440.webp 440w, /speaking/dewatalks-660.webp 660w",
+      "/speaking/dewatalks-220.webp 220w, /speaking/dewatalks-440.webp 440w, /speaking/dewatalks-660.webp 660w",
     aspect: 0.8,
     title: "Dewatalks — Building websites with AI",
+    date: "October 2026",
     href: "https://www.instagram.com/p/DPgI0cUjh6d/",
   },
   {
     image: "/speaking/artifisial-660.webp",
     srcSet:
-      "/speaking/artifisial-440.webp 440w, /speaking/artifisial-660.webp 660w",
+      "/speaking/artifisial-220.webp 220w, /speaking/artifisial-440.webp 440w, /speaking/artifisial-660.webp 660w",
     aspect: 0.8,
     title: "Artifisial — Community Meet Up #3: AI for Students",
+    date: "November 2025",
     href: "https://www.instagram.com/p/DQ8Wrb_kZBj/",
   },
   {
     image: "/speaking/jagoanhosting-660.webp",
     srcSet:
-      "/speaking/jagoanhosting-440.webp 440w, /speaking/jagoanhosting-660.webp 660w",
+      "/speaking/jagoanhosting-220.webp 220w, /speaking/jagoanhosting-440.webp 440w, /speaking/jagoanhosting-660.webp 660w",
     aspect: 0.8,
     title:
       "JagoanHosting — Tech Corner: AI Agent Harness, Basics to Production",
+    date: "November 2026",
     href: "https://www.instagram.com/p/DfTmhWQgivp/",
   },
   {
     image: "/speaking/fydemy-660.webp",
-    srcSet: "/speaking/fydemy-440.webp 440w, /speaking/fydemy-660.webp 660w",
+    srcSet:
+      "/speaking/fydemy-220.webp 220w, /speaking/fydemy-440.webp 440w, /speaking/fydemy-660.webp 660w",
     aspect: 0.8,
     title: "Fydemy — SME Accelerator Hackathon Batch 2",
+    date: "June 2026",
     href: "https://www.instagram.com/p/DYoGdGJyLmc/",
   },
   {
     image: "/speaking/temanremote-660.webp",
     srcSet:
-      "/speaking/temanremote-440.webp 440w, /speaking/temanremote-660.webp 660w",
+      "/speaking/temanremote-220.webp 220w, /speaking/temanremote-440.webp 440w, /speaking/temanremote-660.webp 660w",
     aspect: 1,
     title: "TemanRemote — Kerja Remote Jepang",
+    date: "May 2025",
     href: "https://goakal.com/temanremote/japan",
   },
   {
     image: "/speaking/gdgoc.pens-660.webp",
     srcSet:
-      "/speaking/gdgoc.pens-440.webp 440w, /speaking/gdgoc.pens-660.webp 660w",
+      "/speaking/gdgoc.pens-220.webp 220w, /speaking/gdgoc.pens-440.webp 440w, /speaking/gdgoc.pens-660.webp 660w",
     aspect: 0.8,
     title:
       "GDGoC PENS — Tech Talk 1: Learning Data Science During the Era of AI",
+    date: "March 2026",
     href: "https://www.instagram.com/p/DVc-p7qD2p9/",
+  },
+];
+
+/** Cover background when an entry defines no tint of its own. */
+export const FALLBACK_TINT = "oklch(0.45 0 0)";
+
+export type Credential = {
+  title: string;
+  /** Organization that issued the certificate. */
+  issuer: string;
+  /** Month + year shown in the info column. */
+  date: string;
+  /** Public verification URL; the row renders as plain text without one. */
+  href?: string;
+};
+
+// Sample credentials — replace with real certificates and verification URLs.
+export const credentials: Credential[] = [
+  {
+    title: "Machine Learning Specialization",
+    issuer: "DeepLearning.AI · Stanford Online",
+    date: "September 2026",
+  },
+  {
+    title: "TensorFlow Developer Certificate",
+    issuer: "Google",
+    date: "June 2026",
   },
 ];

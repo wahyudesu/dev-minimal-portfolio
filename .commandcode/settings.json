@@ -9,7 +9,14 @@
       "Shell(npx --yes lighthouse@12 https://wahyuikbal.com --output=json --output-path=/lh-mobile.json --only-categories=performance,accessibility,best-practices,seo --chrome-flags=--headless=new --no-sandbox --disable-gpu --quiet 2 >& 1)",
       "Shell(curl -sL -H \"Cache-Control: no-cache\" -H \"Pragma: no-cache\" https://react.doctor/docs/rules/react-doctor/only-export-components)",
       "Shell(curl -sL -H \"Cache-Control: no-cache\" -H \"Pragma: no-cache\" https://react.doctor/docs/rules/react-doctor/anchor-has-content)",
-      "Shell(curl -sL -H \"Cache-Control: no-cache\" -H \"Pragma: no-cache\" https://react.doctor/docs/rules/react-doctor/use-lazy-motion)"
+      "Shell(curl -sL -H \"Cache-Control: no-cache\" -H \"Pragma: no-cache\" https://react.doctor/docs/rules/react-doctor/use-lazy-motion)",
+      "Shell(ls -la /home/wahyudesu/Workspace/dev-portfolio/.env* 2>/dev/null; ls /home/wahyudesu/Workspace/dev-portfolio/src/components/ui/ 2>/dev/null)",
+      "Shell(pnpm:*)",
+      "Shell(grep:*)",
+      "Shell(curl -s http://localhost:3000/ -o /home.html)",
+      "Shell(head -c 600 \"$COMMANDCODE_SCRATCHPAD/home.html\"; echo; echo \"---size---\"; wc -c < \"$COMMANDCODE_SCRATCHPAD/home.html\")",
+      "Shell(rm:*)",
+      "Shell(curl -s http://localhost:3000/ -o \"$COMMANDCODE_SCRATCHPAD/home2.html\"; wc -c < \"$COMMANDCODE_SCRATCHPAD/home2.html\"; grep -o \"Selected Credentials\\|Machine Learning Specialization\\|TensorFlow Developer Certificate\\|DeepLearning.AI · Stanford Online\\|Amazon Web Services\\|Coursera\" \"$COMMANDCODE_SCRATCHPAD/home2.html\" | sort | uniq -c)"
     ],
     "deny": [],
     "defaultMode": "default"

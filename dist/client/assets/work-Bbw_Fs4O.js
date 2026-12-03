@@ -1,1 +1,0 @@
-import{d as e,n as t}from"./arrow-right-DbFMXEu6.js";var n=t({method:`GET`}).handler(e(`dc4a29257994364d2115ed3d880cd8859b04892dd6ae11920be362b800ad7e6b`));export{n as t};

@@ -71,7 +71,7 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => WorkRouteRoute,
-} as any)
+} as any).lazy(() => import('./routes/work/$slug.lazy').then((d) => d.Route))
 const WorkChar123slugChar125DotmdRoute =
   WorkChar123slugChar125DotmdRouteImport.update({
     id: '/{$slug}.md',

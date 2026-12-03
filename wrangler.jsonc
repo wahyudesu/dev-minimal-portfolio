@@ -3,6 +3,11 @@
   "name": "dev-portfolio",
   // Set this to today's date
   "compatibility_date": "2026-11-27",
+  // Populates process.env from secrets/vars (needed for OPENAI_* chat vars)
+  "compatibility_flags": [
+    "nodejs_compat",
+    "nodejs_compat_populate_process_env"
+  ],
   "main": "@tanstack/react-start/server-entry",
   "observability": {
     "enabled": true

@@ -1,0 +1,17 @@
+# Long-lived, content-addressed build output.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Stable public media refreshed in place.
+/brands/*
+/speaking/*
+/work/*
+/avatar.webp
+  Cache-Control: public, max-age=2592000
+
+/icon.svg
+/manifest.webmanifest
+  Cache-Control: public, max-age=86400
+
+/resume/*
+  Cache-Control: public, max-age=86400

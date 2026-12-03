@@ -30,7 +30,7 @@ export function BrandLink({
       target="_blank"
       rel="noreferrer"
       className={cn(
-        "inline-flex w-fit items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:opacity-80",
+        "inline-flex min-h-6 w-fit items-center gap-1.5 py-0.5 text-sm font-medium text-foreground transition-colors hover:opacity-80",
         className,
       )}
     >
@@ -69,7 +69,10 @@ export function BrandMark({
         <img
           src={brand.logo}
           alt=""
+          width={64}
+          height={64}
           loading="lazy"
+          decoding="async"
           className={cn("object-contain", sizeClass.logo)}
           onError={() => setFailed(true)}
         />

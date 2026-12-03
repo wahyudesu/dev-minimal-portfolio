@@ -1,11 +1,13 @@
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { createFileRoute } from "@tanstack/react-router";
-import { streamText } from "ai";
+import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { currentCompany, profile, sections } from "@/data/portfolio";
 import { source } from "@/lib/source";
 
-const openrouter = createOpenRouter({
-  apiKey: process.env.OPENROUTER_API_KEY,
+const openai = createOpenAICompatible({
+  name: "openai-compatible",
+  baseURL: process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1",
+  apiKey: process.env.OPENAI_API_KEY,
 });
 
 const workSummary = source
@@ -37,33 +39,24 @@ export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        if (!process.env.OPENROUTER_API_KEY) {
+        const model = process.env.OPENAI_MODEL;
+        if (!process.env.OPENAI_API_KEY || !model) {
           return new Response("Chat is not configured", { status: 503 });
         }
 
-        const body = (await request.json()) as {
-          text?: string;
-          messages?: Array<{ role: string; content: string }>;
-        };
-        const text = body.text?.trim();
-        if (!text) return new Response("Missing text", { status: 400 });
-
+        const body = (await request.json()) as { messages?: UIMessage[] };
         const messages = body.messages ?? [];
+        if (messages.length === 0) {
+          return new Response("Missing messages", { status: 400 });
+        }
+
         const result = streamText({
-          model: openrouter.chat(
-            process.env.OPENROUTER_MODEL ?? "anthropic/claude-sonnet-5.5",
-          ),
+          model: openai(model),
           instructions: systemPrompt,
-          messages: [
-            ...messages.map((m) => ({
-              role: m.role as "user" | "assistant",
-              content: m.content,
-            })),
-            { role: "user", content: text },
-          ],
+          messages: await convertToModelMessages(messages),
         });
 
-        return result.toDataStreamResponse();
+        return result.toUIMessageStreamResponse();
       },
     },
   },
