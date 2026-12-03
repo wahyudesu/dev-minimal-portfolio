@@ -1,13 +1,15 @@
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import {
   createRootRoute,
   HeadContent,
   Outlet,
   Scripts,
 } from "@tanstack/react-router";
-import { RootProvider } from "fumadocs-ui/provider/tanstack";
+import { TanstackProvider } from "fumadocs-core/framework/tanstack";
+import { ThemeProvider } from "next-themes";
 import { NotFound } from "@/components/not-found";
 import { PortfolioShell } from "@/components/side-panels";
-import appCss from "@/styles/app.css?url";
+import "@/styles/app.css";
 
 const siteUrl = "https://wahyuikbal.com";
 const description =
@@ -37,7 +39,6 @@ export const Route = createRootRoute({
       { name: "robots", content: "index, follow" },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
@@ -53,20 +54,21 @@ function RootComponent() {
         <HeadContent />
       </head>
       <body className="flex min-h-screen flex-col">
-        <RootProvider
-          theme={{
-            attribute: "class",
-            defaultTheme: "light",
-            enableSystem: false,
-            storageKey: "portfolio-theme",
-            disableTransitionOnChange: true,
-            hotKey: false,
-          }}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem={false}
+          storageKey="portfolio-theme"
+          disableTransitionOnChange
         >
-          <PortfolioShell>
-            <Outlet />
-          </PortfolioShell>
-        </RootProvider>
+          <TanstackProvider>
+            <DirectionProvider direction="ltr">
+              <PortfolioShell>
+                <Outlet />
+              </PortfolioShell>
+            </DirectionProvider>
+          </TanstackProvider>
+        </ThemeProvider>
         <Scripts />
       </body>
     </html>

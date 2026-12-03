@@ -9,6 +9,10 @@ export type WorkItem = {
   company: string;
   image: string;
   tags: string[];
+  /** When set, "Read case study" points here instead of /work/$slug. */
+  href?: string;
+  /** Predefined card background color; falls back to a neutral gray when absent. */
+  tint?: string;
 };
 
 /** Slugs in the order defined by content/docs/meta.json. */
@@ -55,6 +59,8 @@ export const loadWorkItems = createServerFn({ method: "GET" }).handler(
         company: page.data.company,
         image: page.data.image,
         tags: page.data.tags,
+        href: page.data.href,
+        tint: page.data.tint,
       });
     };
 

@@ -19,8 +19,8 @@ March 2026
 Data & AI Career Talk: Dari Kampus ke Industri
 December 2026
 
-
 ---
+
 AI Foundation for Developer — IT Fair Bootcamp UIN SGD · Informatika UIN SGD · Jun 2026 · 62 attendees
 
 SpaceXSI — Grok Bot Meetup Bandung · Sep 2026 · 80 attendees

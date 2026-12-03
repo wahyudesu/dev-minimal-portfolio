@@ -1,44 +1,23 @@
 import { cn } from "cn";
-import {
-  CornerDownRight,
-  FileText,
-  Gamepad2,
-  MessageSquare,
-  Send,
-  X,
-} from "lucide-react";
+import { FileText, Gamepad2, MessageSquare, X } from "lucide-react";
 import {
   createContext,
+  lazy,
   type ReactNode,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
-import { useChat } from "@ai-sdk/react";
-import { Bubble, BubbleContent } from "@/components/ui/bubble";
+import type { ChatKick } from "@/components/chat-panel";
 import { Button } from "@/components/ui/button";
 import { HelpPopover } from "@/components/ui/help-popover";
-import {
-  InputGroup,
-  InputGroupButton,
-  InputGroupInput,
-} from "@/components/ui/input-group";
-import { Message, MessageContent } from "@/components/ui/message";
-import {
-  MessageScroller,
-  MessageScrollerButton,
-  MessageScrollerContent,
-  MessageScrollerItem,
-  MessageScrollerProvider,
-  MessageScrollerViewport,
-} from "@/components/ui/message-scroller";
-import { matchRegexReply } from "@/data/chat-regex";
-import { suggestions } from "@/data/portfolio";
 
 type PanelKey = "game" | "resume" | "chat";
+
+const ChatPanel = lazy(() => import("@/components/chat-panel"));
 
 const panels: {
   key: PanelKey;
@@ -61,8 +40,6 @@ const panels: {
     icon: MessageSquare,
   },
 ];
-
-type ChatKick = { id: number; text: string };
 
 type SidebarState = {
   open: boolean;
@@ -183,7 +160,7 @@ function EscapeCloses() {
 }
 
 function Sidebar() {
-  const { open, active, close } = useSidebar();
+  const { open, active, chatKick, clearChatKick, close } = useSidebar();
 
   return (
     <>
@@ -200,32 +177,39 @@ function Sidebar() {
         inert={!open}
         aria-hidden={!open}
         className={cn(
-          "fixed inset-y-0 right-0 z-50 w-[min(26rem,100vw)] overflow-hidden border-l border-border bg-background shadow-xl transition-transform duration-300 ease-in-out sm:static sm:z-auto sm:h-full sm:shrink-0 sm:translate-x-0 sm:shadow-none sm:transition-[width] sm:duration-300",
-          open
-            ? "translate-x-0 sm:w-[26rem]"
-            : "translate-x-full sm:w-0 sm:border-l-0",
+          "relative hidden h-full w-0 shrink-0 overflow-hidden border-l border-border bg-background transition-[width] duration-300 ease-in-out sm:block",
+          open ? "w-[26rem]" : "w-0 border-l-0",
         )}
       >
-        <div className="flex h-full w-[min(26rem,100vw)] flex-col">
-          <div className="flex h-20 shrink-0 items-center justify-end px-3 sm:hidden">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={close}
-              aria-label="Close panel"
-            >
-              <X className="size-4" />
-            </Button>
-          </div>
+        <div className="relative flex h-full w-[26rem] flex-col">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={close}
+            aria-label="Close panel"
+            className="absolute top-3 right-3 z-10"
+          >
+            <X className="size-4" />
+          </Button>
           <div className="flex-1 overflow-y-auto p-5 sm:p-6">
             {active === "game" && <GamePanel />}
             {active === "resume" && <ResumePanel />}
-            {active === "chat" && <ChatPanel />}
+            {active === "chat" && (
+              <Suspense
+                fallback={
+                  <p className="text-xs text-muted-foreground">Loading chat…</p>
+                }
+              >
+                <ChatPanel chatKick={chatKick} clearChatKick={clearChatKick} />
+              </Suspense>
+            )}
           </div>
         </div>
       </aside>
 
       <div
+        inert={!open}
+        aria-hidden={!open}
         className="fixed inset-x-0 bottom-0 z-50 sm:hidden transform transition-transform duration-300 ease-in-out"
         style={{ transform: open ? "translateY(0)" : "translateY(100%)" }}
       >
@@ -243,27 +227,19 @@ function Sidebar() {
           <div className="flex-1 overflow-y-auto p-5 pb-20">
             {active === "game" && <GamePanel />}
             {active === "resume" && <ResumePanel />}
-            {active === "chat" && <ChatPanel />}
+            {active === "chat" && (
+              <Suspense
+                fallback={
+                  <p className="text-xs text-muted-foreground">Loading chat…</p>
+                }
+              >
+                <ChatPanel chatKick={chatKick} clearChatKick={clearChatKick} />
+              </Suspense>
+            )}
           </div>
         </div>
       </div>
     </>
-  );
-}
-
-/** Title block shared by the three sidebar panels. */
-function PanelHeading({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <div>
-      <p className="text-sm font-semibold text-foreground">{title}</p>
-      <p className="mt-1 text-xs text-muted-foreground">{description}</p>
-    </div>
   );
 }
 
@@ -358,181 +334,6 @@ function ResumePanel() {
       >
         View CV (PDF)
       </Button>
-    </div>
-  );
-}
-
-/* ---------- Chat ---------- */
-
-type ChatMessage = {
-  id: string;
-  from: "you" | "me";
-  text: string;
-  isStreaming?: boolean;
-};
-
-function ChatPanel() {
-  const { chatKick, clearChatKick } = useSidebar();
-  const [draft, setDraft] = useState("");
-  const [showSuggestions, setShowSuggestions] = useState(true);
-  const [initialMessages, setInitialMessages] = useState<ChatMessage[]>([
-    {
-      id: "greeting",
-      from: "me",
-      text: "Ask me something…",
-    },
-  ]);
-  const handledKickRef = useRef(0);
-
-  const { messages, append, isLoading, stop, status } = useChat({
-    api: "/api/chat",
-    initialMessages: initialMessages.map((m) => ({
-      id: m.id,
-      role: m.from === "you" ? "user" : "assistant",
-      content: m.text,
-    })),
-    onFinish: () => {
-      setShowSuggestions(false);
-    },
-    onError: () => {
-      append({
-        role: "assistant",
-        content: "(connection issue — please try again)",
-      });
-    },
-  });
-
-  const sendText = useCallback(
-    async (raw: string) => {
-      const text = raw.trim();
-      if (!text) return;
-      setShowSuggestions(false);
-      setDraft("");
-      await append({ role: "user", content: text });
-    },
-    [append],
-  );
-
-  useEffect(() => {
-    if (!chatKick || chatKick.id <= handledKickRef.current) return;
-    handledKickRef.current = chatKick.id;
-    sendText(chatKick.text);
-    clearChatKick();
-  }, [chatKick, clearChatKick, sendText]);
-
-  const displayMessages = messages.slice(1);
-
-  return (
-    <div className="flex h-full flex-col">
-      <PanelHeading title="Chat" description="Ask me something…" />
-
-      <MessageScrollerProvider autoScroll>
-        <MessageScroller className="mt-4 min-h-0 flex-1">
-          <MessageScrollerViewport className="pr-1">
-            <MessageScrollerContent className="gap-4 px-1 py-1">
-              {displayMessages.map((message) => (
-                <MessageScrollerItem
-                  key={message.id}
-                  messageId={message.id}
-                  scrollAnchor={message.role === "user"}
-                >
-                  <Message align={message.role === "user" ? "end" : "start"}>
-                    <MessageContent>
-                      <Bubble
-                        align={message.role === "user" ? "end" : "start"}
-                        variant={message.role === "user" ? "default" : "muted"}
-                      >
-                        <BubbleContent>{message.content}</BubbleContent>
-                        {status === "streaming" &&
-                          message.id === messages[messages.length - 1]?.id && (
-                            <span
-                              className="inline-block w-0.5 animate-pulse bg-current opacity-70"
-                              style={{ height: "1em" }}
-                            />
-                          )}
-                      </Bubble>
-                    </MessageContent>
-                  </Message>
-                </MessageScrollerItem>
-              ))}
-            </MessageScrollerContent>
-          </MessageScrollerViewport>
-          <MessageScrollerButton />
-        </MessageScroller>
-      </MessageScrollerProvider>
-
-      {isLoading && !showSuggestions && (
-        <p className="mt-2 flex items-center gap-1.5 text-xs italic text-muted-foreground">
-          <span className="flex gap-0.5">
-            <span
-              className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60"
-              style={{ animationDelay: "0ms" }}
-            />
-            <span
-              className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60"
-              style={{ animationDelay: "150ms" }}
-            />
-            <span
-              className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60"
-              style={{ animationDelay: "300ms" }}
-            />
-          </span>
-        </p>
-      )}
-
-      {showSuggestions && !isLoading && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {suggestions.map((suggestion) => (
-            <Button
-              key={suggestion}
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-7 rounded-full px-2.5 text-xs"
-              onClick={() => sendText(suggestion)}
-            >
-              <CornerDownRight className="size-3 text-muted-foreground" />
-              {suggestion}
-            </Button>
-          ))}
-        </div>
-      )}
-
-      <form
-        className="mt-3"
-        onSubmit={(event) => {
-          event.preventDefault();
-          sendText(draft);
-        }}
-      >
-        <InputGroup>
-          <InputGroupInput
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            placeholder="Type a message…"
-            aria-label="Type a message"
-            onKeyDown={(event) => {
-              if (event.key === "Enter" && !event.shiftKey) {
-                event.preventDefault();
-                sendText(draft);
-              }
-            }}
-          />
-          <InputGroupButton
-            type="submit"
-            size="icon-xs"
-            aria-label="Send message"
-            disabled={!draft.trim() || isLoading}
-          >
-            <Send className="size-4" />
-          </InputGroupButton>
-        </InputGroup>
-      </form>
-
-      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Powered by AI — regex-first for common questions, LLM for everything
-        else. For deeper questions, email me.
-      </p>
     </div>
   );
 }

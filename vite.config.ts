@@ -20,6 +20,7 @@ export default defineConfig({
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tailwindcss(),
     tanstackStart({
+      server: { build: { inlineCss: true } },
       prerender: {
         enabled: true,
       },

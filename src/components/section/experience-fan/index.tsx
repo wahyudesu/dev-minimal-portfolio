@@ -41,7 +41,7 @@ export function ExperienceFan() {
               <img
                 src={talk.image}
                 srcSet={talk.srcSet}
-                sizes="(max-width: 400px) 55vw, 220px"
+                sizes="(max-width: 40rem) 55vw, 220px"
                 alt={talk.title}
                 loading="lazy"
                 style={{ aspectRatio: talk.aspect }}

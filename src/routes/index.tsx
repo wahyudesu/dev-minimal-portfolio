@@ -6,8 +6,10 @@ import {
   ContributionGraph,
   FeaturedRepos,
 } from "@/components/section/contribution-graph";
+import { CredentialList } from "@/components/section/credential-list";
 import { ExperienceFan } from "@/components/section/experience-fan";
 import { ProfileConnections } from "@/components/section/profile-connections";
+import { SpeakingList } from "@/components/section/speaking-list";
 import { SuggestionBar } from "@/components/section/suggestion-bar";
 import { WorkCarousel } from "@/components/section/work-carousel";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
@@ -49,6 +51,7 @@ function HomePage() {
                 alt={profile.name}
                 width={32}
                 height={32}
+                decoding="async"
                 className="size-8 shrink-0 rounded-xl object-cover ring-1 ring-border sm:size-12"
               />
               <div className="min-w-0">
@@ -124,6 +127,10 @@ function HomePage() {
           <div className="-mx-5 overflow-x-clip pt-16 pb-10 sm:-mx-8 sm:pt-24 sm:pb-12">
             <ExperienceFan />
           </div>
+
+          <SpeakingList />
+
+          <CredentialList />
 
           <ArticleList articles={articles} />
 

@@ -89,7 +89,7 @@ export function ProfileConnections({ counts }: { counts: SocialCounts }) {
             ) : (
               <span
                 key={collaboration.name}
-                className="text-xs text-muted-foreground/60"
+                className="text-xs text-muted-foreground"
                 title={`${collaboration.name}: link coming soon`}
               >
                 {collaboration.name}

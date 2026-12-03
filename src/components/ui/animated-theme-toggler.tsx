@@ -1,7 +1,5 @@
-import { useTheme } from "fumadocs-ui/provider/base";
 import { Moon, Sun } from "lucide-react";
-import { AnimatePresence, domAnimation, LazyMotion } from "motion/react";
-import * as m from "motion/react-m";
+import { useTheme } from "next-themes";
 import { useCallback, useRef, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
@@ -94,31 +92,26 @@ export const AnimatedThemeToggler = ({
       )}
       type="button"
     >
-      <LazyMotion features={domAnimation}>
-        <AnimatePresence mode="wait" initial={false}>
-          {darkMode ? (
-            <m.span
-              key="sun-icon"
-              initial={{ opacity: 0, scale: 0.55, rotate: 25 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.33 }}
-            >
-              <Sun className="size-[18px] text-foreground" strokeWidth={1.8} />
-            </m.span>
-          ) : (
-            <m.span
-              key="moon-icon"
-              initial={{ opacity: 0, scale: 0.55, rotate: -25 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.33 }}
-            >
-              <Moon className="size-[18px] text-foreground" strokeWidth={1.8} />
-            </m.span>
+      <span className="relative grid size-[18px] place-items-center">
+        <Sun
+          className={cn(
+            "col-start-1 row-start-1 size-[18px] text-foreground transition-all duration-300 ease-out motion-reduce:transition-none",
+            darkMode
+              ? "scale-100 rotate-0 opacity-100"
+              : "scale-50 -rotate-25 opacity-0",
           )}
-        </AnimatePresence>
-      </LazyMotion>
+          strokeWidth={1.8}
+        />
+        <Moon
+          className={cn(
+            "col-start-1 row-start-1 size-[18px] text-foreground transition-all duration-300 ease-out motion-reduce:transition-none",
+            darkMode
+              ? "scale-50 rotate-25 opacity-0"
+              : "scale-100 rotate-0 opacity-100",
+          )}
+          strokeWidth={1.8}
+        />
+      </span>
     </button>
   );
 };
