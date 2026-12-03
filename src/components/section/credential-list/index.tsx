@@ -32,11 +32,11 @@ function CredentialCard({ credential }: { credential: Credential }) {
           className="aspect-16/10 w-full rounded-lg object-contain"
         />
       </div>
-      <CardContent>
+      <CardContent className="bg-muted py-2">
         <CardTitle>{credential.title}</CardTitle>
         <CardDescription>{credential.issuer}</CardDescription>
       </CardContent>
-      <CardFooter className="justify-end">
+      <CardFooter className="bg-muted border-none justify-end">
         {credential.href ? (
           <Button
             variant="outline"

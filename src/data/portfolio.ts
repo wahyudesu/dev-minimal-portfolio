@@ -361,8 +361,8 @@ const talkEntries: Talk[] = [
     srcSet:
       "/speaking/datacareertalk-220.webp 220w, /speaking/datacareertalk-440.webp 440w, /speaking/datacareertalk-660.webp 660w",
     aspect: 0.8,
-    community: "Data & AI Career Talk",
-    title: "Dari Kampus ke Industri",
+    community: "",
+    title: "Dari Kampus ke Industri: Data & AI Career Talk",
     date: "December 2026",
   },
   {
