@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 import { SectionHeading } from "@/components/blocks";
 import BounceCards from "@/components/bounce-cards";
-import { sections, talks } from "@/data/portfolio";
+import { sections, type Talk, talks } from "@/data/portfolio";
 
 /** Mobile swaps the fan for a one-poster-per-swipe carousel; the fan spread won't fit 360px. */
 function useCompact() {
@@ -15,6 +15,20 @@ function useCompact() {
     return () => query.removeEventListener("change", update);
   }, []);
   return compact;
+}
+
+function TalkPoster({ talk }: { talk: Talk }) {
+  return (
+    <img
+      src={talk.image}
+      srcSet={talk.srcSet}
+      sizes="(max-width: 40rem) 55vw, 220px"
+      alt={`${talk.community} — ${talk.title}`}
+      loading="lazy"
+      style={{ aspectRatio: talk.aspect }}
+      className="h-auto w-full max-w-[220px] rounded-2xl border-[3px] border-(--speaking-card-border) object-cover shadow-[0_1px_2px_rgba(0,0,0,0.12),0_10px_28px_-6px_rgba(0,0,0,0.32)]"
+    />
+  );
 }
 
 export function ExperienceFan() {
@@ -30,25 +44,26 @@ export function ExperienceFan() {
       </div>
       {compact ? (
         <div className="flex snap-x snap-mandatory overflow-x-auto pb-14">
-          {talks.map((talk) => (
-            <a
-              key={talk.image}
-              href={talk.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-[55%] shrink-0 snap-center items-center justify-center px-3"
-            >
-              <img
-                src={talk.image}
-                srcSet={talk.srcSet}
-                sizes="(max-width: 40rem) 55vw, 220px"
-                alt={talk.title}
-                loading="lazy"
-                style={{ aspectRatio: talk.aspect }}
-                className="h-auto w-full max-w-[220px] rounded-2xl border-[3px] border-(--speaking-card-border) object-cover shadow-[0_1px_2px_rgba(0,0,0,0.12),0_10px_28px_-6px_rgba(0,0,0,0.32)]"
-              />
-            </a>
-          ))}
+          {talks.map((talk) =>
+            talk.href ? (
+              <a
+                key={talk.image}
+                href={talk.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-[55%] shrink-0 snap-center items-center justify-center px-3"
+              >
+                <TalkPoster talk={talk} />
+              </a>
+            ) : (
+              <div
+                key={talk.image}
+                className="flex w-[55%] shrink-0 snap-center items-center justify-center px-3"
+              >
+                <TalkPoster talk={talk} />
+              </div>
+            ),
+          )}
         </div>
       ) : (
         <div className="-mx-8 flex touch-pan-y justify-center pb-16">
@@ -56,7 +71,7 @@ export function ExperienceFan() {
             images={talks.map((talk) => ({
               src: talk.image,
               srcSet: talk.srcSet,
-              alt: talk.title,
+              alt: `${talk.community} — ${talk.title}`,
               aspect: talk.aspect,
             }))}
             sizes="195px"
@@ -75,9 +90,10 @@ export function ExperienceFan() {
             radius={25}
             shadow
             enableHover
-            onCardClick={(i) =>
-              window.open(talks[i].href, "_blank", "noopener")
-            }
+            onCardClick={(i) => {
+              const href = talks[i]?.href;
+              if (href) window.open(href, "_blank", "noopener");
+            }}
           />
         </div>
       )}
@@ -85,7 +101,9 @@ export function ExperienceFan() {
         <span className="font-semibold tabular-nums">{talks.length}+</span>{" "}
         <span className="text-muted-foreground">speaking events</span>
       </p>
-      <p className="sr-only">{talks.map((talk) => talk.title).join(". ")}</p>
+      <p className="sr-only">
+        {talks.map((talk) => `${talk.community} — ${talk.title}`).join(". ")}
+      </p>
     </section>
   );
 }

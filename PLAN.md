@@ -1,15 +1,16 @@
-- hero nya jadikan satu style di antara 2 paragraf tersebut
-- toggle theme kenapa opacity nya rendah bgt ya, warna nya kurang sama ama
-- samain brands hover dari brands ama company
-- SEO ma meta tags, favicon dll, pastiin siap publish
-- streaming chat nya pake bawaan vercel ai sdk aja, jgn custom/scratch
-- kecilin contributions commit nya, lebih ke panjangnya sih
-- line di panel hapus aja dah
-- sesuaikan panel kalau dibuka di mobile jdi kayak gmn
-- warna theme nya, gelap terangnya inspired dari website ini...
-- personalize lgi footernya
-- bikin og images references -> https://www.ogimage.gallery/
+- tambahin speaker @datacareertalk.jpg dari self
+- tambahin credentials ai in business dan https://www.datacamp.com/completed/statement-of-accomplishment/course/d758f80231e5e3ac72b943281964f337666126da
+- yg credentials, tombolnya hanya di tombol "verify" saja dan ganti "view", pindah ke pojk bwh kanan, jdi gabisa diklik dri cardnya, hapus tanggal, warna background itu tergatnung dri theme,
+- hapus total project di sebelah tombol kiri kanan
+- mau mastiin gasemua selected work ini bisa punya case study dan diklik kna page nya
+- ini Open Source Contributions dan Speaking gapnya kejauhan euy
 
+- SEO ma meta tags, favicon dll, pastiin siap publish
+- bikin og images references -> https://www.ogimage.gallery/
+- animate with skills and references
+- hover brands & companies
+- isi regex output
+- finalisasi ai agent panel
 humans
 
 - cobak dibikin detail event yg pernah gw bikin

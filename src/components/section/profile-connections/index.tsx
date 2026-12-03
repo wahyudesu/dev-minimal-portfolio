@@ -1,6 +1,13 @@
 import { BrandLink } from "@/components/brand-mark";
 import { SocialGlyph } from "@/components/social-icons";
-import { HelpPopover } from "@/components/ui/help-popover";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card";
+import { Separator } from "@/components/ui/separator";
 import {
   collaborations,
   profile,
@@ -17,47 +24,51 @@ function SocialButton({
   social: Social;
   followers: string;
 }) {
-  const label = `${social.label} · ${followers} followers`;
-  const badge =
-    "inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground";
-  const content = (
-    <>
-      <SocialGlyph name={social.icon} className="size-3" />
-      <span className="tabular-nums">{followers}</span>
-    </>
-  );
-
   const badgeElement = social.href ? (
-    <a
-      href={social.href}
-      target="_blank"
-      rel="noreferrer"
-      className={badge}
-      aria-label={label}
+    <Button
+      variant="outline"
+      size="xs"
+      className="rounded-full"
+      aria-label={`${social.label} · ${followers} followers`}
+      render={<a href={social.href} target="_blank" rel="noreferrer" />}
     >
-      {content}
-    </a>
+      <SocialGlyph
+        name={social.icon}
+        className="size-3 text-muted-foreground"
+      />
+      <span className="tabular-nums">{followers}</span>
+    </Button>
   ) : (
-    <span className={`${badge} opacity-60`}>{content}</span>
+    <Badge variant="outline" className="h-6 gap-1.5 py-0 opacity-60">
+      <SocialGlyph
+        name={social.icon}
+        className="size-3 text-muted-foreground"
+      />
+      <span className="tabular-nums">{followers}</span>
+    </Badge>
   );
 
   if (!social.username) return badgeElement;
 
   return (
-    <HelpPopover
-      title={social.label}
-      description={social.username}
-      align="start"
-    >
-      {badgeElement}
-    </HelpPopover>
+    <HoverCard>
+      <HoverCardTrigger render={badgeElement} />
+      <HoverCardContent
+        align="start"
+        sideOffset={6}
+        className="w-auto px-3 py-2 text-xs"
+      >
+        <span className="block font-semibold">{social.label}</span>
+        <span className="block text-muted-foreground">{social.username}</span>
+      </HoverCardContent>
+    </HoverCard>
   );
 }
 
 /** Socials on the left, featured brands on the right. */
 export function ProfileConnections({ counts }: { counts: SocialCounts }) {
   return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+    <div className="flex flex-col gap-5 sm:flex-row sm:items-stretch sm:justify-between sm:gap-8">
       <div className="max-w-[19rem]">
         <p className="mb-2 text-xs font-medium text-muted-foreground">
           Connect with me
@@ -73,6 +84,8 @@ export function ProfileConnections({ counts }: { counts: SocialCounts }) {
         </div>
       </div>
 
+      <Separator orientation="vertical" className="hidden sm:block" />
+
       <div className="sm:max-w-[45%] sm:text-right">
         <p className="text-xs text-muted-foreground">
           {profile.collaborationLabel}
@@ -87,13 +100,19 @@ export function ProfileConnections({ counts }: { counts: SocialCounts }) {
                 className="gap-1 text-xs text-muted-foreground"
               />
             ) : (
-              <span
-                key={collaboration.name}
-                className="text-xs text-muted-foreground"
-                title={`${collaboration.name}: link coming soon`}
-              >
-                {collaboration.name}
-              </span>
+              <HoverCard key={collaboration.name}>
+                <HoverCardTrigger
+                  render={<span className="text-xs text-muted-foreground" />}
+                >
+                  {collaboration.name}
+                </HoverCardTrigger>
+                <HoverCardContent
+                  sideOffset={6}
+                  className="w-auto px-3 py-2 text-xs"
+                >
+                  {collaboration.name}: link coming soon
+                </HoverCardContent>
+              </HoverCard>
             ),
           )}
         </div>

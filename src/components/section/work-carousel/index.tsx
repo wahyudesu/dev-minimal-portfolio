@@ -1,46 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  useCarousel,
+  CarouselNext,
+  CarouselPrevious,
 } from "@/components/ui/carousel";
 import { FALLBACK_TINT, sections } from "@/data/portfolio";
 import type { WorkItem } from "@/server/work";
-
-function WorkCarouselControls({ count }: { count: number }) {
-  const { api, canScrollPrev, canScrollNext } = useCarousel();
-
-  return (
-    <div className="mt-5 flex items-center justify-end gap-2">
-      <span className="mr-2 text-xs tabular-nums text-muted-foreground">
-        {String(count).padStart(2, "0")} projects
-      </span>
-      <Button
-        variant="outline"
-        size="icon"
-        aria-label="Previous work"
-        title="Previous work"
-        onClick={() => api?.scrollPrev()}
-        disabled={!canScrollPrev}
-      >
-        <ArrowLeft />
-      </Button>
-      <Button
-        variant="outline"
-        size="icon"
-        aria-label="Next work"
-        title="Next work"
-        onClick={() => api?.scrollNext()}
-        disabled={!canScrollNext}
-      >
-        <ArrowRight />
-      </Button>
-    </div>
-  );
-}
 
 function WorkCard({ item }: { item: WorkItem }) {
   const className =
@@ -97,20 +65,6 @@ function WorkCard({ item }: { item: WorkItem }) {
     </>
   );
 
-  if (item.href) {
-    return (
-      <a
-        href={item.href}
-        aria-label={`Open ${item.title}`}
-        draggable={false}
-        className={className}
-        style={{ backgroundColor: item.tint ?? FALLBACK_TINT }}
-      >
-        {content}
-      </a>
-    );
-  }
-
   return (
     <Link
       to="/work/$slug"
@@ -136,7 +90,8 @@ export function WorkCarousel({ items }: { items: WorkItem[] }) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <WorkCarouselControls count={items.length} />
+        <CarouselPrevious className="top-1/2 -left-3 hidden -translate-y-1/2 sm:inline-flex" />
+        <CarouselNext className="top-1/2 -right-3 hidden -translate-y-1/2 sm:inline-flex" />
       </Carousel>
     </section>
   );
