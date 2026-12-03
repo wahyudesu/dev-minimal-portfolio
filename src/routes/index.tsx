@@ -13,7 +13,10 @@ import { SpeakingList } from "@/components/section/speaking-list";
 import { SuggestionBar } from "@/components/section/suggestion-bar";
 import { WorkCarousel } from "@/components/section/work-carousel";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Component as HoverLink } from "@/components/ui/hover-link-animation";
+import { Separator } from "@/components/ui/separator";
 import {
   currentCompany,
   previousCompanies,
@@ -46,14 +49,15 @@ function HomePage() {
         <div className="page-width pt-10 sm:pt-14">
           <section aria-label="Introduction" className="pb-6">
             <div className="flex items-center gap-4">
-              <img
-                src={profile.avatar}
-                alt={profile.name}
-                width={32}
-                height={32}
-                decoding="async"
-                className="size-8 shrink-0 rounded-xl object-cover ring-1 ring-border sm:size-12"
-              />
+              <Avatar className="size-8 rounded-xl sm:size-12">
+                <AvatarImage
+                  src={profile.avatar}
+                  alt={profile.name}
+                  loading="eager"
+                  decoding="async"
+                />
+                <AvatarFallback className="rounded-xl">WIM</AvatarFallback>
+              </Avatar>
               <div className="min-w-0">
                 <h1 className="font-heading text-lg tracking-normal text-foreground sm:text-xl">
                   {profile.name}
@@ -101,30 +105,28 @@ function HomePage() {
             </div>
           </section>
 
-          <hr className="mb-6 border-border" />
+          <div className="my-6">
+            <Separator />
+          </div>
 
           <ProfileConnections counts={socialCounts} />
 
-          <div className="mt-12 sm:mt-20">
+          <div className="mt-16 sm:mt-24">
             <SectionHeading
               title={sections.work.title}
-              badge={
-                <span className="rounded-full border border-border bg-paper-soft px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-                  In progress
-                </span>
-              }
+              badge={<Badge variant="outline">In progress</Badge>}
             />
 
             <WorkCarousel items={workItems} />
 
-            <div className="pt-16 pb-10 sm:pt-24 sm:pb-12">
+            <div className="pt-16 sm:pt-24">
               <FeaturedRepos />
               <ContributionGraph data={contributions} />
             </div>
           </div>
 
           {/* Speaking spills wider than the page-width sections around it. */}
-          <div className="-mx-5 overflow-x-clip pt-16 pb-10 sm:-mx-8 sm:pt-24 sm:pb-12">
+          <div className="-mx-5 overflow-x-clip pt-10 pb-10 sm:-mx-8 sm:pt-12 sm:pb-12">
             <ExperienceFan />
           </div>
 

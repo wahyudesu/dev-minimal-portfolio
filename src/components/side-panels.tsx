@@ -13,7 +13,12 @@ import {
 } from "react";
 import type { ChatKick } from "@/components/chat-panel";
 import { Button } from "@/components/ui/button";
-import { HelpPopover } from "@/components/ui/help-popover";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 type PanelKey = "game" | "resume" | "chat";
 
@@ -55,6 +60,12 @@ const SidebarContext = createContext<SidebarState | null>(null);
 
 /** The sidebar is part of the layout, so opening it shrinks the page content. */
 export function SidebarProvider({ children }: { children: ReactNode }) {
+  return (
+    <TooltipProvider>{<SidebarShell>{children}</SidebarShell>}</TooltipProvider>
+  );
+}
+
+function SidebarShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<PanelKey>("game");
   const [chatKick, setChatKick] = useState<ChatKick | null>(null);
@@ -114,17 +125,22 @@ export function HeaderPanels() {
   return panels.map(({ key, label, icon: Icon }) => {
     const selected = open && active === key;
     return (
-      <HelpPopover key={key} title={label}>
-        <Button
-          variant={selected ? "secondary" : "ghost"}
-          size="icon"
-          aria-label={label}
-          aria-pressed={selected}
-          onClick={() => toggle(key)}
-        >
-          <Icon className="size-[18px]" strokeWidth={1.8} />
-        </Button>
-      </HelpPopover>
+      <Tooltip key={key}>
+        <TooltipTrigger
+          render={
+            <Button
+              variant={selected ? "secondary" : "ghost"}
+              size="icon"
+              aria-label={label}
+              aria-pressed={selected}
+              onClick={() => toggle(key)}
+            >
+              <Icon className="size-[18px]" strokeWidth={1.8} />
+            </Button>
+          }
+        />
+        <TooltipContent>{label}</TooltipContent>
+      </Tooltip>
     );
   });
 }

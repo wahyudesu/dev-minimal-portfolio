@@ -18,8 +18,6 @@ export const docs = defineDocs({
       /** Cover image path under /public, required for every entry. */
       image: z.string(),
       tags: z.array(z.string()).default([]),
-      /** Overrides the "Read case study" target for entries without a full case-study page. */
-      href: z.string().optional(),
       /** Predefined card background color; falls back to a neutral gray when absent. */
       tint: z.string().optional(),
     }),

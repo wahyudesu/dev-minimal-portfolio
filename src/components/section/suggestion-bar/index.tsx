@@ -9,7 +9,7 @@ export function SuggestionBar() {
   return (
     <div
       aria-label="Suggestions"
-      className="scrollbar-none mt-6 flex gap-2 overflow-x-auto overscroll-x-contain pb-1"
+      className="scrollbar-none mt-12 flex gap-2 overflow-x-auto overscroll-x-contain pb-1 sm:mt-16"
     >
       {quickSuggestions.map((suggestion) => (
         <Button

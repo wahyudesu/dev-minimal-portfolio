@@ -1,18 +1,25 @@
 import { HeaderPanels } from "@/components/side-panels";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
-import { HelpPopover } from "@/components/ui/help-popover";
 import { Component as HoverLink } from "@/components/ui/hover-link-animation";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { profile } from "@/data/portfolio";
 
 /** Light is the default; the saved preference is owned by next-themes. */
 export function ThemeToggle() {
   return (
-    <HelpPopover
-      title="Theme"
-      description="Switch between light and dark mode."
-    >
-      <AnimatedThemeToggler className="size-8 p-0 text-foreground hover:bg-muted" />
-    </HelpPopover>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <AnimatedThemeToggler className="size-8 p-0 text-foreground hover:bg-muted" />
+        }
+      />
+      <TooltipContent>Switch between light and dark mode</TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -21,8 +28,10 @@ export function SiteHeader() {
     <header className="bg-background">
       <div className="page-width flex h-20 items-center">
         <div className="ml-auto flex items-center gap-1">
-          <ThemeToggle />
-          <HeaderPanels />
+          <TooltipProvider>
+            <ThemeToggle />
+            <HeaderPanels />
+          </TooltipProvider>
         </div>
       </div>
     </header>

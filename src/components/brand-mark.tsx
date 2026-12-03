@@ -1,17 +1,15 @@
 import { cn } from "cn";
 import { useState } from "react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { Collaboration, Company } from "@/data/portfolio";
 
 type BrandMarkSize = "xs" | "sm" | "md" | "lg";
 
-const sizes: Record<
-  BrandMarkSize,
-  { box: string; text: string; logo: string }
-> = {
-  xs: { box: "size-4 rounded", text: "text-[9px]", logo: "size-3" },
-  sm: { box: "size-5 rounded-md", text: "text-[10px]", logo: "size-4" },
-  md: { box: "size-7 rounded-lg", text: "text-xs", logo: "size-5" },
-  lg: { box: "size-10 rounded-xl", text: "text-sm", logo: "size-7" },
+const sizes: Record<BrandMarkSize, { box: string; text: string }> = {
+  xs: { box: "size-4", text: "text-[9px]" },
+  sm: { box: "size-5", text: "text-[10px]" },
+  md: { box: "size-7", text: "text-xs" },
+  lg: { box: "size-10", text: "text-sm" },
 };
 
 /** Brand name with its mark, as one link to the brand's site. */
@@ -56,29 +54,25 @@ export function BrandMark({
   const [failed, setFailed] = useState(false);
   const showLogo = Boolean(brand.logo) && !failed;
   return (
-    <span
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center overflow-hidden",
-        sizeClass.box,
-        showLogo ? "bg-card ring-1 ring-border" : "font-semibold text-white/95",
-      )}
-      style={showLogo ? undefined : { backgroundColor: tint }}
-      aria-hidden
-    >
-      {showLogo ? (
-        <img
-          src={brand.logo}
-          alt=""
-          width={64}
-          height={64}
-          loading="lazy"
-          decoding="async"
-          className={cn("object-contain", sizeClass.logo)}
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <span className={sizeClass.text}>{initial}</span>
-      )}
+    <span className="inline-flex shrink-0">
+      <Avatar className={cn("rounded-[inherit]", sizeClass.box)}>
+        {showLogo ? (
+          <AvatarImage
+            src={brand.logo}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="object-contain"
+            onError={() => setFailed(true)}
+          />
+        ) : null}
+        <AvatarFallback
+          className={cn("font-semibold text-white/95", sizeClass.text)}
+          style={{ backgroundColor: tint }}
+        >
+          {initial}
+        </AvatarFallback>
+      </Avatar>
     </span>
   );
 }

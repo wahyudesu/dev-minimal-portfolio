@@ -1,58 +1,103 @@
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/blocks";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
 import { type Credential, credentials, sections } from "@/data/portfolio";
 
-function CredentialRow({ credential }: { credential: Credential }) {
-  const className =
-    "relative -mx-3 flex flex-col gap-2 px-3 py-5 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-start sm:gap-10 sm:py-6";
+/** Two certificates per view; older ones live on LinkedIn. */
+const MAX_CREDENTIALS = 5;
 
-  const content = (
-    <>
-      <p className="order-2 text-xs tabular-nums text-muted-foreground sm:order-1">
-        {credential.date}
-      </p>
-      <div className="order-1 min-w-0 sm:order-2">
-        <h3 className="text-base leading-snug font-semibold sm:text-lg">
-          {credential.title}
-        </h3>
-        <p className="mt-1.5 text-sm text-muted-foreground">
-          {credential.issuer}
-        </p>
+function CredentialCard({ credential }: { credential: Credential }) {
+  return (
+    <Card size="sm" className="h-full gap-0">
+      <div className="bg-muted px-3 pt-3">
+        <img
+          src={credential.image}
+          alt={`${credential.title} certificate — ${credential.issuer}`}
+          width={credential.width}
+          height={credential.height}
+          loading="lazy"
+          decoding="async"
+          className="aspect-16/10 w-full rounded-lg object-contain"
+        />
       </div>
-      {credential.href ? (
-        <ArrowUpRight className="order-3 absolute right-3 top-5 size-4 shrink-0 text-muted-foreground transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground sm:static sm:mt-0 sm:size-5" />
-      ) : null}
-    </>
+      <CardContent>
+        <CardTitle>{credential.title}</CardTitle>
+        <CardDescription>{credential.issuer}</CardDescription>
+      </CardContent>
+      <CardFooter className="justify-end">
+        {credential.href ? (
+          <Button
+            variant="outline"
+            size="sm"
+            render={
+              <a href={credential.href} target="_blank" rel="noreferrer" />
+            }
+          >
+            Verify
+            <ArrowUpRight />
+            <span className="sr-only"> {credential.title}</span>
+          </Button>
+        ) : null}
+      </CardFooter>
+    </Card>
   );
+}
 
-  if (credential.href) {
-    return (
-      <a
-        href={credential.href}
-        target="_blank"
-        rel="noreferrer"
-        className={`${className} group transition-colors hover:bg-muted/60`}
+function CredentialControls() {
+  return (
+    <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
+      <Button
+        variant="outline"
+        render={
+          <a
+            href={sections.credentials.more.href}
+            target="_blank"
+            rel="noreferrer"
+          />
+        }
       >
-        {content}
-      </a>
-    );
-  }
-  return <div className={className}>{content}</div>;
+        {sections.credentials.more.label}
+        <ArrowUpRight />
+      </Button>
+    </div>
+  );
 }
 
 export function CredentialList() {
+  const items = credentials.slice(0, MAX_CREDENTIALS);
+
   return (
     <section
       id="credentials"
       aria-label={sections.credentials.title}
-      className="py-12 sm:py-16"
+      className="mt-16 sm:mt-24"
     >
       <SectionHeading title={sections.credentials.title} />
-      <div className="divide-y divide-border border-t border-border">
-        {credentials.map((credential) => (
-          <CredentialRow key={credential.title} credential={credential} />
-        ))}
-      </div>
+      <Carousel opts={{ align: "start" }} className="w-full">
+        <CarouselContent>
+          {items.map((credential) => (
+            <CarouselItem
+              key={credential.title}
+              className="basis-full sm:basis-1/2"
+            >
+              <CredentialCard credential={credential} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CredentialControls />
+      </Carousel>
     </section>
   );
 }

@@ -4,12 +4,16 @@
 
 # Stable public media refreshed in place.
 /brands/*
+  Cache-Control: public, max-age=2592000
 /speaking/*
+  Cache-Control: public, max-age=2592000
 /work/*
+  Cache-Control: public, max-age=2592000
 /avatar.webp
   Cache-Control: public, max-age=2592000
 
 /icon.svg
+  Cache-Control: public, max-age=86400
 /manifest.webmanifest
   Cache-Control: public, max-age=86400
 

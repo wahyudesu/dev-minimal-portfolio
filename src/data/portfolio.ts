@@ -52,12 +52,12 @@ export const profile = {
     tools: [
       { label: "Fumadocs", href: "https://fumadocs.dev" },
       {
-        label: "OpenNext",
-        href: "https://opennext.js.org/cloudflare",
+        label: "Tanstak start",
+        href: "https://tanstack.com/start/latest",
       },
       { label: "takumi js", href: "https://takumi.kane.tw/docs/" },
     ],
-    lastUpdated: "9 November 2026",
+    lastUpdated: "3 December 2026",
   },
 };
 
@@ -79,6 +79,10 @@ export const sections = {
   },
   credentials: {
     title: "Selected Credentials",
+    more: {
+      label: "More certificates on LinkedIn",
+      href: "https://www.linkedin.com/in/wahyuikbalmaulana/details/certifications/",
+    },
   },
 };
 
@@ -321,19 +325,53 @@ export type Talk = {
   srcSet: string;
   /** Width/height of the poster; sizes the speaking card. */
   aspect: number;
+  /** Community or event organizer, shown above the title in the list. */
+  community: string;
   title: string;
   /** Month + year shown in the info list under the fan. */
   date: string;
-  href: string;
+  /** Public event link; the poster is not clickable when absent. */
+  href?: string;
 };
 
-export const talks: Talk[] = [
+const MONTH_INDEX: Record<string, number> = {
+  January: 0,
+  February: 1,
+  March: 2,
+  April: 3,
+  May: 4,
+  June: 5,
+  July: 6,
+  August: 7,
+  September: 8,
+  October: 9,
+  November: 10,
+  December: 11,
+};
+
+/** "December 2025" → a sortable integer. */
+function monthYearKey(date: string) {
+  const [month, year] = date.split(" ");
+  return Number(year) * 12 + (MONTH_INDEX[month] ?? 0);
+}
+
+const talkEntries: Talk[] = [
+  {
+    image: "/speaking/datacareertalk-660.webp",
+    srcSet:
+      "/speaking/datacareertalk-220.webp 220w, /speaking/datacareertalk-440.webp 440w, /speaking/datacareertalk-660.webp 660w",
+    aspect: 0.8,
+    community: "Data & AI Career Talk",
+    title: "Dari Kampus ke Industri",
+    date: "December 2026",
+  },
   {
     image: "/speaking/sorcerer-660.webp",
     srcSet:
       "/speaking/sorcerer-220.webp 220w, /speaking/sorcerer-440.webp 440w, /speaking/sorcerer-660.webp 660w",
     aspect: 0.8,
-    title: "Data Sorcerers — Sorcery Talks: Data Power Play, Web Scraping",
+    community: "Data Sorcerers",
+    title: "Sorcery Talks: Data Power Play, Web Scraping",
     date: "December 2025",
     href: "https://www.linkedin.com/posts/data-sorcerers_sorcery-talks-data-power-play-activity-7408702984945053698-iu_B",
   },
@@ -342,7 +380,8 @@ export const talks: Talk[] = [
     srcSet:
       "/speaking/dewatalks-220.webp 220w, /speaking/dewatalks-440.webp 440w, /speaking/dewatalks-660.webp 660w",
     aspect: 0.8,
-    title: "Dewatalks — Building websites with AI",
+    community: "Dewatalks",
+    title: "Building websites with AI",
     date: "October 2026",
     href: "https://www.instagram.com/p/DPgI0cUjh6d/",
   },
@@ -351,7 +390,8 @@ export const talks: Talk[] = [
     srcSet:
       "/speaking/artifisial-220.webp 220w, /speaking/artifisial-440.webp 440w, /speaking/artifisial-660.webp 660w",
     aspect: 0.8,
-    title: "Artifisial — Community Meet Up #3: AI for Students",
+    community: "Artifisial",
+    title: "Community Meet Up #3: AI for Students",
     date: "November 2025",
     href: "https://www.instagram.com/p/DQ8Wrb_kZBj/",
   },
@@ -360,8 +400,8 @@ export const talks: Talk[] = [
     srcSet:
       "/speaking/jagoanhosting-220.webp 220w, /speaking/jagoanhosting-440.webp 440w, /speaking/jagoanhosting-660.webp 660w",
     aspect: 0.8,
-    title:
-      "JagoanHosting — Tech Corner: AI Agent Harness, Basics to Production",
+    community: "JagoanHosting",
+    title: "Tech Corner: AI Agent Harness, Basics to Production",
     date: "November 2026",
     href: "https://www.instagram.com/p/DfTmhWQgivp/",
   },
@@ -370,7 +410,8 @@ export const talks: Talk[] = [
     srcSet:
       "/speaking/fydemy-220.webp 220w, /speaking/fydemy-440.webp 440w, /speaking/fydemy-660.webp 660w",
     aspect: 0.8,
-    title: "Fydemy — SME Accelerator Hackathon Batch 2",
+    community: "Fydemy",
+    title: "SME Accelerator Hackathon Batch 2",
     date: "June 2026",
     href: "https://www.instagram.com/p/DYoGdGJyLmc/",
   },
@@ -379,7 +420,8 @@ export const talks: Talk[] = [
     srcSet:
       "/speaking/temanremote-220.webp 220w, /speaking/temanremote-440.webp 440w, /speaking/temanremote-660.webp 660w",
     aspect: 1,
-    title: "TemanRemote — Kerja Remote Jepang",
+    community: "TemanRemote",
+    title: "Kerja Remote Jepang",
     date: "May 2025",
     href: "https://goakal.com/temanremote/japan",
   },
@@ -388,12 +430,17 @@ export const talks: Talk[] = [
     srcSet:
       "/speaking/gdgoc.pens-220.webp 220w, /speaking/gdgoc.pens-440.webp 440w, /speaking/gdgoc.pens-660.webp 660w",
     aspect: 0.8,
-    title:
-      "GDGoC PENS — Tech Talk 1: Learning Data Science During the Era of AI",
+    community: "GDGoC PENS",
+    title: "Tech Talk 1: Learning Data Science During the Era of AI",
     date: "March 2026",
     href: "https://www.instagram.com/p/DVc-p7qD2p9/",
   },
 ];
+
+/** Newest talk first everywhere: the poster fan, the mobile carousel and the list. */
+export const talks: Talk[] = [...talkEntries].sort(
+  (a, b) => monthYearKey(b.date) - monthYearKey(a.date),
+);
 
 /** Cover background when an entry defines no tint of its own. */
 export const FALLBACK_TINT = "oklch(0.45 0 0)";
@@ -402,22 +449,38 @@ export type Credential = {
   title: string;
   /** Organization that issued the certificate. */
   issuer: string;
-  /** Month + year shown in the info column. */
-  date: string;
-  /** Public verification URL; the row renders as plain text without one. */
+  /** Certificate artwork; webp rendered inside the carousel card. */
+  image: string;
+  /** Intrinsic artwork size, used for the image aspect ratio. */
+  width: number;
+  height: number;
+  /** Public verification URL; the card renders as plain text without one. */
   href?: string;
 };
 
-// Sample credentials — replace with real certificates and verification URLs.
 export const credentials: Credential[] = [
   {
-    title: "Machine Learning Specialization",
-    issuer: "DeepLearning.AI · Stanford Online",
-    date: "September 2026",
+    title: "Teaching AI Fluency",
+    issuer: "Claude Academy",
+    image: "/certificate/claude-academy-badge.webp",
+    width: 1600,
+    height: 1172,
+    href: "https://academy.claude.com/verify/d2b7008b412d0009e1d46f32e952a816",
   },
   {
-    title: "TensorFlow Developer Certificate",
-    issuer: "Google",
-    date: "June 2026",
+    title: "Implementing AI in Business",
+    issuer: "DataCamp",
+    image: "/certificate/ai-business.webp",
+    width: 1287,
+    height: 742,
+    href: "https://www.datacamp.com/completed/statement-of-accomplishment/course/d758f80231e5e3ac72b943281964f337666126da",
+  },
+  {
+    title: "AI Engineer for Data Scientists Associate",
+    issuer: "DataCamp",
+    image: "/certificate/ai-engineer.webp",
+    width: 1283,
+    height: 737,
+    href: "https://www.datacamp.com/certificate/AEDS0010393718964",
   },
 ];

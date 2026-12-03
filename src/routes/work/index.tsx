@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { sections } from "@/data/portfolio";
 import type { WorkItem } from "@/server/work";
 import { loadWorkItems } from "@/server/work";
@@ -63,18 +64,6 @@ function WorkCard({ item }: { item: WorkItem }) {
     </>
   );
 
-  if (item.href) {
-    return (
-      <a
-        href={item.href}
-        className={className}
-        style={{ backgroundColor: item.tint ?? fallbackTint }}
-      >
-        {content}
-      </a>
-    );
-  }
-
   return (
     <Link
       to="/work/$slug"
@@ -101,13 +90,13 @@ function WorkPage() {
             {sections.work.description}
           </p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-paper-soft px-3 py-1 text-xs font-medium text-muted-foreground">
+        <Badge variant="outline" className="h-auto py-1">
           <span className="relative flex size-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:animate-none" />
             <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
           </span>
           In progress
-        </span>
+        </Badge>
       </header>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 sm:gap-8">
