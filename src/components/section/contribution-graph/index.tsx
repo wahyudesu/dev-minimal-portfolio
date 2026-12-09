@@ -1,5 +1,6 @@
 import { ArrowUpRight, Star } from "lucide-react";
 import { CalendarHeatmap } from "@/components/calendar-heatmap";
+import { Button } from "@/components/ui/button";
 import { featuredRepos } from "@/data/portfolio";
 import { type CalendarDay, CONTRIBUTIONS } from "@/lib/heatmap";
 
@@ -23,15 +24,20 @@ export function FeaturedRepos() {
         <h2 className="text-sm font-semibold text-foreground">
           Open Source Contributions
         </h2>
-        <a
-          href="https://github.com/wahyudesu"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+        <Button
+          variant="ghost"
+          size="sm"
+          render={
+            <a
+              href="https://github.com/wahyudesu"
+              target="_blank"
+              rel="noreferrer"
+            />
+          }
         >
           More on GitHub
-          <ArrowUpRight className="size-3.5" />
-        </a>
+          <ArrowUpRight />
+        </Button>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         {featuredRepos.map((repo) => (

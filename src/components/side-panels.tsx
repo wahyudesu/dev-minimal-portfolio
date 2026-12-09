@@ -5,6 +5,7 @@ import {
   Gamepad2,
   Maximize2,
   MessageSquare,
+  Minimize2,
   X,
 } from "lucide-react";
 import {
@@ -279,7 +280,11 @@ function Sidebar() {
             aria-label={expanded ? "Exit fullscreen" : "Fullscreen"}
             aria-pressed={expanded}
           >
-            <Maximize2 className={cn("size-4", expanded && "rotate-45")} />
+            {expanded ? (
+              <Minimize2 className="size-4" />
+            ) : (
+              <Maximize2 className="size-4" />
+            )}
           </Button>
           <Button
             variant="ghost"
@@ -292,8 +297,10 @@ function Sidebar() {
         </div>
         <div
           className={cn(
-            "min-h-0 flex-1 overflow-y-auto p-5",
-            expanded ? "pb-[env(safe-area-inset-bottom)]" : "pb-20",
+            "min-h-0 flex-1",
+            active === "chat"
+              ? "overflow-hidden px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)_+_1rem)]"
+              : "overflow-y-auto p-5 pb-[calc(env(safe-area-inset-bottom)_+_1.25rem)]",
           )}
         >
           {active === "game" && <GamePanel />}
@@ -333,9 +340,7 @@ function ResumePanel() {
   return (
     <div className="flex h-full flex-col gap-3">
       <div className="flex items-center justify-between gap-2 pr-10">
-        <p className="text-xs font-medium text-muted-foreground">
-          Resume
-        </p>
+        <p className="text-xs font-medium text-muted-foreground">Resume</p>
         <Button
           variant="ghost"
           size="sm"

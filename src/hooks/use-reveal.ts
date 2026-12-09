@@ -6,7 +6,9 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
     if (!root) return;
 
     const nodes = Array.from(
-      root.querySelectorAll<HTMLElement>("[data-reveal]"),
+      root.querySelectorAll<HTMLElement>(
+        "[data-reveal]:not([data-reveal-load])",
+      ),
     );
     if (nodes.length === 0) return;
 
@@ -16,7 +18,7 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
     }
 
     const order = new Map(nodes.map((node, index) => [node, index]));
-    const delays = [0, 90, 160, 210, 240];
+    const delays = [0, 110, 190, 250, 300];
 
     const observer = new IntersectionObserver(
       (entries) => {

@@ -31,7 +31,7 @@ export function ArticleList({ articles }: { articles: Article[] }) {
                   className="group relative -mx-3 flex flex-col gap-2 px-3 py-5 transition-colors hover:bg-muted/60 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-start sm:gap-10 sm:py-6"
                 >
                   <p className="order-2 text-xs tabular-nums text-muted-foreground sm:order-1">
-                    {article.date} · {article.readingTime}
+                    {article.date}
                   </p>
                   <div className="order-1 min-w-0 sm:order-2">
                     <h3 className="text-base leading-snug font-semibold sm:text-lg">

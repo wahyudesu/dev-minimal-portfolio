@@ -35,7 +35,12 @@ function HomePage() {
 
       <main className="flex-1">
         <div ref={revealRef} className="page-width pt-10 sm:pt-14">
-          <section aria-label="Introduction" className="pb-6" data-reveal={0}>
+          <section
+            aria-label="Introduction"
+            className="pb-6"
+            data-reveal={0}
+            data-reveal-load
+          >
             <div className="flex items-center gap-4">
               <Avatar className="size-8 rounded-xl sm:size-12">
                 <AvatarImage
@@ -97,11 +102,19 @@ function HomePage() {
             <Separator />
           </div>
 
-          <div data-reveal={1}>
+          <div
+            className="[--reveal-delay:120ms]"
+            data-reveal={1}
+            data-reveal-load
+          >
             <ProfileConnections counts={socialCounts} />
           </div>
 
-          <div className="mt-16 sm:mt-24" data-reveal={2}>
+          <div
+            className="mt-16 sm:mt-24 [--reveal-delay:210ms]"
+            data-reveal={2}
+            data-reveal-load
+          >
             <FeaturedRepos />
             <ContributionGraph data={contributions} />
           </div>

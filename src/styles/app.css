@@ -175,6 +175,7 @@ html > body[data-scroll-locked] {
   --font-open-runde: 'Open Runde', ui-sans-serif, system-ui, sans-serif;
   --font-source-serif: 'Source Serif 4', ui-serif, Georgia, serif;
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --reveal-duration: 650ms;
 }
 
 @theme inline {
@@ -366,13 +367,14 @@ html > body[data-scroll-locked] {
   }
 }
 
-html[data-js] [data-reveal]:not([data-revealed]) {
+html[data-js] [data-reveal]:not([data-revealed]):not([data-reveal-load]) {
   opacity: 0;
   transform: translateY(10px);
 }
 
+[data-reveal-load],
 html[data-js] [data-reveal][data-revealed] {
-  animation: reveal-up 500ms var(--ease-out-strong) both;
+  animation: reveal-up var(--reveal-duration) var(--ease-out-strong) both;
   animation-delay: var(--reveal-delay, 0ms);
 }
 

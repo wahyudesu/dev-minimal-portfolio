@@ -123,7 +123,6 @@ export type Article = {
   title: string;
   excerpt: string;
   date: string;
-  readingTime: string;
   url: string;
 };
 // Replace this list with the Medium feed once the author URL is provided.

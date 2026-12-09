@@ -130,11 +130,11 @@ export default function ChatPanel({
   }, [chatKick, clearChatKick, sendText]);
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full min-h-0 flex-col">
       <PanelHeading title="Chat" description="Ask me something…" />
 
       <MessageScrollerProvider autoScroll>
-        <MessageScroller className="mt-4 min-h-0 flex-1">
+        <MessageScroller className="mt-3 min-h-0 flex-1 sm:mt-4">
           <MessageScrollerViewport className="pr-1">
             <MessageScrollerContent className="gap-4 px-1 py-1">
               {messages.map((message) => {
@@ -205,14 +205,14 @@ export default function ChatPanel({
       )}
 
       {showSuggestions && !busy && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        <div className="scrollbar-none mt-3 flex gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {suggestions.map((suggestion) => (
             <Button
               key={suggestion}
               type="button"
               variant="outline"
               size="sm"
-              className="h-7 rounded-full px-2.5 text-xs"
+              className="h-7 shrink-0 rounded-full px-2.5 text-xs"
               onClick={() => sendText(suggestion)}
             >
               <CornerDownRight className="size-3 text-muted-foreground" />
@@ -223,13 +223,13 @@ export default function ChatPanel({
       )}
 
       <form
-        className="mt-3"
+        className="mt-3 shrink-0"
         onSubmit={(event) => {
           event.preventDefault();
           sendText(draft);
         }}
       >
-        <InputGroup>
+        <InputGroup className="h-10 sm:h-8">
           <InputGroupInput
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
@@ -246,6 +246,7 @@ export default function ChatPanel({
             type="submit"
             size="icon-xs"
             aria-label="Send message"
+            className="size-8 sm:size-6"
             disabled={!draft.trim() || busy}
           >
             <Send className="size-4" />
@@ -253,7 +254,7 @@ export default function ChatPanel({
         </InputGroup>
       </form>
 
-      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-3 hidden text-xs leading-relaxed text-muted-foreground sm:block">
         Powered by AI — regex-first for common questions, LLM for everything
         else. For deeper questions, email me.
       </p>
