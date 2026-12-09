@@ -45,7 +45,7 @@ export const Route = createRootRoute({
     ],
     scripts: [
       {
-        src: "http://rybbit.dash.wahyuikbal.com/api/script.js?siteId=846994411821",
+        src: "https://rybbit.wahyuikbal.com/api/script.js?siteId=846994411821",
         defer: true,
       },
     ],
