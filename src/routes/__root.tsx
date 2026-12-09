@@ -43,6 +43,12 @@ export const Route = createRootRoute({
       { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
+    scripts: [
+      {
+        src: "http://rybbit.dash.wahyuikbal.com/api/script.js?siteId=846994411821",
+        defer: true,
+      },
+    ],
   }),
   component: RootComponent,
   notFoundComponent: NotFound,

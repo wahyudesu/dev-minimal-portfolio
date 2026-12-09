@@ -344,6 +344,7 @@ function ResumePanel() {
         <Button
           variant="ghost"
           size="sm"
+          className="hidden sm:inline-flex"
           render={
             <a
               href="/resume/CV.pdf"
@@ -360,8 +361,28 @@ function ResumePanel() {
       <iframe
         src="/resume/CV.pdf#view=FitH"
         title="Curriculum Vitae — Wahyu Ikbal Maulana"
-        className="min-h-0 w-full flex-1 rounded-xl border border-border bg-background"
+        className="hidden min-h-0 w-full flex-1 rounded-xl border border-border bg-background sm:block"
       />
+      <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border bg-paper-soft px-6 py-10 text-center sm:hidden">
+        <FileText className="size-5 text-muted-foreground" strokeWidth={1.6} />
+        <p className="text-sm text-muted-foreground">
+          Mobile browsers can’t preview PDFs inline.
+        </p>
+        <Button
+          size="sm"
+          render={
+            <a
+              href="/resume/CV.pdf"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open CV in a new tab"
+            />
+          }
+        >
+          Open PDF
+          <ArrowUpRight />
+        </Button>
+      </div>
     </div>
   );
 }

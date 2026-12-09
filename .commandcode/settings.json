@@ -21,7 +21,9 @@
       "Shell(for:*)",
       "Shell(do:*)",
       "Shell(git:*)",
-      "Shell(done:*)"
+      "Shell(done:*)",
+      "Shell(npx biome check src/components/side-panels.tsx)",
+      "Shell(ls node_modules/@tanstack/ 2>/dev/null; grep -rn \"scripts?:\" node_modules/@tanstack/router-core/dist 2>/dev/null | head -5)"
     ],
     "deny": [],
     "defaultMode": "default"
