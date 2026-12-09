@@ -46,7 +46,7 @@ export function FeaturedRepos() {
               {repo.name}
             </p>
             <span className="inline-flex shrink-0 items-center gap-1 text-xs tabular-nums text-muted-foreground">
-              <Star className="size-3.5" />
+              <Star className="size-3.5 transition-colors duration-200 group-hover:fill-yellow-400 group-hover:text-yellow-400" />
               {repo.stars}
             </span>
           </a>

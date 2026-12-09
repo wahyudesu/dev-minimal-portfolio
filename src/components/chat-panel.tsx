@@ -48,13 +48,49 @@ export default function ChatPanel({
   clearChatKick: () => void;
 }) {
   const [draft, setDraft] = useState("");
+  const [regexStreamingId, setRegexStreamingId] = useState<string | null>(null);
   const handledKickRef = useRef(0);
+  const streamTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const { messages, sendMessage, setMessages, status, error } = useChat({
     transport: chatTransport,
   });
-  const busy = status === "submitted" || status === "streaming";
+  const busy =
+    status === "submitted" ||
+    status === "streaming" ||
+    regexStreamingId !== null;
   const showSuggestions = messages.length === 0;
+
+  useEffect(() => {
+    return () => {
+      if (streamTimerRef.current) clearInterval(streamTimerRef.current);
+    };
+  }, []);
+
+  const streamRegexReply = useCallback(
+    (id: string, reply: string) => {
+      if (streamTimerRef.current) clearInterval(streamTimerRef.current);
+      const tokens = reply.match(/\S+\s*/g) ?? [reply];
+      let index = 0;
+      streamTimerRef.current = setInterval(() => {
+        index += 1;
+        const slice = tokens.slice(0, index).join("");
+        setMessages((current) =>
+          current.map((message) =>
+            message.id === id
+              ? { ...message, parts: [{ type: "text", text: slice }] }
+              : message,
+          ),
+        );
+        if (index >= tokens.length) {
+          if (streamTimerRef.current) clearInterval(streamTimerRef.current);
+          streamTimerRef.current = null;
+          setRegexStreamingId(null);
+        }
+      }, 30);
+    },
+    [setMessages],
+  );
 
   const sendText = useCallback(
     async (raw: string) => {
@@ -63,19 +99,27 @@ export default function ChatPanel({
       setDraft("");
       const regexReply = matchRegexReply(text);
       if (regexReply) {
+        const replyId = `regex-${Date.now()}`;
         setMessages((current) => [
           ...current,
           {
-            id: `regex-${Date.now()}`,
+            id: `user-${Date.now()}`,
+            role: "user",
+            parts: [{ type: "text", text }],
+          },
+          {
+            id: replyId,
             role: "assistant",
-            parts: [{ type: "text", text: regexReply }],
+            parts: [{ type: "text", text: "" }],
           },
         ]);
+        setRegexStreamingId(replyId);
+        streamRegexReply(replyId, regexReply);
         return;
       }
       await sendMessage({ text });
     },
-    [busy, sendMessage, setMessages],
+    [busy, sendMessage, setMessages, streamRegexReply],
   );
 
   useEffect(() => {
@@ -113,14 +157,15 @@ export default function ChatPanel({
                         >
                           <BubbleContent>
                             {text}
-                            {status === "streaming" &&
-                              message.id ===
-                                messages[messages.length - 1]?.id && (
-                                <span
-                                  className="inline-block w-0.5 animate-pulse bg-current opacity-70"
-                                  style={{ height: "1em" }}
-                                />
-                              )}
+                            {(regexStreamingId === message.id ||
+                              (status === "streaming" &&
+                                message.id ===
+                                  messages[messages.length - 1]?.id)) && (
+                              <span
+                                className="inline-block w-0.5 animate-pulse bg-current opacity-70"
+                                style={{ height: "1em" }}
+                              />
+                            )}
                           </BubbleContent>
                         </Bubble>
                       </MessageContent>
@@ -134,7 +179,7 @@ export default function ChatPanel({
         </MessageScroller>
       </MessageScrollerProvider>
 
-      {busy && !showSuggestions && (
+      {status === "submitted" && !showSuggestions && (
         <p className="mt-2 flex items-center gap-1.5 text-xs italic text-muted-foreground">
           <span className="flex gap-0.5">
             <span

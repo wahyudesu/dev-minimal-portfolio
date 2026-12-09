@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SectionHeading } from "@/components/blocks";
 import { BrandLink } from "@/components/brand-mark";
 import { ArticleList } from "@/components/section/article-list";
 import {
@@ -11,35 +10,20 @@ import { ExperienceFan } from "@/components/section/experience-fan";
 import { ProfileConnections } from "@/components/section/profile-connections";
 import { SpeakingList } from "@/components/section/speaking-list";
 import { SuggestionBar } from "@/components/section/suggestion-bar";
-import { WorkCarousel } from "@/components/section/work-carousel";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Component as HoverLink } from "@/components/ui/hover-link-animation";
 import { Separator } from "@/components/ui/separator";
-import {
-  currentCompany,
-  previousCompanies,
-  profile,
-  sections,
-} from "@/data/portfolio";
+import { currentCompany, previousCompanies, profile } from "@/data/portfolio";
 import { loadHomeData } from "@/server/portfolio";
-import { loadWorkItems } from "@/server/work";
 
 export const Route = createFileRoute("/")({
-  loader: async () => {
-    const [home, workItems] = await Promise.all([
-      loadHomeData(),
-      loadWorkItems(),
-    ]);
-    return { ...home, workItems };
-  },
+  loader: () => loadHomeData(),
   component: HomePage,
 });
 
 function HomePage() {
-  const { articles, contributions, socialCounts, workItems } =
-    Route.useLoaderData();
+  const { articles, contributions, socialCounts } = Route.useLoaderData();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -112,17 +96,8 @@ function HomePage() {
           <ProfileConnections counts={socialCounts} />
 
           <div className="mt-16 sm:mt-24">
-            <SectionHeading
-              title={sections.work.title}
-              badge={<Badge variant="destructive">In progress</Badge>}
-            />
-
-            <WorkCarousel items={workItems} />
-
-            <div className="pt-16 sm:pt-24">
-              <FeaturedRepos />
-              <ContributionGraph data={contributions} />
-            </div>
+            <FeaturedRepos />
+            <ContributionGraph data={contributions} />
           </div>
 
           {/* Speaking spills wider than the page-width sections around it. */}

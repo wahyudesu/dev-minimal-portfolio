@@ -256,6 +256,11 @@ export const collaborations: Collaboration[] = [
     logo: "/brands/data-sorcerers.webp",
   },
   {
+    name: "Dewaweb",
+    href: "https://dewaweb.com",
+    logo: "/brands/dewaweb.webp",
+  },
+  {
     name: "JagoanHosting",
     href: "https://jagoanhosting.com",
     logo: "/brands/jagoanhosting.webp",

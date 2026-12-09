@@ -7,7 +7,6 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { Separator } from "@/components/ui/separator";
 import {
   collaborations,
   profile,
@@ -68,12 +67,12 @@ function SocialButton({
 /** Socials on the left, featured brands on the right. */
 export function ProfileConnections({ counts }: { counts: SocialCounts }) {
   return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:items-stretch sm:justify-between sm:gap-8">
+    <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
       <div className="max-w-[19rem]">
         <p className="mb-2 text-xs font-medium text-muted-foreground">
           Connect with me
         </p>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5 sm:grid sm:grid-cols-4">
           {socials.map((social) => (
             <SocialButton
               key={social.label}
@@ -83,8 +82,6 @@ export function ProfileConnections({ counts }: { counts: SocialCounts }) {
           ))}
         </div>
       </div>
-
-      <Separator orientation="vertical" className="hidden sm:block" />
 
       <div className="sm:max-w-[45%] sm:text-right">
         <p className="text-xs text-muted-foreground">
