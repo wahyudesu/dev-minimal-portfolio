@@ -78,7 +78,7 @@ export const sections = {
   credentials: {
     title: "Selected Credentials",
     more: {
-      label: "More certificates on LinkedIn",
+      label: "More certificates",
       href: "https://www.linkedin.com/in/wahyuikbalmaulana/details/certifications/",
     },
   },

@@ -61,7 +61,7 @@ export function ArticleList({ articles }: { articles: Article[] }) {
     <section
       id="articles"
       aria-label={sections.articles.title}
-      className="mt-16 sm:mt-24"
+      className="mt-12 sm:mt-24"
     >
       <SectionTitle
         title={sections.articles.title}
@@ -77,31 +77,41 @@ export function ArticleList({ articles }: { articles: Article[] }) {
       {articles.length > 0 ? (
         <>
           <div className="mt-3 border-t border-border">
-            {rows.map((row, index) => (
-              <a
-                key={row.article.slug}
-                href={row.article.url}
-                target="_blank"
-                rel="noreferrer"
-                className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-4 border-b border-border py-4 transition-colors sm:grid-cols-[4rem_minmax(0,1fr)_5rem] sm:gap-8 sm:py-5"
-              >
-                <span className="text-sm tabular-nums text-muted-foreground">
-                  {index === 0 || rows[index - 1].year !== row.year
-                    ? row.year
-                    : null}
-                </span>
-                <h3 className="text-base leading-snug font-medium text-foreground underline-offset-4 group-hover:underline">
-                  {row.article.title}
-                </h3>
-                <span className="text-right text-sm tabular-nums text-muted-foreground">
-                  {row.label}
-                </span>
-              </a>
-            ))}
+            {rows.map((row, index) => {
+              const showYear = index === 0 || rows[index - 1].year !== row.year;
+              return (
+                <a
+                  key={row.article.slug}
+                  href={row.article.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex flex-col gap-1.5 border-b border-border py-3.5 transition-colors sm:grid sm:grid-cols-[4rem_minmax(0,1fr)_5rem] sm:items-baseline sm:gap-8 sm:py-5"
+                >
+                  <span className="hidden text-xs tabular-nums text-muted-foreground sm:block">
+                    {showYear ? row.year : null}
+                  </span>
+                  <h3 className="text-sm leading-snug font-medium text-foreground underline-offset-4 group-hover:underline">
+                    {row.article.title}
+                  </h3>
+                  <span className="hidden text-right text-xs tabular-nums text-muted-foreground sm:block">
+                    {row.label}
+                  </span>
+                  <span className="flex items-center gap-2 text-xs tabular-nums text-muted-foreground sm:hidden">
+                    {showYear ? (
+                      <>
+                        <span>{row.year}</span>
+                        <span aria-hidden>·</span>
+                      </>
+                    ) : null}
+                    <span>{row.label}</span>
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </>
       ) : (
-        <Empty className="mt-6 bg-paper-soft">
+        <Empty className="mt-5 bg-paper-soft">
           <EmptyHeader>
             <EmptyTitle>{sections.articles.emptyLabel}</EmptyTitle>
             <EmptyDescription>

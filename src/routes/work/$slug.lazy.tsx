@@ -18,7 +18,7 @@ function Content({ path }: { path: string }) {
 
   return (
     <>
-      <header className="mt-6">
+      <header className="mt-4 sm:mt-6">
         <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
           {page.company}
         </p>
@@ -37,10 +37,10 @@ function Content({ path }: { path: string }) {
         alt={page.title}
         loading="lazy"
         decoding="async"
-        className="mt-8 aspect-16/10 w-full rounded-2xl border border-border object-cover"
+        className="mt-6 aspect-16/10 w-full rounded-2xl border border-border object-cover sm:mt-8"
       />
 
-      <div className="prose mt-8 max-w-none">
+      <div className="prose mt-6 max-w-none sm:mt-8">
         <MDX components={getMDXComponents()} />
       </div>
     </>
@@ -51,7 +51,7 @@ function Page() {
   const { path } = Route.useLoaderData();
 
   return (
-    <article className="page-width py-10 sm:py-14">
+    <article className="page-width py-8 sm:py-14">
       <Button
         variant="ghost"
         render={<Link to="/" />}

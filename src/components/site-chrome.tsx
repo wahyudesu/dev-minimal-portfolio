@@ -26,7 +26,7 @@ export function ThemeToggle() {
 export function SiteHeader() {
   return (
     <header className="bg-background">
-      <div className="page-width flex h-20 items-center">
+      <div className="page-width flex h-16 items-center sm:h-20">
         <div className="ml-auto flex items-center gap-1">
           <TooltipProvider>
             <ThemeToggle />
@@ -43,7 +43,7 @@ export function SiteFooter() {
   const { credits } = profile;
   return (
     <footer className="bg-background">
-      <div className="page-width flex flex-wrap items-end justify-between gap-2 py-12 sm:py-16">
+      <div className="page-width flex flex-col items-start gap-1.5 py-10 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-2 sm:py-16">
         <p className="text-sm text-muted-foreground">
           {credits.label}{" "}
           {credits.tools.map((tool, index) => (

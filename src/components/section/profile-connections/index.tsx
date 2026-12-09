@@ -67,7 +67,7 @@ function SocialButton({
 /** Socials on the left, featured brands on the right. */
 export function ProfileConnections({ counts }: { counts: SocialCounts }) {
   return (
-    <div className="flex flex-col sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-start gap-2">
+    <div className="flex flex-col gap-4 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-start sm:gap-2">
       <div className="max-w-[19rem] sm:max-w-none">
         <p className="mb-2 text-xs font-medium text-muted-foreground">
           Connect with me

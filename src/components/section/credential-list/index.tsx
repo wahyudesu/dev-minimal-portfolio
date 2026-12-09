@@ -26,7 +26,7 @@ const MAX_CREDENTIALS = 5;
 function CredentialCard({ credential }: { credential: Credential }) {
   return (
     <Card size="sm" className="h-full w-fit max-w-full gap-0 bg-muted">
-      <div className="flex h-32 items-center justify-center px-3 pt-3 sm:h-40">
+      <div className="flex h-40 items-center justify-center px-3 pt-3 sm:h-40">
         <img
           src={credential.image}
           alt={`${credential.title} certificate — ${credential.issuer}`}
@@ -83,7 +83,7 @@ export function CredentialList() {
     <section
       id="credentials"
       aria-label={sections.credentials.title}
-      className="mt-16 sm:mt-24"
+      className="mt-12 sm:mt-24"
     >
       <SectionTitle
         title={sections.credentials.title}
@@ -107,7 +107,7 @@ export function CredentialList() {
             ))}
           </CarouselContent>
         </div>
-        <div className="mt-4 flex justify-end gap-2">
+        <div className="mt-3 flex justify-end gap-2 sm:mt-4">
           <CarouselPrevious className="static my-0 translate-x-0" />
           <CarouselNext className="static my-0 translate-x-0" />
         </div>

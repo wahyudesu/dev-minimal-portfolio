@@ -19,13 +19,13 @@ export function ContributionGraph({ data }: { data: CalendarDay[] | null }) {
 /** Featured repositories below the contribution graph. */
 export function FeaturedRepos() {
   return (
-    <div className="mb-10">
+    <div className="mb-8 sm:mb-10">
       <SectionTitle
         title="Open Source Contributions"
         more={{ label: "More on GitHub", href: "https://github.com/wahyudesu" }}
       />
 
-      <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-y-8">
         {featuredRepos.map((repo) => (
           <a
             key={repo.name}
@@ -64,7 +64,7 @@ export function FeaturedRepos() {
         ))}
       </div>
 
-      <ul className="mx-auto mt-10 flex w-fit flex-col gap-7">
+      <ul className="mx-auto mt-8 flex w-fit flex-col gap-5 sm:mt-10 sm:gap-7">
         {otherRepos.map((repo) => {
           const Row = repo.url ? "a" : "div";
           return (

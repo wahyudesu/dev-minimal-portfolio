@@ -320,6 +320,8 @@ html > body[data-scroll-locked] {
   }
   body {
     @apply bg-background text-foreground;
+    /* Guard against stray horizontal overflow on small screens. */
+    overflow-x: clip;
   }
   html {
     @apply font-sans;

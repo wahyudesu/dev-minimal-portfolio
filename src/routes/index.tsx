@@ -31,7 +31,7 @@ function HomePage() {
       <SiteHeader />
 
       <main className="flex-1">
-        <div ref={revealRef} className="page-width pt-10 sm:pt-14">
+        <div ref={revealRef} className="page-width pt-8 sm:pt-14">
           <section
             aria-label="Introduction"
             className="pb-4"
@@ -57,7 +57,7 @@ function HomePage() {
                 </p>
               </div>
             </div>
-            <div className="mt-8 max-w-2xl space-y-7 leading-relaxed text-muted-foreground sm:mt-10">
+            <div className="mt-6 max-w-2xl space-y-5 leading-relaxed text-muted-foreground sm:mt-10 sm:space-y-7">
               {profile.intro.map((paragraph) => (
                 <p
                   key={paragraph.map((part) => part.text).join("")}
@@ -81,7 +81,7 @@ function HomePage() {
                 </p>
               ))}
             </div>
-            <div className="mt-8 flex flex-col gap-4 text-sm text-muted-foreground sm:mt-10 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+            <div className="mt-6 flex flex-col gap-4 text-sm text-muted-foreground sm:mt-10 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
                 <span>{profile.currentLabel}</span>
                 <BrandLink brand={currentCompany} size="xs" />
@@ -95,7 +95,7 @@ function HomePage() {
             </div>
           </section>
 
-          <div className="mt-3 mb-6">
+          <div className="mt-3 mb-5">
             <Separator />
           </div>
 
@@ -108,7 +108,7 @@ function HomePage() {
           </div>
 
           <div
-            className="mt-16 sm:mt-24 [--reveal-delay:210ms]"
+            className="mt-12 sm:mt-24 [--reveal-delay:210ms]"
             data-reveal={2}
             data-reveal-load
           >
@@ -118,7 +118,7 @@ function HomePage() {
           </div>
 
           {/* The card area spills wider than the page; the heading stays in the page-width flow. */}
-          <div className="pb-10 sm:pb-12" data-reveal={3}>
+          <div className="pb-8 sm:pb-12" data-reveal={3}>
             <ExperienceFan />
           </div>
 

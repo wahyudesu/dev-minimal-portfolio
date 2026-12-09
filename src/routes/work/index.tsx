@@ -30,7 +30,7 @@ function WorkCard({ item }: { item: WorkItem }) {
         className="aspect-16/10 w-full border-b border-white/25 object-cover"
         loading="lazy"
       />
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex flex-1 flex-col p-5 sm:p-7">
         <p className="text-xs font-medium tracking-wide text-white/85 uppercase">
           {item.company}
         </p>
@@ -80,13 +80,13 @@ function WorkPage() {
   const workItems = Route.useLoaderData();
 
   return (
-    <div className="page-width py-10 sm:py-14">
+    <div className="page-width py-8 sm:py-14">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-heading text-2xl leading-tight font-normal tracking-normal text-balance text-foreground sm:text-3xl">
             {sections.work.title}
           </h1>
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {sections.work.description}
           </p>
         </div>
@@ -99,7 +99,7 @@ function WorkPage() {
         </Badge>
       </header>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 sm:gap-8">
+      <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-8">
         {workItems.map((item) => (
           <WorkCard key={item.slug} item={item} />
         ))}

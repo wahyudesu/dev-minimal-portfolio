@@ -14,7 +14,7 @@ export function SectionTitle({
   badge?: ReactNode;
 }) {
   return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 sm:mb-4 sm:gap-x-4 sm:gap-y-1">
       <h2 className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
         {title}
         {badge}
@@ -23,7 +23,7 @@ export function SectionTitle({
         <Button
           variant="ghost"
           size="sm"
-          className="shrink-0"
+          className="h-7 shrink-0 px-2 text-xs sm:h-8 sm:px-3 sm:text-sm"
           render={<a href={more.href} target="_blank" rel="noreferrer" />}
         >
           {more.label}

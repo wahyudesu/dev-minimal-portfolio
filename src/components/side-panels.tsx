@@ -272,7 +272,11 @@ function Sidebar() {
           visibility: open ? undefined : "hidden",
         }}
       >
-        <div className="flex h-16 shrink-0 items-center justify-end gap-1 px-3">
+        <div className="relative flex h-14 shrink-0 items-center justify-end gap-1 px-3">
+          <span
+            aria-hidden
+            className="absolute top-1/2 left-1/2 h-1 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-border"
+          />
           <Button
             variant="ghost"
             size="icon"

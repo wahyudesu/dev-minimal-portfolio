@@ -244,12 +244,14 @@ export default function ChatPanel({
           />
           <InputGroupButton
             type="submit"
-            size="icon-xs"
+            variant="default"
+            size="xs"
             aria-label="Send message"
-            className="size-8 sm:size-6"
+            className="h-8 px-2.5 sm:h-6"
             disabled={!draft.trim() || busy}
           >
-            <Send className="size-4" />
+            Send
+            <Send className="size-4 sm:size-3.5" />
           </InputGroupButton>
         </InputGroup>
       </form>
