@@ -174,6 +174,7 @@ html > body[data-scroll-locked] {
 :root {
   --font-open-runde: 'Open Runde', ui-sans-serif, system-ui, sans-serif;
   --font-source-serif: 'Source Serif 4', ui-serif, Georgia, serif;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme inline {
@@ -351,6 +352,36 @@ html > body[data-scroll-locked] {
 /* Work showcase band. */
 @utility band-work {
   background: var(--band);
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html[data-js] [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+html[data-js] [data-reveal][data-revealed] {
+  animation: reveal-up 500ms var(--ease-out-strong) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] [data-reveal],
+  html[data-js] [data-reveal]:not([data-revealed]) {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

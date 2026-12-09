@@ -1,0 +1,54 @@
+{
+  "skills": {
+    "animate": {
+      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
+      "computedHash": "c622e29fa956aea703dc4e2b8726d9a017d438beb284a60bc3fdb2540c602102",
+      "skillPath": "skills/animate/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "ask-emil": {
+      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
+      "computedHash": "01d7a63e33d35a54022d48bc59b6b8eab297cf5d84c0024c450e6ae851968695",
+      "skillPath": "skills/ask-emil/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "choreograph": {
+      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
+      "computedHash": "a33a7cf57eacff502f833778eed62244fb5a890bb25124dacde73bcf8716218c",
+      "skillPath": "skills/choreograph/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "emil-design-eng": {
+      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
+      "computedHash": "e1b377ccde1d32743d1d3f7d8626629deb8055c9114d180c184697928cc66cc6",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "find-animation-opportunities": {
+      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
+      "computedHash": "9ec1c8c622b2c3caf9bda1712440e25dd4f9bc6da1207db4fa80b784aa319186",
+      "skillPath": "skills/find-animation-opportunities/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "fix-layout-shift": {
+      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
+      "computedHash": "793dcba8da9e496154aafad4619f16bb1aeedf563e8c0491de1574f97ca8e3ea",
+      "skillPath": "skills/fix-layout-shift/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "improve-animations": {
+      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
+      "computedHash": "5c33add82a79754bec0d7ee3376525e24e77b34575d5ae29d0c204f730356eab",
+      "skillPath": "skills/improve-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

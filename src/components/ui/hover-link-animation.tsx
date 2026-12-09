@@ -42,9 +42,9 @@ export const Component = ({
     >
       <span
         aria-hidden="true"
-        className="absolute bottom-[calc(-1*var(--hh-gap))] left-0 h-[var(--hh-bar)] w-full bg-current opacity-0 transition-[height,opacity] duration-300 ease-out group-hover/hh:h-full group-hover/hh:opacity-100 group-focus/hh:h-full group-focus/hh:opacity-100 motion-reduce:transition-none"
+        className="absolute bottom-[calc(-1*var(--hh-gap))] left-0 h-full w-full origin-bottom scale-y-0 bg-current opacity-0 transition-[transform,opacity] duration-300 ease-out group-hover/hh:scale-y-100 group-hover/hh:opacity-100 group-focus/hh:scale-y-100 group-focus/hh:opacity-100 motion-reduce:transition-none"
       />
-      <span className="relative underline decoration-dotted decoration-1 underline-offset-[3px] transition-colors duration-200 ease-out group-hover/hh:[color:var(--hh-highlight)] group-focus/hh:[color:var(--hh-highlight)]">
+      <span className="relative underline decoration-dotted decoration-1 underline-offset-[3px] transition-[color,text-decoration-color] duration-200 ease-out group-hover/hh:[color:var(--hh-highlight)] group-hover/hh:decoration-transparent group-focus/hh:[color:var(--hh-highlight)] group-focus/hh:decoration-transparent">
         {children}
       </span>
     </Tag>

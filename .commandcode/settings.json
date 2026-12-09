@@ -17,7 +17,11 @@
       "Shell(head -c 600 \"$COMMANDCODE_SCRATCHPAD/home.html\"; echo; echo \"---size---\"; wc -c < \"$COMMANDCODE_SCRATCHPAD/home.html\")",
       "Shell(rm:*)",
       "Shell(curl -s http://localhost:3000/ -o \"$COMMANDCODE_SCRATCHPAD/home2.html\"; wc -c < \"$COMMANDCODE_SCRATCHPAD/home2.html\"; grep -o \"Selected Credentials\\|Machine Learning Specialization\\|TensorFlow Developer Certificate\\|DeepLearning.AI · Stanford Online\\|Amazon Web Services\\|Coursera\" \"$COMMANDCODE_SCRATCHPAD/home2.html\" | sort | uniq -c)",
-      "Shell(agent-browser:*)"
+      "Shell(agent-browser:*)",
+      "Shell(for:*)",
+      "Shell(do:*)",
+      "Shell(git:*)",
+      "Shell(done:*)"
     ],
     "deny": [],
     "defaultMode": "default"

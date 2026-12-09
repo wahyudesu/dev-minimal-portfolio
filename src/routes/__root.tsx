@@ -5,6 +5,7 @@ import {
   Outlet,
   Scripts,
 } from "@tanstack/react-router";
+import { Agentation } from "agentation";
 import { TanstackProvider } from "fumadocs-core/framework/tanstack";
 import { ThemeProvider } from "next-themes";
 import { NotFound } from "@/components/not-found";
@@ -51,6 +52,7 @@ function RootComponent() {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script>document.documentElement.dataset.js=''</script>
         <HeadContent />
       </head>
       <body className="flex min-h-screen flex-col">
@@ -70,6 +72,7 @@ function RootComponent() {
           </TanstackProvider>
         </ThemeProvider>
         <Scripts />
+        {import.meta.env.DEV && <Agentation />}
       </body>
     </html>
   );

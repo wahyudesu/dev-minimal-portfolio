@@ -1,4 +1,6 @@
+import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { SectionHeading } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import {
   Carousel,
+  type CarouselApi,
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
@@ -20,8 +23,8 @@ const MAX_CREDENTIALS = 5;
 
 function CredentialCard({ credential }: { credential: Credential }) {
   return (
-    <Card size="sm" className="h-full gap-0">
-      <div className="bg-muted px-3 pt-3">
+    <Card size="sm" className="h-full gap-0 bg-muted">
+      <div className="px-3 pt-3">
         <img
           src={credential.image}
           alt={`${credential.title} certificate — ${credential.issuer}`}
@@ -78,6 +81,22 @@ function CredentialControls() {
 
 export function CredentialList() {
   const items = credentials.slice(0, MAX_CREDENTIALS);
+  const [api, setApi] = useState<CarouselApi | null>(null);
+  const [canScrollNext, setCanScrollNext] = useState(false);
+
+  useEffect(() => {
+    if (!api) return;
+
+    const update = () => setCanScrollNext(api.canScrollNext());
+    update();
+    api.on("select", update);
+    api.on("reInit", update);
+
+    return () => {
+      api.off("select", update);
+      api.off("reInit", update);
+    };
+  }, [api]);
 
   return (
     <section
@@ -86,17 +105,24 @@ export function CredentialList() {
       className="mt-16 sm:mt-24"
     >
       <SectionHeading title={sections.credentials.title} />
-      <Carousel opts={{ align: "start" }} className="w-full">
-        <CarouselContent>
-          {items.map((credential) => (
-            <CarouselItem
-              key={credential.title}
-              className="basis-full sm:basis-1/2"
-            >
-              <CredentialCard credential={credential} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
+      <Carousel opts={{ align: "start" }} setApi={setApi} className="w-full">
+        <div
+          className={cn(
+            canScrollNext &&
+              "[mask-image:linear-gradient(to_right,#000_calc(100%_-_1.5rem),transparent)] [-webkit-mask-image:linear-gradient(to_right,#000_calc(100%_-_1.5rem),transparent)]",
+          )}
+        >
+          <CarouselContent>
+            {items.map((credential) => (
+              <CarouselItem
+                key={credential.title}
+                className="basis-[88%] sm:basis-[48%]"
+              >
+                <CredentialCard credential={credential} />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </div>
         <CredentialControls />
       </Carousel>
     </section>

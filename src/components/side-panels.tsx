@@ -1,5 +1,12 @@
 import { cn } from "cn";
-import { FileText, Gamepad2, Maximize2, MessageSquare, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  FileText,
+  Gamepad2,
+  Maximize2,
+  MessageSquare,
+  X,
+} from "lucide-react";
 import {
   createContext,
   lazy,
@@ -13,13 +20,13 @@ import {
 } from "react";
 import type { ChatKick } from "@/components/chat-panel";
 import { Button } from "@/components/ui/button";
-import { useIsMobile } from "@/hooks/use-mobile";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 type PanelKey = "game" | "resume" | "chat";
 
@@ -324,79 +331,32 @@ function GamePanel() {
 
 function ResumePanel() {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-4">
-      <svg
-        viewBox="0 0 96 120"
-        className="h-28 w-auto"
-        fill="none"
-        aria-hidden="true"
-      >
-        {/* document body */}
-        <path
-          d="M20 8h38l18 18v86a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z"
-          className="fill-paper-soft stroke-border"
-          strokeWidth="2"
-        />
-        {/* folded corner */}
-        <path
-          d="M58 8v14a4 4 0 0 0 4 4h14"
-          className="stroke-border"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        {/* text lines */}
-        <path
-          d="M26 42h44M26 52h44M26 62h32"
-          className="stroke-muted-foreground/50"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        {/* PDF badge */}
-        <rect
-          x="24"
-          y="76"
-          width="34"
-          height="18"
-          rx="4"
-          className="fill-destructive/15 stroke-destructive/60"
-          strokeWidth="2"
-        />
-        <text
-          x="41"
-          y="89"
-          textAnchor="middle"
-          className="fill-destructive text-[11px] font-semibold"
+    <div className="flex h-full flex-col gap-3">
+      <div className="flex items-center justify-between gap-2 pr-10">
+        <p className="text-xs font-medium text-muted-foreground">
+          Resume
+        </p>
+        <Button
+          variant="ghost"
+          size="sm"
+          render={
+            <a
+              href="/resume/CV.pdf"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open CV in a new tab"
+            />
+          }
         >
-          PDF
-        </text>
-        {/* open-in-new arrow */}
-        <circle
-          cx="70"
-          cy="88"
-          r="12"
-          className="fill-background stroke-border"
-          strokeWidth="2"
-        />
-        <path
-          d="M66 92l8-8m0 0h-6m6 0v6"
-          className="stroke-muted-foreground"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <Button
-        render={
-          <a
-            href="/resume/CV.pdf"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="View CV (PDF)"
-          />
-        }
-      >
-        View CV (PDF)
-      </Button>
+          Open
+          <ArrowUpRight />
+        </Button>
+      </div>
+      <iframe
+        src="/resume/CV.pdf#view=FitH"
+        title="Curriculum Vitae — Wahyu Ikbal Maulana"
+        className="min-h-0 w-full flex-1 rounded-xl border border-border bg-background"
+      />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useRef } from "react";
 import { BrandLink } from "@/components/brand-mark";
 import { ArticleList } from "@/components/section/article-list";
 import {
@@ -15,6 +16,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Component as HoverLink } from "@/components/ui/hover-link-animation";
 import { Separator } from "@/components/ui/separator";
 import { currentCompany, previousCompanies, profile } from "@/data/portfolio";
+import { useReveal } from "@/hooks/use-reveal";
 import { loadHomeData } from "@/server/portfolio";
 
 export const Route = createFileRoute("/")({
@@ -24,14 +26,16 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { articles, contributions, socialCounts } = Route.useLoaderData();
+  const revealRef = useRef<HTMLDivElement>(null);
+  useReveal(revealRef);
 
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
 
       <main className="flex-1">
-        <div className="page-width pt-10 sm:pt-14">
-          <section aria-label="Introduction" className="pb-6">
+        <div ref={revealRef} className="page-width pt-10 sm:pt-14">
+          <section aria-label="Introduction" className="pb-6" data-reveal={0}>
             <div className="flex items-center gap-4">
               <Avatar className="size-8 rounded-xl sm:size-12">
                 <AvatarImage
@@ -93,25 +97,38 @@ function HomePage() {
             <Separator />
           </div>
 
-          <ProfileConnections counts={socialCounts} />
+          <div data-reveal={1}>
+            <ProfileConnections counts={socialCounts} />
+          </div>
 
-          <div className="mt-16 sm:mt-24">
+          <div className="mt-16 sm:mt-24" data-reveal={2}>
             <FeaturedRepos />
             <ContributionGraph data={contributions} />
           </div>
 
           {/* Speaking spills wider than the page-width sections around it. */}
-          <div className="-mx-5 overflow-x-clip pb-10 sm:-mx-8 sm:pb-12">
+          <div
+            className="-mx-5 overflow-x-clip pb-10 sm:-mx-8 sm:pb-12"
+            data-reveal={3}
+          >
             <ExperienceFan />
           </div>
 
-          <SpeakingList />
+          <div data-reveal={4}>
+            <SpeakingList />
+          </div>
 
-          <CredentialList />
+          <div data-reveal={5}>
+            <CredentialList />
+          </div>
 
-          <ArticleList articles={articles} />
+          <div data-reveal={6}>
+            <ArticleList articles={articles} />
+          </div>
 
-          <SuggestionBar />
+          <div data-reveal={7}>
+            <SuggestionBar />
+          </div>
         </div>
       </main>
 
