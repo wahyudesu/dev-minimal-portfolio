@@ -27,15 +27,15 @@ const chatTransport = new DefaultChatTransport({ api: "/api/chat" });
 
 function PanelHeading({
   title,
-  description,
+  // description,
 }: {
   title: string;
-  description: string;
+  // description: string;
 }) {
   return (
     <div>
       <p className="text-sm font-semibold text-foreground">{title}</p>
-      <p className="mt-1 text-xs text-muted-foreground">{description}</p>
+      {/*<p className="mt-1 text-xs text-muted-foreground">{description}</p>*/}
     </div>
   );
 }
@@ -131,7 +131,7 @@ export default function ChatPanel({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <PanelHeading title="Chat" description="Ask me something…" />
+      <PanelHeading title="Ask me anything..."/>
 
       <MessageScrollerProvider autoScroll>
         <MessageScroller className="mt-3 min-h-0 flex-1 sm:mt-4">

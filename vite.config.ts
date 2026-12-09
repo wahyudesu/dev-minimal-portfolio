@@ -15,6 +15,17 @@ export default defineConfig({
     // re-runs the optimizer mid-request and breaks the SSR module graph.
     include: ["fumadocs-mdx/runtime/macro"],
   },
+  environments: {
+    // Top-level optimizeDeps only applies to the client environment. The SSR
+    // environment is defined by the Start plugin, so it needs its own include;
+    // otherwise the macro is discovered mid-request and re-optimizing swaps the
+    // React bundle out from under the router (Invalid hook call).
+    ssr: {
+      optimizeDeps: {
+        include: ["fumadocs-mdx/runtime/macro"],
+      },
+    },
+  },
   plugins: [
     fumadocsMdx(),
     cloudflare({ viteEnvironment: { name: "ssr" } }),

@@ -15,31 +15,29 @@ export const profile = {
   heroDescription:
     "From data security to solutions that fit your business needs, I match the approach to the problem, not the other way around.",
   statement:
-    "I'm an AI/ML Engineer helping growing and enterprise companies build practical AI solutions and automate repetitive work.",
+    "I'm an AI/ML Engineer helping growing and enterprise companies build practical AI solutions that actually work.",
   intro: [
     [
       {
-        text: "I'm an AI/ML Engineer helping growing and enterprise companies build practical AI solutions and automate repetitive work.",
+        text: "I'm an AI/ML Engineer helping growing and enterprise companies build practical AI solutions that actually work.",
       },
     ],
     [
       { text: "I also lead " },
       { text: "TechFusion", href: "https://www.instagram.com/techfusion.id" },
-      {
-        text: " (7k+ followers) and a coding club at ",
-      },
+      { text: " (7k+ followers) and a coding club at " },
       {
         text: "KaburAjaDulu",
         href: "https://discord.gg/kaburajadulu",
       },
       {
-        text: " (26k+ members), create content daily, and contribute to open source. Open to collaboration. ",
+        text: " (26k+ members), create content daily, and actively contribute to open source. Open to collaboration? ",
       },
-      { text: "Get in touch", href: "mailto:why@wahyuikbal.com" },
+      { text: "Say hi", href: "mailto:why@wahyuikbal.com" },
     ],
   ],
   email: "mailto:why@wahyuikbal.com",
-  contactLabel: "Get in touch",
+  contactLabel: "Say hi",
   contributions: 940,
   contributionsYear: 2026,
   // Revealed on hover of the employment line, which is otherwise a single row.
@@ -115,6 +113,53 @@ export const featuredRepos: FeaturedRepo[] = [
       "REST API for the Quran built with Go, under Yayasan Digital Islami Indonesia.",
     stars: "54",
     url: "https://github.com/Yayasan-Digital-Islami-Indonesia/quran-api-go",
+  },
+  {
+    name: "wahyudesu/agent-harness-scratch",
+    description:
+      "A scratch harness for testing coding agents and the tooling around them.",
+    stars: "7",
+    url: "https://github.com/wahyudesu/agent-harness-scratch",
+  },
+];
+
+export type OtherRepo = {
+  name: string;
+  description: string;
+  url?: string;
+};
+
+// Other contributions listed under the featured repo grid.
+export const otherRepos: OtherRepo[] = [
+  {
+    name: "agent-harness-scratch",
+    description:
+      "A scratch harness for experimenting with coding agents and the tooling around them.",
+    url: "https://github.com/wahyudesu/agent-harness-scratch",
+  },
+  {
+    name: "ml-with-python-workshop",
+    description:
+      "Hands-on machine learning with Python, run as workshop material for corporate training and self-paced learning.",
+    url: "https://github.com/wahyudesu/ml-with-python-workshop",
+  },
+  {
+    name: "langchain-workshop-2",
+    description:
+      "The follow-up LangChain workshop: notebooks and examples on chains, tools and agents, used for corporate training.",
+    url: "https://github.com/wahyudesu/langchain-workshop-2",
+  },
+  {
+    name: "langchain-workshop",
+    description:
+      "An introductory LangChain workshop covering the basics of building LLM apps, made for corporate training and learning.",
+    url: "https://github.com/wahyudesu/langchain-workshop",
+  },
+  {
+    name: "building-ai-agents-101",
+    description:
+      "A step-by-step guide to building AI agents with Mastra and deploying them to Mastra Cloud — learning-first workshop material.",
+    url: "https://github.com/wahyudesu/building-ai-agents-101",
   },
 ];
 

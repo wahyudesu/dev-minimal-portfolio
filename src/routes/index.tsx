@@ -2,10 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef } from "react";
 import { BrandLink } from "@/components/brand-mark";
 import { ArticleList } from "@/components/section/article-list";
-import {
-  ContributionGraph,
-  FeaturedRepos,
-} from "@/components/section/contribution-graph";
+import { FeaturedRepos } from "@/components/section/contribution-graph";
 import { CredentialList } from "@/components/section/credential-list";
 import { ExperienceFan } from "@/components/section/experience-fan";
 import { ProfileConnections } from "@/components/section/profile-connections";
@@ -25,7 +22,7 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const { articles, contributions, socialCounts } = Route.useLoaderData();
+  const { articles, socialCounts } = Route.useLoaderData();
   const revealRef = useRef<HTMLDivElement>(null);
   useReveal(revealRef);
 
@@ -37,7 +34,7 @@ function HomePage() {
         <div ref={revealRef} className="page-width pt-10 sm:pt-14">
           <section
             aria-label="Introduction"
-            className="pb-6"
+            className="pb-4"
             data-reveal={0}
             data-reveal-load
           >
@@ -98,7 +95,7 @@ function HomePage() {
             </div>
           </section>
 
-          <div className="my-6">
+          <div className="mt-3 mb-6">
             <Separator />
           </div>
 
@@ -116,7 +113,8 @@ function HomePage() {
             data-reveal-load
           >
             <FeaturedRepos />
-            <ContributionGraph data={contributions} />
+            {/* Calendar hidden for now. */}
+            {/* <ContributionGraph data={contributions} /> */}
           </div>
 
           {/* Speaking spills wider than the page-width sections around it. */}

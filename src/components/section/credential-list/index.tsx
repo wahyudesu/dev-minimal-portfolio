@@ -112,11 +112,11 @@ export function CredentialList() {
               "[mask-image:linear-gradient(to_right,#000_calc(100%_-_1.5rem),transparent)] [-webkit-mask-image:linear-gradient(to_right,#000_calc(100%_-_1.5rem),transparent)]",
           )}
         >
-          <CarouselContent>
+          <CarouselContent className="sm:-ml-8">
             {items.map((credential) => (
               <CarouselItem
                 key={credential.title}
-                className="basis-[88%] sm:basis-[48%]"
+                className="basis-[88%] sm:basis-[48%] sm:pl-8"
               >
                 <CredentialCard credential={credential} />
               </CarouselItem>

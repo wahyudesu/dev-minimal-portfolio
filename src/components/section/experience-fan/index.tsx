@@ -72,20 +72,20 @@ export function ExperienceFan() {
               alt: `${talk.community} — ${talk.title}`,
               aspect: talk.aspect,
             }))}
-            sizes="195px"
-            containerWidth={500}
-            containerHeight={320}
-            cardSize={195}
-            spread={78}
+            sizes="175px"
+            containerWidth={450}
+            containerHeight={290}
+            cardSize={175}
+            spread={70}
             rotation={15}
-            arc={60}
+            arc={54}
             pushDistance={0}
             hoverScale={1}
             bounciness={0}
             animationDelay={0.2}
             animationStagger={0.28}
             borderWidth={4}
-            radius={25}
+            radius={22}
             shadow
             enableHover
             onCardClick={(i) => {

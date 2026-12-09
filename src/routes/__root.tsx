@@ -78,6 +78,13 @@ function RootComponent() {
           </TanstackProvider>
         </ThemeProvider>
         <Scripts />
+
+        {/* Soft blur pinned to the bottom edge of the viewport. */}
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-16 backdrop-blur-[3px] [mask-image:linear-gradient(to_top,black,transparent)] [-webkit-mask-image:linear-gradient(to_top,black,transparent)] sm:h-20"
+        />
+
         {import.meta.env.DEV && <Agentation />}
       </body>
     </html>

@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import { SectionHeading } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -7,43 +6,88 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Separator } from "@/components/ui/separator";
 import { type Article, sections } from "@/data/portfolio";
 
+const MONTHS: Record<string, string> = {
+  January: "Jan",
+  February: "Feb",
+  March: "Mar",
+  April: "Apr",
+  May: "May",
+  June: "Jun",
+  July: "Jul",
+  August: "Aug",
+  September: "Sep",
+  October: "Oct",
+  November: "Nov",
+  December: "Dec",
+};
+
+function ordinal(day: number) {
+  const remainder = day % 100;
+  if (remainder >= 11 && remainder <= 13) return "th";
+  switch (day % 10) {
+    case 1:
+      return "st";
+    case 2:
+      return "nd";
+    case 3:
+      return "rd";
+    default:
+      return "th";
+  }
+}
+
+/** Splits "May 21, 2026" into the year and a "21st May" label. */
+function parseDate(value: string) {
+  const match = value.match(/([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/);
+  if (!match) return { year: "", label: value };
+  const [, month, day, year] = match;
+  const dayOfMonth = Number(day);
+  return {
+    year,
+    label: `${dayOfMonth}${ordinal(dayOfMonth)} ${MONTHS[month] ?? month.slice(0, 3)}`,
+  };
+}
+
 export function ArticleList({ articles }: { articles: Article[] }) {
+  const rows = articles.map((article) => ({
+    article,
+    ...parseDate(article.date),
+  }));
+
   return (
     <section
       id="articles"
       aria-label={sections.articles.title}
       className="mt-16 sm:mt-24"
     >
-      <SectionHeading title={sections.articles.title} />
+      <h2 className="text-sm font-medium text-muted-foreground">
+        {sections.articles.title}
+      </h2>
       {articles.length > 0 ? (
         <>
-          <div>
-            {articles.map((article, index) => (
-              <div key={article.slug}>
-                {index > 0 && <Separator />}
-                <a
-                  href={article.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group relative -mx-3 flex flex-col gap-2 px-3 py-5 transition-colors hover:bg-muted/60 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-start sm:gap-10 sm:py-6"
-                >
-                  <p className="order-2 text-xs tabular-nums text-muted-foreground sm:order-1">
-                    {article.date}
-                  </p>
-                  <div className="order-1 min-w-0 sm:order-2">
-                    <h3 className="text-base leading-snug font-semibold sm:text-lg">
-                      {article.title}
-                    </h3>
-                    <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                      {article.excerpt}
-                    </p>
-                  </div>
-                  <ArrowUpRight className="order-3 absolute right-3 top-5 size-4 shrink-0 text-muted-foreground transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground sm:static sm:mt-0 sm:size-5" />
-                </a>
-              </div>
+          <div className="mt-3 border-t border-border">
+            {rows.map((row, index) => (
+              <a
+                key={row.article.slug}
+                href={row.article.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-4 border-b border-border py-4 transition-colors sm:grid-cols-[4rem_minmax(0,1fr)_5rem] sm:gap-8 sm:py-5"
+              >
+                <span className="text-sm tabular-nums text-muted-foreground">
+                  {index === 0 || rows[index - 1].year !== row.year
+                    ? row.year
+                    : ""}
+                </span>
+                <h3 className="text-base leading-snug font-medium text-foreground underline-offset-4 group-hover:underline">
+                  {row.article.title}
+                </h3>
+                <span className="text-right text-sm tabular-nums text-muted-foreground">
+                  {row.label}
+                </span>
+              </a>
             ))}
           </div>
           <div className="mt-6 flex justify-end">
@@ -64,7 +108,7 @@ export function ArticleList({ articles }: { articles: Article[] }) {
           </div>
         </>
       ) : (
-        <Empty className="bg-paper-soft">
+        <Empty className="mt-6 bg-paper-soft">
           <EmptyHeader>
             <EmptyTitle>{sections.articles.emptyLabel}</EmptyTitle>
             <EmptyDescription>
