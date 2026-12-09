@@ -85,25 +85,19 @@ export function ArticleList({ articles }: { articles: Article[] }) {
                   href={row.article.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex flex-col gap-1.5 border-b border-border py-3.5 transition-colors sm:grid sm:grid-cols-[4rem_minmax(0,1fr)_5rem] sm:items-baseline sm:gap-8 sm:py-5"
+                  className="group -mx-3 flex flex-col gap-1.5 rounded-none border-b border-border px-3 py-3.5 transition-colors hover:bg-muted sm:grid sm:grid-cols-[4rem_minmax(0,1fr)_7rem] sm:items-baseline sm:gap-8 sm:py-5"
                 >
                   <span className="hidden text-xs tabular-nums text-muted-foreground sm:block">
                     {showYear ? row.year : null}
                   </span>
-                  <h3 className="text-sm leading-snug font-medium text-foreground underline-offset-4 group-hover:underline">
+                  <h3 className="text-sm leading-snug font-medium text-foreground underline-offset-4">
                     {row.article.title}
                   </h3>
                   <span className="hidden text-right text-xs tabular-nums text-muted-foreground sm:block">
-                    {row.label}
+                    {row.article.readingTime ?? row.label}
                   </span>
                   <span className="flex items-center gap-2 text-xs tabular-nums text-muted-foreground sm:hidden">
-                    {showYear ? (
-                      <>
-                        <span>{row.year}</span>
-                        <span aria-hidden>·</span>
-                      </>
-                    ) : null}
-                    <span>{row.label}</span>
+                    <span>{row.article.readingTime ?? row.label}</span>
                   </span>
                 </a>
               );

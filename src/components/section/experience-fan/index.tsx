@@ -47,7 +47,7 @@ export function ExperienceFan() {
           ),
         )}
       </div>
-      <div className="hidden -mx-8 touch-pan-y justify-center overflow-x-clip pb-16 sm:flex">
+      <div className="hidden touch-pan-y justify-center overflow-x-clip pb-16 sm:mx-[calc(50%_-_50cqw)] sm:flex sm:w-[100cqw]">
         <BounceCards
           images={talks.map((talk) => ({
             src: talk.image,

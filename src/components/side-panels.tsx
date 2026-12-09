@@ -12,11 +12,13 @@ import {
   createContext,
   lazy,
   type ReactNode,
+  type PointerEvent as ReactPointerEvent,
   Suspense,
   useCallback,
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import type { ChatKick } from "@/components/chat-panel";
@@ -32,6 +34,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 type PanelKey = "game" | "resume" | "chat";
 
 const ChatPanel = lazy(() => import("@/components/chat-panel"));
+const SpaceInvaders = lazy(() => import("@/components/ui/space-invaders"));
 
 const panels: {
   key: PanelKey;
@@ -99,6 +102,27 @@ function SidebarShell({ children }: { children: ReactNode }) {
   const clearChatKick = useCallback(() => setChatKick(null), []);
   const close = useCallback(() => setOpen(false), []);
 
+  // Press "/" anywhere outside a text field to open the dock.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (
+        target?.isContentEditable ||
+        (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
+      ) {
+        return;
+      }
+      event.preventDefault();
+      setActive("chat");
+      setOpen(true);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   const sidebar = useMemo(
     () => ({
       open,
@@ -159,7 +183,7 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <EscapeCloses />
       <div className="flex min-h-screen sm:h-screen sm:overflow-hidden">
-        <div className="flex min-w-0 flex-1 flex-col sm:h-full sm:overflow-y-auto sm:overscroll-contain">
+        <div className="@container flex min-w-0 flex-1 flex-col sm:h-full sm:overflow-y-auto sm:overscroll-contain">
           {children}
         </div>
         <Sidebar />
@@ -188,10 +212,68 @@ function Sidebar() {
   const { open, active, chatKick, clearChatKick, close } = useSidebar();
   const isMobile = useIsMobile();
   const [expanded, setExpanded] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const dragRef = useRef({
+    startY: 0,
+    lastY: 0,
+    lastT: 0,
+    active: false,
+    velocity: 0,
+  });
 
   useEffect(() => {
     if (!open) setExpanded(false);
   }, [open]);
+
+  useEffect(() => {
+    if (open) return;
+    setDragging(false);
+    setDragOffset(0);
+  }, [open]);
+
+  // Drag the mobile sheet down from its header to dismiss it.
+  function onDragStart(event: ReactPointerEvent<HTMLDivElement>) {
+    if (!open) return;
+    if ((event.target as HTMLElement).closest("button")) return;
+    dragRef.current = {
+      startY: event.clientY,
+      lastY: event.clientY,
+      lastT: performance.now(),
+      active: true,
+      velocity: 0,
+    };
+    setDragging(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function onDragMove(event: ReactPointerEvent<HTMLDivElement>) {
+    const drag = dragRef.current;
+    if (!drag.active) return;
+    const now = performance.now();
+    const elapsed = now - drag.lastT;
+    if (elapsed > 0) drag.velocity = (event.clientY - drag.lastY) / elapsed;
+    drag.lastY = event.clientY;
+    drag.lastT = now;
+    setDragOffset(Math.max(0, event.clientY - drag.startY));
+  }
+
+  function onDragEnd(
+    event: ReactPointerEvent<HTMLDivElement>,
+    cancelled = false,
+  ) {
+    const drag = dragRef.current;
+    if (!drag.active) return;
+    drag.active = false;
+    setDragging(false);
+    const distance = Math.max(0, event.clientY - drag.startY);
+    const height = event.currentTarget.parentElement?.clientHeight ?? 0;
+    const shouldClose =
+      !cancelled &&
+      (distance > Math.min(160, height * 0.28) || drag.velocity > 0.6);
+    setDragOffset(0);
+    if (shouldClose) close();
+  }
 
   // Scrolling the page behind the sheet closes it. The hook reports `false`
   // until it mounts, so the listener waits a couple of frames before arming.
@@ -244,7 +326,7 @@ function Sidebar() {
             <X className="size-4" />
           </Button>
           <div className="flex-1 overflow-y-auto p-5 sm:p-6">
-            {active === "game" && <GamePanel />}
+            {open && active === "game" && <GamePanel />}
             {active === "resume" && <ResumePanel />}
             {active === "chat" && (
               <Suspense
@@ -263,16 +345,28 @@ function Sidebar() {
         inert={!open}
         aria-hidden={!open}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 flex flex-col bg-background border-t border-border shadow-xl transition-[transform,height,border-radius] duration-300 ease-in-out sm:hidden",
+          "fixed inset-x-0 bottom-0 z-50 flex flex-col border-t border-border bg-background shadow-xl duration-300 ease-in-out sm:hidden",
+          dragging
+            ? "transition-[height,border-radius]"
+            : "transition-[transform,height,border-radius]",
           expanded ? "h-dvh rounded-none" : "h-[75dvh] rounded-t-2xl",
         )}
         style={{
-          transform: open ? "translateY(0)" : "translateY(100%)",
+          transform: open ? `translateY(${dragOffset}px)` : "translateY(100%)",
           // Keep an inert sheet off-screen so its box cannot show through.
           visibility: open ? undefined : "hidden",
         }}
       >
-        <div className="relative flex h-14 shrink-0 items-center justify-end gap-1 px-3">
+        <div
+          onPointerDown={onDragStart}
+          onPointerMove={onDragMove}
+          onPointerUp={onDragEnd}
+          onPointerCancel={(event) => onDragEnd(event, true)}
+          className={cn(
+            "relative flex h-14 shrink-0 touch-none items-center justify-end gap-1 px-3",
+            dragging ? "cursor-grabbing" : "cursor-grab",
+          )}
+        >
           <span
             aria-hidden
             className="absolute top-1/2 left-1/2 h-1 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-border"
@@ -307,7 +401,7 @@ function Sidebar() {
               : "overflow-y-auto p-5 pb-[calc(env(safe-area-inset-bottom)_+_1.25rem)]",
           )}
         >
-          {active === "game" && <GamePanel />}
+          {open && active === "game" && <GamePanel />}
           {active === "resume" && <ResumePanel />}
           {active === "chat" && (
             <Suspense
@@ -329,11 +423,15 @@ function Sidebar() {
 function GamePanel() {
   return (
     <div className="flex h-full flex-col">
-      <div className="mt-4 flex flex-1 items-center justify-center rounded-xl border border-dashed border-border bg-paper-soft px-6 py-12 text-center">
-        <p className="text-sm text-muted-foreground">
-          In progress — check back soon.
-        </p>
-      </div>
+      <Suspense
+        fallback={
+          <p className="text-xs text-muted-foreground">Loading game…</p>
+        }
+      >
+        <div className="mt-4 flex flex-1 items-start justify-center">
+          <SpaceInvaders className="w-full max-w-sm" />
+        </div>
+      </Suspense>
     </div>
   );
 }

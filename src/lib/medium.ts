@@ -58,6 +58,12 @@ function excerptOf(text: string, limit = 200) {
   return `${clipped.slice(0, lastSpace > 0 ? lastSpace : limit).trim()}…`;
 }
 
+/** ~200 words per minute, rounded up, never less than a minute. */
+function readingTimeOf(text: string) {
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.ceil(words / 200))} min read`;
+}
+
 function dateOf(value: string) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
@@ -85,6 +91,7 @@ export function parseMediumFeed(xml: string): Article[] {
         title: tag(item, "title"),
         excerpt: excerptOf(text),
         date: dateOf(tag(item, "pubDate")),
+        readingTime: readingTimeOf(text),
         url: link,
       } satisfies Article;
     })

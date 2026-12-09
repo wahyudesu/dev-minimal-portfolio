@@ -27,7 +27,9 @@
       "Shell(pnpm why react 2>/dev/null | head -60; echo \"---\"; ls node_modules/.vite 2>/dev/null; echo \"---deps_ssr react---\"; ls node_modules/.vite/deps_ssr 2>/dev/null | grep -i react)",
       "Shell(ps:*)",
       "Shell(ss:*)",
-      "Shell(netstat:*)"
+      "Shell(netstat:*)",
+      "Shell(which:*)",
+      "Shell(node -e try{require.resolve('sharp');console.log('sharp yes')}catch{console.log('no sharp')})"
     ],
     "deny": [],
     "defaultMode": "default"

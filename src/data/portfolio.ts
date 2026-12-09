@@ -99,30 +99,31 @@ export type FeaturedRepo = {
 export const featuredRepos: FeaturedRepo[] = [
   {
     name: "ahmadrosid/nakama",
-    description: "AI workspace for team agents, skills and automations.",
+    description:
+      "AI workspace for team agents, skills and automations. Like Grok bot but open source",
     stars: "800",
     url: "https://github.com/ahmadrosid/nakama",
     tint: "oklch(0.3 0.03 255)",
   },
   {
     name: "wahyudesu/Fastapi-AI-Production-Template",
-    description: "Starter template for ML/AI projects.",
+    description: "Starter template for ML/AI projects in Fastapi.",
     stars: "115",
     url: "https://github.com/wahyudesu/Fastapi-AI-Production-Template",
     tint: "oklch(0.62 0.11 200)",
   },
   {
     name: "Yayasan-Digital-Islami-Indonesia/quran-api-go",
-    description: "Go REST API for the Quran.",
+    description: "I leading community to build Quran REST API using Golang.",
     stars: "54",
     url: "https://github.com/Yayasan-Digital-Islami-Indonesia/quran-api-go",
     tint: "oklch(0.6 0.11 155)",
   },
   {
-    name: "wahyudesu/agent-harness-scratch",
-    description: "Scratch harness for coding agents.",
+    name: "wahyudesu/bisa-website-app",
+    description: "Reverse engineering lovable in open source.",
     stars: "7",
-    url: "https://github.com/wahyudesu/agent-harness-scratch",
+    url: "https://github.com/wahyudesu/bisa-website-app",
     tint: "oklch(0.55 0.12 300)",
   },
 ];
@@ -137,7 +138,7 @@ export type OtherRepo = {
 export const otherRepos: OtherRepo[] = [
   {
     name: "agent-harness-scratch",
-    description: "Scratch harness for experimenting with coding agents.",
+    description: "Building agent harness from scratch for jagoanhosting event.",
     url: "https://github.com/wahyudesu/agent-harness-scratch",
   },
   {
@@ -147,17 +148,17 @@ export const otherRepos: OtherRepo[] = [
   },
   {
     name: "langchain-workshop-2",
-    description: "Follow-up LangChain workshop: chains, tools and agents.",
+    description: "Intermediate lagchain for AI Engineering.",
     url: "https://github.com/wahyudesu/langchain-workshop-2",
   },
   {
     name: "langchain-workshop",
-    description: "Intro LangChain workshop for building LLM apps.",
+    description: "LangChain for beginner for building Generative AI apps.",
     url: "https://github.com/wahyudesu/langchain-workshop",
   },
   {
     name: "building-ai-agents-101",
-    description: "Step-by-step guide to building AI agents with Mastra.",
+    description: "Workshop repo to learn agentic workflow with Mastra.",
     url: "https://github.com/wahyudesu/building-ai-agents-101",
   },
 ];
@@ -167,10 +168,59 @@ export type Article = {
   title: string;
   excerpt: string;
   date: string;
+  /** Estimated time to read, e.g. "5 min read"; shown instead of the date. */
+  readingTime?: string;
   url: string;
 };
 // Replace this list with the Medium feed once the author URL is provided.
 export const articles: Article[] = [];
+
+/**
+ * "Off the clock" bento gallery. Image fields stay optional until real photos
+ * land; each tile falls back to its tint so the layout is complete today.
+ */
+export const offTheClock = {
+  label: "Off the clock",
+  feature: {
+    title: "Posters, made in Photoshop",
+    meta: "7 pieces · cars, anime, wallpapers",
+    tint: "oklch(0.32 0.02 255)",
+    image: undefined as string | undefined,
+  },
+  playing: {
+    label: "Playing now",
+    title: "God of War Ragnarök",
+    tint: "oklch(0.4 0.06 250)",
+    image: undefined as string | undefined,
+    href: "https://www.playstation.com/en-us/games/god-of-war-ragnarok/",
+  },
+  visited: {
+    title: "Sar Pass",
+    meta: "Visited · June 2024",
+    tint: "oklch(0.62 0.09 220)",
+    image: undefined as string | undefined,
+    href: "https://en.wikipedia.org/wiki/Sar_Pass",
+  },
+  quote: {
+    author: "Theo",
+    handle: "@theo",
+    date: "6 Dec",
+    avatarTint: "oklch(0.55 0.13 30)",
+    body: [
+      'What "context" are you giving it? How do two threads in Claude both know about it? Do you usually do all your work in one thread?',
+      "Generally speaking, your agents should be able to figure out a project by reading the code. If they can't, your code sucks and should be fixed.",
+    ],
+    stats: { replies: "27", reposts: "116", likes: "625", views: "37K" },
+    href: "https://x.com/theo",
+  },
+  note: {
+    kicker: "Weekly · 025 · Dec 6",
+    title: "Theo Told Me My Code Sucks",
+    description:
+      "Asked a question about context switching, got 340K views and a public disagreement with Theo, and crossed a milestone.",
+    href: "https://x.com/theo",
+  },
+};
 
 export type Company = {
   name: string;

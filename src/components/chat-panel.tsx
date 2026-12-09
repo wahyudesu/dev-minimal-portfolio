@@ -229,7 +229,7 @@ export default function ChatPanel({
           sendText(draft);
         }}
       >
-        <InputGroup className="h-10 sm:h-8">
+        <InputGroup className="h-12 sm:h-8">
           <InputGroupInput
             value={draft}
             onChange={(event) => setDraft(event.target.value)}

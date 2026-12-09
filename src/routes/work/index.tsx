@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { sections } from "@/data/portfolio";
+import { siteUrl } from "@/lib/shared";
 import type { WorkItem } from "@/server/work";
 import { loadWorkItems } from "@/server/work";
 
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/work/")({
       { title: sections.work.title },
       { name: "description", content: sections.work.description },
     ],
+    links: [{ rel: "canonical", href: `${siteUrl}/work` }],
   }),
   component: WorkPage,
 });

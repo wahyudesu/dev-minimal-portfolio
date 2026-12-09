@@ -18,7 +18,7 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
     }
 
     const order = new Map(nodes.map((node, index) => [node, index]));
-    const delays = [0, 110, 190, 250, 300];
+    const delays = [0, 160, 280, 380, 460];
 
     const observer = new IntersectionObserver(
       (entries) => {

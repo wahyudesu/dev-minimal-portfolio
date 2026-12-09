@@ -10,43 +10,77 @@ import { TanstackProvider } from "fumadocs-core/framework/tanstack";
 import { ThemeProvider } from "next-themes";
 import { NotFound } from "@/components/not-found";
 import { PortfolioShell } from "@/components/side-panels";
+import { profile, socials } from "@/data/portfolio";
+import { siteDescription, siteUrl } from "@/lib/shared";
 import "@/styles/app.css";
 
-const siteUrl = "https://wahyuikbal.com";
-const description =
-  "AI/ML engineer helping growing and enterprise companies build solutions that actually work — from data security to production. Leading TechFusion and a coding club at KaburAjaDulu, creating content, and contributing to open source.";
+const title = `${profile.name} — ${profile.role}`;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: siteUrl,
+  image: `${siteUrl}${profile.avatar}`,
+  jobTitle: profile.role,
+  email: profile.email.replace(/^mailto:/, ""),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Surabaya",
+    addressCountry: "ID",
+  },
+  sameAs: socials.flatMap((social) => (social.href ? [social.href] : [])),
+};
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Wahyu Ikbal Maulana — AI/ML Engineer" },
-      { name: "description", content: description },
+      { title },
+      { name: "description", content: siteDescription },
+      { name: "author", content: profile.name },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "theme-color", content: "#ffffff" },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: profile.name },
+      { property: "og:locale", content: "en_US" },
       { property: "og:url", content: siteUrl },
-      { property: "og:title", content: "Wahyu Ikbal Maulana — AI/ML Engineer" },
-      { property: "og:description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: siteDescription },
       { property: "og:image", content: `${siteUrl}/og` },
+      {
+        property: "og:image:alt",
+        content: `${profile.name} — ${profile.role}`,
+      },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:url", content: siteUrl },
-      {
-        name: "twitter:title",
-        content: "Wahyu Ikbal Maulana — AI/ML Engineer",
-      },
-      { name: "twitter:description", content: description },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: siteDescription },
       { name: "twitter:image", content: `${siteUrl}/og` },
-      { name: "robots", content: "index, follow" },
+      {
+        name: "twitter:image:alt",
+        content: `${profile.name} — ${profile.role}`,
+      },
     ],
     links: [
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
+      {
+        rel: "apple-touch-icon",
+        href: "/apple-touch-icon.png",
+        sizes: "180x180",
+      },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
     scripts: [
       {
         src: "https://rybbit.wahyuikbal.com/api/script.js?siteId=846994411821",
         defer: true,
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(personJsonLd),
       },
     ],
   }),

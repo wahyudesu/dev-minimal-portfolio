@@ -28,6 +28,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "fframes-video": {
+      "computedHash": "d0de65149416abee1ebb158ccae47ac0573b5352deba49a1910c14e8cc7555c1",
+      "source": "fframes.studio",
+      "sourceType": "well-known",
+      "sourceUrl": "https://fframes.studio",
+      "wellKnownDigest": "sha256:c0db3c9370dceebb5dba5638adb4dd5d0f21020041422791a24cd80cb430371b"
+    },
     "find-animation-opportunities": {
       "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
       "computedHash": "9ec1c8c622b2c3caf9bda1712440e25dd4f9bc6da1207db4fa80b784aa319186",

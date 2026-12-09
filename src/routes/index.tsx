@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef } from "react";
+import { SectionTitle } from "@/components/blocks";
 import { BrandLink } from "@/components/brand-mark";
 import { ArticleList } from "@/components/section/article-list";
 import { FeaturedRepos } from "@/components/section/contribution-graph";
 import { CredentialList } from "@/components/section/credential-list";
 import { ExperienceFan } from "@/components/section/experience-fan";
+import { OffTheClock } from "@/components/section/off-the-clock";
 import { ProfileConnections } from "@/components/section/profile-connections";
 import { SpeakingList } from "@/components/section/speaking-list";
 import { SuggestionBar } from "@/components/section/suggestion-bar";
@@ -14,10 +16,15 @@ import { Component as HoverLink } from "@/components/ui/hover-link-animation";
 import { Separator } from "@/components/ui/separator";
 import { currentCompany, previousCompanies, profile } from "@/data/portfolio";
 import { useReveal } from "@/hooks/use-reveal";
+import { siteDescription, siteUrl } from "@/lib/shared";
 import { loadHomeData } from "@/server/portfolio";
 
 export const Route = createFileRoute("/")({
   loader: () => loadHomeData(),
+  head: () => ({
+    meta: [{ name: "description", content: siteDescription }],
+    links: [{ rel: "canonical", href: siteUrl }],
+  }),
   component: HomePage,
 });
 
@@ -27,14 +34,14 @@ function HomePage() {
   useReveal(revealRef);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen shrink-0 flex-col">
       <SiteHeader />
 
       <main className="flex-1">
         <div ref={revealRef} className="page-width pt-8 sm:pt-14">
           <section
             aria-label="Introduction"
-            className="pb-4"
+            className="pb-4 [--reveal-delay:80ms]"
             data-reveal={0}
             data-reveal-load
           >
@@ -100,7 +107,7 @@ function HomePage() {
           </div>
 
           <div
-            className="[--reveal-delay:120ms]"
+            className="[--reveal-delay:240ms]"
             data-reveal={1}
             data-reveal-load
           >
@@ -108,13 +115,11 @@ function HomePage() {
           </div>
 
           <div
-            className="mt-12 sm:mt-24 [--reveal-delay:210ms]"
+            className="mt-12 sm:mt-24 [--reveal-delay:420ms]"
             data-reveal={2}
             data-reveal-load
           >
             <FeaturedRepos />
-            {/* Calendar hidden for now. */}
-            {/* <ContributionGraph data={contributions} /> */}
           </div>
 
           {/* The card area spills wider than the page; the heading stays in the page-width flow. */}
@@ -134,7 +139,19 @@ function HomePage() {
             <ArticleList articles={articles} />
           </div>
 
-          <div data-reveal={7}>
+          <div className="mt-12 sm:mt-24" data-reveal={7}>
+            <SectionTitle title="Content" />
+            <div className="flex items-center justify-center rounded-xl border border-dashed border-border bg-paper-soft px-6 py-12 text-center">
+              <p className="text-sm text-muted-foreground">In progress...</p>
+            </div>
+          </div>
+
+          <div className="mt-12 sm:mt-24" data-reveal={8}>
+            <OffTheClock />
+          </div>
+
+          {/* Contribution calendar hidden for now. */}
+          <div data-reveal={9}>
             <SuggestionBar />
           </div>
         </div>

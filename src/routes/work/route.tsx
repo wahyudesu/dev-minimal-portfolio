@@ -7,7 +7,7 @@ export const Route = createFileRoute("/work")({
 
 function WorkLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen shrink-0 flex-col">
       <SiteHeader />
       <main className="flex-1">
         <Outlet />

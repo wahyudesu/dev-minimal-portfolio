@@ -175,7 +175,7 @@ html > body[data-scroll-locked] {
   --font-open-runde: 'Open Runde', ui-sans-serif, system-ui, sans-serif;
   --font-source-serif: 'Source Serif 4', ui-serif, Georgia, serif;
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --reveal-duration: 650ms;
+  --reveal-duration: 1100ms;
 }
 
 @theme {
@@ -368,7 +368,7 @@ html > body[data-scroll-locked] {
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px);
   }
 
   to {
@@ -379,7 +379,7 @@ html > body[data-scroll-locked] {
 
 html[data-js] [data-reveal]:not([data-revealed]):not([data-reveal-load]) {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(14px);
 }
 
 [data-reveal-load],

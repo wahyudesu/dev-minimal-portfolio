@@ -5,6 +5,11 @@ export const appName = profile.name;
 export const docsRoute = "/work";
 export const docsImageRoute = "/og/work";
 
+export const siteUrl = "https://wahyuikbal.com";
+
+export const siteDescription =
+  "AI/ML engineer helping growing and enterprise companies build solutions that actually work — from data security to production. Leading TechFusion and a coding club at KaburAjaDulu, creating content, and contributing to open source.";
+
 export const gitConfig = {
   user: "wahyudesu",
   repo: "dev-portfolio",
