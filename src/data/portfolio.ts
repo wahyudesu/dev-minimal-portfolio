@@ -89,37 +89,41 @@ export type FeaturedRepo = {
   description: string;
   stars: string;
   url: string;
+  /** Banner artwork; the card falls back to `tint` when absent. */
+  image?: string;
+  /** Solid placeholder color for the banner. */
+  tint: string;
 };
 
 // Open-source contributions shown under the contribution graph.
 export const featuredRepos: FeaturedRepo[] = [
   {
     name: "ahmadrosid/nakama",
-    description:
-      "The AI workspace where teams share agents, skills and automations. Contributed to a 800-star TypeScript project.",
+    description: "AI workspace for team agents, skills and automations.",
     stars: "800",
     url: "https://github.com/ahmadrosid/nakama",
+    tint: "oklch(0.3 0.03 255)",
   },
   {
     name: "wahyudesu/Fastapi-AI-Production-Template",
-    description:
-      "Simple starter template for ML/AI projects — uv package manager, REST API and production conventions.",
+    description: "Starter template for ML/AI projects.",
     stars: "115",
     url: "https://github.com/wahyudesu/Fastapi-AI-Production-Template",
+    tint: "oklch(0.62 0.11 200)",
   },
   {
     name: "Yayasan-Digital-Islami-Indonesia/quran-api-go",
-    description:
-      "REST API for the Quran built with Go, under Yayasan Digital Islami Indonesia.",
+    description: "Go REST API for the Quran.",
     stars: "54",
     url: "https://github.com/Yayasan-Digital-Islami-Indonesia/quran-api-go",
+    tint: "oklch(0.6 0.11 155)",
   },
   {
     name: "wahyudesu/agent-harness-scratch",
-    description:
-      "A scratch harness for testing coding agents and the tooling around them.",
+    description: "Scratch harness for coding agents.",
     stars: "7",
     url: "https://github.com/wahyudesu/agent-harness-scratch",
+    tint: "oklch(0.55 0.12 300)",
   },
 ];
 
@@ -133,32 +137,27 @@ export type OtherRepo = {
 export const otherRepos: OtherRepo[] = [
   {
     name: "agent-harness-scratch",
-    description:
-      "A scratch harness for experimenting with coding agents and the tooling around them.",
+    description: "Scratch harness for experimenting with coding agents.",
     url: "https://github.com/wahyudesu/agent-harness-scratch",
   },
   {
     name: "ml-with-python-workshop",
-    description:
-      "Hands-on machine learning with Python, run as workshop material for corporate training and self-paced learning.",
+    description: "Machine learning with Python workshop material.",
     url: "https://github.com/wahyudesu/ml-with-python-workshop",
   },
   {
     name: "langchain-workshop-2",
-    description:
-      "The follow-up LangChain workshop: notebooks and examples on chains, tools and agents, used for corporate training.",
+    description: "Follow-up LangChain workshop: chains, tools and agents.",
     url: "https://github.com/wahyudesu/langchain-workshop-2",
   },
   {
     name: "langchain-workshop",
-    description:
-      "An introductory LangChain workshop covering the basics of building LLM apps, made for corporate training and learning.",
+    description: "Intro LangChain workshop for building LLM apps.",
     url: "https://github.com/wahyudesu/langchain-workshop",
   },
   {
     name: "building-ai-agents-101",
-    description:
-      "A step-by-step guide to building AI agents with Mastra and deploying them to Mastra Cloud — learning-first workshop material.",
+    description: "Step-by-step guide to building AI agents with Mastra.",
     url: "https://github.com/wahyudesu/building-ai-agents-101",
   },
 ];

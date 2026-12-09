@@ -117,11 +117,8 @@ function HomePage() {
             {/* <ContributionGraph data={contributions} /> */}
           </div>
 
-          {/* Speaking spills wider than the page-width sections around it. */}
-          <div
-            className="-mx-5 overflow-x-clip pb-10 sm:-mx-8 sm:pb-12"
-            data-reveal={3}
-          >
+          {/* The card area spills wider than the page; the heading stays in the page-width flow. */}
+          <div className="pb-10 sm:pb-12" data-reveal={3}>
             <ExperienceFan />
           </div>
 

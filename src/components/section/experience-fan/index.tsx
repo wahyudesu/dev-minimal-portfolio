@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { SectionHeading } from "@/components/blocks";
+import { SectionTitle } from "@/components/blocks";
 import BounceCards from "@/components/bounce-cards";
 import { sections, type Talk, talks } from "@/data/portfolio";
 
@@ -39,9 +39,9 @@ export function ExperienceFan() {
       aria-label={sections.experience.title}
       className="relative mt-16 sm:mt-24"
     >
-      <SectionHeading title={sections.experience.title} />
+      <SectionTitle title={sections.experience.title} />
       {compact ? (
-        <div className="flex snap-x snap-mandatory overflow-x-auto pb-14">
+        <div className="-mx-5 flex snap-x snap-mandatory overflow-x-auto pb-14 sm:-mx-8">
           {talks.map((talk) =>
             talk.href ? (
               <a
@@ -64,7 +64,7 @@ export function ExperienceFan() {
           )}
         </div>
       ) : (
-        <div className="-mx-8 flex touch-pan-y justify-center pb-16">
+        <div className="-mx-8 flex touch-pan-y justify-center overflow-x-clip pb-16">
           <BounceCards
             images={talks.map((talk) => ({
               src: talk.image,

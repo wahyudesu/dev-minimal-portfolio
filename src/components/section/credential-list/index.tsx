@@ -1,7 +1,7 @@
 import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { SectionHeading } from "@/components/blocks";
+import { SectionTitle } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -15,6 +15,8 @@ import {
   type CarouselApi,
   CarouselContent,
   CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
 } from "@/components/ui/carousel";
 import { type Credential, credentials, sections } from "@/data/portfolio";
 
@@ -23,8 +25,8 @@ const MAX_CREDENTIALS = 5;
 
 function CredentialCard({ credential }: { credential: Credential }) {
   return (
-    <Card size="sm" className="h-full gap-0 bg-muted">
-      <div className="px-3 pt-3">
+    <Card size="sm" className="h-full w-fit max-w-full gap-0 bg-muted">
+      <div className="flex h-32 items-center justify-center px-3 pt-3 sm:h-40">
         <img
           src={credential.image}
           alt={`${credential.title} certificate — ${credential.issuer}`}
@@ -32,14 +34,14 @@ function CredentialCard({ credential }: { credential: Credential }) {
           height={credential.height}
           loading="lazy"
           decoding="async"
-          className="aspect-16/10 w-full rounded-lg object-contain"
+          className="h-full w-auto max-w-full rounded-lg object-contain"
         />
       </div>
-      <CardContent className="bg-muted py-2">
+      <CardContent className="w-0 min-w-full bg-muted py-2">
         <CardTitle>{credential.title}</CardTitle>
         <CardDescription>{credential.issuer}</CardDescription>
       </CardContent>
-      <CardFooter className="bg-muted border-none justify-end">
+      <CardFooter className="mt-auto w-0 min-w-full justify-end border-none bg-muted">
         {credential.href ? (
           <Button
             variant="outline"
@@ -55,27 +57,6 @@ function CredentialCard({ credential }: { credential: Credential }) {
         ) : null}
       </CardFooter>
     </Card>
-  );
-}
-
-function CredentialControls() {
-  return (
-    <div className="mt-6 flex justify-end">
-      <Button
-        variant="ghost"
-        size="sm"
-        render={
-          <a
-            href={sections.credentials.more.href}
-            target="_blank"
-            rel="noreferrer"
-          />
-        }
-      >
-        {sections.credentials.more.label}
-        <ArrowUpRight />
-      </Button>
-    </div>
   );
 }
 
@@ -104,7 +85,10 @@ export function CredentialList() {
       aria-label={sections.credentials.title}
       className="mt-16 sm:mt-24"
     >
-      <SectionHeading title={sections.credentials.title} />
+      <SectionTitle
+        title={sections.credentials.title}
+        more={sections.credentials.more}
+      />
       <Carousel opts={{ align: "start" }} setApi={setApi} className="w-full">
         <div
           className={cn(
@@ -112,18 +96,21 @@ export function CredentialList() {
               "[mask-image:linear-gradient(to_right,#000_calc(100%_-_1.5rem),transparent)] [-webkit-mask-image:linear-gradient(to_right,#000_calc(100%_-_1.5rem),transparent)]",
           )}
         >
-          <CarouselContent className="sm:-ml-8">
+          <CarouselContent className="-ml-3 sm:-ml-4">
             {items.map((credential) => (
               <CarouselItem
                 key={credential.title}
-                className="basis-[88%] sm:basis-[48%] sm:pl-8"
+                className="basis-auto pl-3 sm:pl-4"
               >
                 <CredentialCard credential={credential} />
               </CarouselItem>
             ))}
           </CarouselContent>
         </div>
-        <CredentialControls />
+        <div className="mt-4 flex justify-end gap-2">
+          <CarouselPrevious className="static my-0 translate-x-0" />
+          <CarouselNext className="static my-0 translate-x-0" />
+        </div>
       </Carousel>
     </section>
   );

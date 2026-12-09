@@ -1,6 +1,6 @@
 import { ArrowUpRight, Star } from "lucide-react";
+import { SectionTitle } from "@/components/blocks";
 import { CalendarHeatmap } from "@/components/calendar-heatmap";
-import { Button } from "@/components/ui/button";
 import { featuredRepos, otherRepos } from "@/data/portfolio";
 import { type CalendarDay, CONTRIBUTIONS } from "@/lib/heatmap";
 
@@ -20,36 +20,35 @@ export function ContributionGraph({ data }: { data: CalendarDay[] | null }) {
 export function FeaturedRepos() {
   return (
     <div className="mb-10">
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <h2 className="text-sm font-semibold text-foreground">
-          Open Source Contributions
-        </h2>
-        <Button
-          variant="ghost"
-          size="sm"
-          render={
-            <a
-              href="https://github.com/wahyudesu"
-              target="_blank"
-              rel="noreferrer"
-            />
-          }
-        >
-          More on GitHub
-          <ArrowUpRight />
-        </Button>
-      </div>
+      <SectionTitle
+        title="Open Source Contributions"
+        more={{ label: "More on GitHub", href: "https://github.com/wahyudesu" }}
+      />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2">
         {featuredRepos.map((repo) => (
           <a
             key={repo.name}
             href={repo.url}
             target="_blank"
             rel="noreferrer"
-            className="group flex min-w-0 flex-col gap-1.5 rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/30"
+            className="group flex min-w-0 flex-col gap-2"
           >
-            <div className="flex min-w-0 items-center justify-between gap-3">
+            <div
+              className="aspect-[2/1] w-full overflow-hidden rounded-xl ring-1 ring-foreground/10 transition-transform duration-300 group-hover:-translate-y-0.5"
+              style={{ backgroundColor: repo.tint }}
+            >
+              {repo.image ? (
+                <img
+                  src={repo.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="size-full object-cover"
+                />
+              ) : null}
+            </div>
+            <div className="flex min-w-0 items-center justify-between gap-3 px-0.5 pt-1">
               <p className="min-w-0 truncate text-sm font-semibold text-foreground group-hover:underline">
                 {repo.name.split("/").pop()}
               </p>
@@ -58,14 +57,14 @@ export function FeaturedRepos() {
                 {repo.stars}
               </span>
             </div>
-            <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+            <p className="px-0.5 text-sm leading-relaxed text-muted-foreground">
               {repo.description}
             </p>
           </a>
         ))}
       </div>
 
-      <ul className="mt-10 flex flex-col gap-7">
+      <ul className="mx-auto mt-10 flex w-fit flex-col gap-7">
         {otherRepos.map((repo) => {
           const Row = repo.url ? "a" : "div";
           return (

@@ -1,5 +1,38 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+
+/* ---------- Section title: small label left, optional "more" link right ---------- */
+
+export function SectionTitle({
+  title,
+  more,
+  badge,
+}: {
+  title: string;
+  more?: { label: string; href: string };
+  badge?: ReactNode;
+}) {
+  return (
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <h2 className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+        {title}
+        {badge}
+      </h2>
+      {more && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="shrink-0"
+          render={<a href={more.href} target="_blank" rel="noreferrer" />}
+        >
+          {more.label}
+          <ArrowUpRight />
+        </Button>
+      )}
+    </div>
+  );
+}
 
 /* ---------- Section heading: big title left, copy + CTA right ---------- */
 

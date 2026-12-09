@@ -24,7 +24,10 @@
       "Shell(done:*)",
       "Shell(npx biome check src/components/side-panels.tsx)",
       "Shell(ls node_modules/@tanstack/ 2>/dev/null; grep -rn \"scripts?:\" node_modules/@tanstack/router-core/dist 2>/dev/null | head -5)",
-      "Shell(pnpm why react 2>/dev/null | head -60; echo \"---\"; ls node_modules/.vite 2>/dev/null; echo \"---deps_ssr react---\"; ls node_modules/.vite/deps_ssr 2>/dev/null | grep -i react)"
+      "Shell(pnpm why react 2>/dev/null | head -60; echo \"---\"; ls node_modules/.vite 2>/dev/null; echo \"---deps_ssr react---\"; ls node_modules/.vite/deps_ssr 2>/dev/null | grep -i react)",
+      "Shell(ps:*)",
+      "Shell(ss:*)",
+      "Shell(netstat:*)"
     ],
     "deny": [],
     "defaultMode": "default"

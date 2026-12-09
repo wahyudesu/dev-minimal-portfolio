@@ -67,12 +67,12 @@ function SocialButton({
 /** Socials on the left, featured brands on the right. */
 export function ProfileConnections({ counts }: { counts: SocialCounts }) {
   return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-      <div className="max-w-[19rem]">
+    <div className="flex flex-col sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-start gap-2">
+      <div className="max-w-[19rem] sm:max-w-none">
         <p className="mb-2 text-xs font-medium text-muted-foreground">
           Connect with me
         </p>
-        <div className="flex flex-wrap gap-1.5 sm:grid sm:grid-cols-4">
+        <div className="flex flex-wrap gap-1">
           {socials.map((social) => (
             <SocialButton
               key={social.label}
@@ -83,18 +83,18 @@ export function ProfileConnections({ counts }: { counts: SocialCounts }) {
         </div>
       </div>
 
-      <div className="sm:max-w-[45%] sm:text-right">
+      <div className="sm:min-w-0 sm:text-right">
         <p className="text-xs text-muted-foreground">
           {profile.collaborationLabel}
         </p>
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:justify-end">
+        <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 sm:justify-end">
           {collaborations.map((collaboration) =>
             collaboration.href ? (
               <BrandLink
                 key={collaboration.name}
                 brand={collaboration}
                 size="xs"
-                className="gap-1 text-xs text-muted-foreground"
+                className="gap-1 text-xs text-muted-foreground [&_[data-slot=avatar]]:size-3.5"
               />
             ) : (
               <HoverCard key={collaboration.name}>

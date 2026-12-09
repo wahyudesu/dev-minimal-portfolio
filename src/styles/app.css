@@ -178,6 +178,14 @@ html > body[data-scroll-locked] {
   --reveal-duration: 650ms;
 }
 
+@theme {
+  /* Locked type scale (Tailwind defaults kept) + two project steps. */
+  --text-2xs: 0.6875rem; /* 11px — micro labels / initials */
+  --text-2xs--line-height: 1.45;
+  --text-md: 0.9375rem; /* 15px — section lead copy */
+  --text-md--line-height: 1.6;
+}
+
 @theme inline {
   --font-heading: var(--font-serif);
   --font-sans: var(--font-open-runde);
@@ -343,7 +351,7 @@ html > body[data-scroll-locked] {
 @utility page-width {
   margin-inline: auto;
   width: 100%;
-  max-width: 48rem;
+  max-width: 44rem;
   padding-inline: 1.25rem;
   @media (min-width: 40rem) {
     padding-inline: 2rem;

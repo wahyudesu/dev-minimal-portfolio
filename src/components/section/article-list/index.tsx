@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { SectionTitle } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -62,9 +63,17 @@ export function ArticleList({ articles }: { articles: Article[] }) {
       aria-label={sections.articles.title}
       className="mt-16 sm:mt-24"
     >
-      <h2 className="text-sm font-medium text-muted-foreground">
-        {sections.articles.title}
-      </h2>
+      <SectionTitle
+        title={sections.articles.title}
+        more={
+          articles.length > 0
+            ? {
+                label: `Read more on ${sections.articles.sourceLabel}`,
+                href: sections.articles.mediumUrl,
+              }
+            : undefined
+        }
+      />
       {articles.length > 0 ? (
         <>
           <div className="mt-3 border-t border-border">
@@ -79,7 +88,7 @@ export function ArticleList({ articles }: { articles: Article[] }) {
                 <span className="text-sm tabular-nums text-muted-foreground">
                   {index === 0 || rows[index - 1].year !== row.year
                     ? row.year
-                    : ""}
+                    : null}
                 </span>
                 <h3 className="text-base leading-snug font-medium text-foreground underline-offset-4 group-hover:underline">
                   {row.article.title}
@@ -89,22 +98,6 @@ export function ArticleList({ articles }: { articles: Article[] }) {
                 </span>
               </a>
             ))}
-          </div>
-          <div className="mt-6 flex justify-end">
-            <Button
-              variant="ghost"
-              size="sm"
-              render={
-                <a
-                  href={sections.articles.mediumUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                />
-              }
-            >
-              Read more on {sections.articles.sourceLabel}
-              <ArrowUpRight />
-            </Button>
           </div>
         </>
       ) : (
