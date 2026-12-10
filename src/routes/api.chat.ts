@@ -4,10 +4,15 @@ import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { currentCompany, profile, sections } from "@/data/portfolio";
 import { source } from "@/lib/source";
 
+const baseURL =
+  process.env.OPENAI_BASE_URL?.trim() || "https://api.openai.com/v1";
+const apiKey = process.env.OPENAI_API_KEY?.trim();
+const modelId = process.env.OPENAI_MODEL?.trim() || "auto";
+
 const openai = createOpenAICompatible({
   name: "openai-compatible",
-  baseURL: process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1",
-  apiKey: process.env.OPENAI_API_KEY,
+  baseURL,
+  apiKey,
 });
 
 const workSummary = source
@@ -39,8 +44,7 @@ export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const model = process.env.OPENAI_MODEL;
-        if (!process.env.OPENAI_API_KEY || !model) {
+        if (!apiKey) {
           return new Response("Chat is not configured", { status: 503 });
         }
 
@@ -51,9 +55,12 @@ export const Route = createFileRoute("/api/chat")({
         }
 
         const result = streamText({
-          model: openai(model),
+          model: openai(modelId),
           instructions: systemPrompt,
           messages: await convertToModelMessages(messages),
+          onError: ({ error }) => {
+            console.error("[api/chat] stream error:", error);
+          },
         });
 
         return result.toUIMessageStreamResponse();
