@@ -1,0 +1,74 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:wahyuikbal.com:llms-txt",
+      "displayName": "Wahyu Ikbal Maulana — site index for AI assistants",
+      "type": "text/plain",
+      "url": "https://wahyuikbal.com/llms.txt",
+      "description": "Markdown index of the site: who Wahyu is, the AI services he offers, his speaking history, case studies, and contact details.",
+      "representativeQueries": [
+        "who is Wahyu Ikbal Maulana",
+        "what AI services does Wahyu offer",
+        "where has Wahyu spoken"
+      ],
+      "tags": ["profile", "ai-engineer", "surabaya", "llms-txt"],
+      "version": "1"
+    },
+    {
+      "identifier": "urn:air:wahyuikbal.com:profile",
+      "displayName": "Wahyu Ikbal Maulana — AI engineer profile",
+      "type": "text/html",
+      "url": "https://wahyuikbal.com/",
+      "description": "Profile page for an AI/ML engineer based in Surabaya: current role, open-source work, speaking, and credentials.",
+      "representativeQueries": [
+        "AI engineer in Surabaya",
+        "who builds production RAG chatbots in Indonesia",
+        "AI/ML engineer open to collaboration"
+      ],
+      "tags": ["profile", "portfolio", "ai-engineer"],
+      "version": "1"
+    },
+    {
+      "identifier": "urn:air:wahyuikbal.com:case-studies",
+      "displayName": "AI and data case studies",
+      "type": "text/html",
+      "url": "https://wahyuikbal.com/work",
+      "description": "Case studies of RAG chatbots, reporting automation, WhatsApp bots, and analytics dashboards, each linked to a markdown mirror.",
+      "representativeQueries": [
+        "RAG chatbot for internal documents case study",
+        "automated database reporting example",
+        "WhatsApp order bot implementation"
+      ],
+      "tags": ["case-study", "rag", "automation"],
+      "version": "1"
+    },
+    {
+      "identifier": "urn:air:wahyuikbal.com:ai-services",
+      "displayName": "Jasa implementasi AI di Surabaya",
+      "type": "text/html",
+      "url": "https://wahyuikbal.com/jasa-ai",
+      "description": "Services page (Bahasa Indonesia): RAG chatbots, report automation, WhatsApp bots, UMKM dashboards, and data science or AI training for teams.",
+      "representativeQueries": [
+        "jasa implementasi AI di Surabaya",
+        "konsultan AI untuk RAG chatbot",
+        "pelatihan data science untuk tim perusahaan"
+      ],
+      "tags": ["services", "indonesian", "surabaya"],
+      "version": "1"
+    },
+    {
+      "identifier": "urn:air:wahyuikbal.com:ai-speaking",
+      "displayName": "AI speaker dan trainer",
+      "type": "text/html",
+      "url": "https://wahyuikbal.com/pembicara-ai",
+      "description": "Speaking and training page (Bahasa Indonesia): topics, eight past sessions with organizers and dates, formats, and booking contact.",
+      "representativeQueries": [
+        "AI speaker untuk event kampus di Surabaya",
+        "trainer AI untuk perusahaan",
+        "pembicara tentang AI agent dan data science"
+      ],
+      "tags": ["speaking", "training", "indonesian"],
+      "version": "1"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import { Agentation } from "agentation";
 import { TanstackProvider } from "fumadocs-core/framework/tanstack";
 import { ThemeProvider } from "next-themes";
 import { NotFound } from "@/components/not-found";
+import { AgentTools } from "@/components/agent-tools";
 import { PortfolioShell } from "@/components/side-panels";
 import { profile } from "@/data/portfolio";
 import { jsonLd, personNode, profilePageNode, websiteNode } from "@/lib/schema";
@@ -73,6 +74,11 @@ export const Route = createRootRoute({
       },
       { rel: "canonical", href: siteUrl },
       {
+        rel: "ard",
+        type: "application/json",
+        href: `${siteUrl}/.well-known/ard.json`,
+      },
+      {
         rel: "alternate",
         type: "text/markdown",
         href: `${siteUrl}/llms-full.txt`,
@@ -130,6 +136,7 @@ function RootComponent() {
             </DirectionProvider>
           </TanstackProvider>
         </ThemeProvider>
+        <AgentTools />
         <Scripts />
 
         {import.meta.env.DEV && <Agentation />}

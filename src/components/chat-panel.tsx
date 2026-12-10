@@ -25,6 +25,13 @@ export type ChatKick = { id: number; text: string };
 
 const chatTransport = new DefaultChatTransport({ api: "/api/chat" });
 
+/** Declarative WebMCP annotation: lets agents discover and submit this form. */
+const webMcpFormAttributes = {
+  toolname: "ask_portfolio_assistant",
+  tooldescription:
+    "Ask the portfolio assistant a question about Wahyu Ikbal Maulana's experience, AI services, speaking, or availability.",
+} as Record<string, string>;
+
 function PanelHeading({
   title,
   // description,
@@ -131,7 +138,7 @@ export default function ChatPanel({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <PanelHeading title="Ask me anything..."/>
+      <PanelHeading title="Ask me anything..." />
 
       <MessageScrollerProvider autoScroll>
         <MessageScroller className="mt-3 min-h-0 flex-1 sm:mt-4">
@@ -223,6 +230,7 @@ export default function ChatPanel({
       )}
 
       <form
+        {...webMcpFormAttributes}
         className="mt-3 shrink-0"
         onSubmit={(event) => {
           event.preventDefault();
@@ -231,6 +239,8 @@ export default function ChatPanel({
       >
         <InputGroup className="h-12 sm:h-8">
           <InputGroupInput
+            name="question"
+            title="Your question for the portfolio assistant"
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             placeholder="Type a message…"

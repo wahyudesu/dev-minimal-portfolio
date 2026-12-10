@@ -35,3 +35,6 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://wahyuikbal.com/sitemap.xml
+
+# Agentic Resource Discovery manifest for AI agents and registries.
+Agentmap: https://wahyuikbal.com/.well-known/ard.json
