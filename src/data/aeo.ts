@@ -186,6 +186,7 @@ export const speakingFaq: Faq[] = [
   },
 ];
 
+/** Q&A fed to the portfolio chat as knowledge. Not rendered in the UI. */
 export const homeFaq: Faq[] = [
   {
     q: "Who is Wahyu Ikbal Maulana?",

@@ -1,6 +1,7 @@
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { createFileRoute } from "@tanstack/react-router";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
+import { homeFaq } from "@/data/aeo";
 import { currentCompany, profile, sections } from "@/data/portfolio";
 import { source } from "@/lib/source";
 
@@ -23,6 +24,11 @@ const workSummary = source
   )
   .join("\n");
 
+/** Reference answers from the old homepage FAQ, kept as chat knowledge only. */
+const faqKnowledge = homeFaq
+  .map((item) => `Q: ${item.q}\nA: ${item.a}`)
+  .join("\n\n");
+
 const systemPrompt = [
   `You are the portfolio assistant for ${profile.name}, ${profile.role} based in ${profile.location}.`,
   "Answer questions about his work, background, stack, speaking, writing, and availability.",
@@ -34,6 +40,8 @@ const systemPrompt = [
   `Current: ${profile.currentLabel} ${currentCompany.name}`,
   "",
   `Case studies:\n${workSummary}`,
+  "",
+  `Reference answers:\n${faqKnowledge}`,
   "",
   `Work section: ${sections.work.description}`,
   `Writing: ${sections.articles.mediumUrl}`,
