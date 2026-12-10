@@ -80,39 +80,40 @@ export function ArticleList({ articles }: { articles: Article[] }) {
             {rows.map((row, index) => {
               const showYear = index === 0 || rows[index - 1].year !== row.year;
               return (
-                <a
-                  key={row.article.slug}
-                  href={row.article.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group -mx-3 flex flex-col gap-1.5 rounded-none border-b border-border px-3 py-3.5 transition-colors hover:bg-muted sm:grid sm:grid-cols-[4rem_minmax(0,1fr)_7rem] sm:items-baseline sm:gap-8 sm:py-5"
-                >
-                  <span className="hidden text-xs tabular-nums text-muted-foreground sm:block">
-                    {showYear ? row.year : null}
-                  </span>
-                  <h3 className="text-sm leading-snug font-medium text-foreground underline-offset-4">
-                    {row.article.title}
-                  </h3>
-                  <span className="relative hidden text-right text-xs tabular-nums text-muted-foreground sm:block">
-                    <span
-                      className={
-                        row.article.readingTime
-                          ? "transition-opacity duration-200 group-hover:opacity-0"
-                          : undefined
-                      }
-                    >
-                      {row.label}
+                <div key={row.article.slug} className="border-b border-border">
+                  <a
+                    href={row.article.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group -mx-3 flex flex-col gap-1.5 rounded-none px-3 py-3.5 transition-colors hover:bg-muted sm:grid sm:grid-cols-[4rem_minmax(0,1fr)_7rem] sm:items-baseline sm:gap-8 sm:py-5"
+                  >
+                    <span className="hidden text-xs tabular-nums text-muted-foreground sm:block">
+                      {showYear ? row.year : null}
                     </span>
-                    {row.article.readingTime ? (
-                      <span className="absolute inset-0 text-right opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                        {row.article.readingTime}
+                    <h3 className="text-sm leading-snug font-medium text-foreground underline-offset-4">
+                      {row.article.title}
+                    </h3>
+                    <span className="relative hidden text-right text-xs tabular-nums text-muted-foreground sm:block">
+                      <span
+                        className={
+                          row.article.readingTime
+                            ? "transition-opacity duration-200 group-hover:opacity-0"
+                            : undefined
+                        }
+                      >
+                        {row.label}
                       </span>
-                    ) : null}
-                  </span>
-                  <span className="flex items-center gap-2 text-xs tabular-nums text-muted-foreground sm:hidden">
-                    <span>{row.label}</span>
-                  </span>
-                </a>
+                      {row.article.readingTime ? (
+                        <span className="absolute inset-0 text-right opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                          {row.article.readingTime}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="flex items-center gap-2 text-xs tabular-nums text-muted-foreground sm:hidden">
+                      <span>{row.label}</span>
+                    </span>
+                  </a>
+                </div>
               );
             })}
           </div>

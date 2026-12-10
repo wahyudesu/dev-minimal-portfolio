@@ -1,3 +1,6 @@
+import { cn } from "cn";
+import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { HeaderPanels, useSidebar } from "@/components/side-panels";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { Component as HoverLink } from "@/components/ui/hover-link-animation";
@@ -43,6 +46,75 @@ function DockHint() {
   );
 }
 
+/** Orb mascot: a click reveals a quick intro that opens the AI chat. */
+function AiOrb() {
+  const { open: dockOpen, active, toggle } = useSidebar();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
+
+  function openChat() {
+    setOpen(false);
+    if (!(dockOpen && active === "chat")) toggle("chat");
+  }
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Chat with Wahyu's AI twin"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        title="Ask my AI twin"
+        className="-m-1.5 flex cursor-pointer items-center rounded-full p-1.5 outline-none transition-transform duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none"
+      >
+        <LiveOrb size={28} className="opacity-70" />
+      </button>
+
+      <div
+        role="dialog"
+        aria-label="Wahyu's AI twin"
+        inert={!open}
+        className={cn(
+          "absolute top-full left-0 z-50 mt-2 w-64 origin-top-left rounded-2xl border border-border bg-popover p-3 text-popover-foreground shadow-lg transition-all duration-200 motion-reduce:transition-none",
+          open
+            ? "translate-y-0 scale-100 opacity-100"
+            : "pointer-events-none -translate-y-1 scale-95 opacity-0",
+        )}
+      >
+        <p className="text-sm font-semibold">Hi, I'm Wahyu's AI twin.</p>
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+          Ask me anything — projects, stack, or whether he's open to work.
+        </p>
+        <button
+          type="button"
+          onClick={openChat}
+          className="mt-2.5 inline-flex items-center gap-1 text-xs font-medium text-foreground underline-offset-4 hover:underline"
+        >
+          Let's chat
+          <ArrowUpRight className="size-3.5" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40">
@@ -60,7 +132,7 @@ export function SiteHeader() {
         }}
       />
       <div className="page-width relative flex h-16 items-center sm:h-20">
-        <LiveOrb size={28} className="opacity-70" />
+        <AiOrb />
         <div className="ml-auto flex items-center gap-1">
           <TooltipProvider>
             <ThemeToggle />

@@ -103,6 +103,7 @@ export const featuredRepos: FeaturedRepo[] = [
       "AI workspace for team agents, skills and automations. Like Grok bot but open source",
     stars: "800",
     url: "https://github.com/ahmadrosid/nakama",
+    image: "/repos/nakama.webp",
     tint: "oklch(0.3 0.03 255)",
   },
   {
@@ -110,6 +111,7 @@ export const featuredRepos: FeaturedRepo[] = [
     description: "Starter template for ML/AI projects in Fastapi.",
     stars: "115",
     url: "https://github.com/wahyudesu/Fastapi-AI-Production-Template",
+    image: "/repos/fastapi-ai-production-template.webp",
     tint: "oklch(0.62 0.11 200)",
   },
   {
@@ -117,6 +119,7 @@ export const featuredRepos: FeaturedRepo[] = [
     description: "I leading community to build Quran REST API using Golang.",
     stars: "54",
     url: "https://github.com/Yayasan-Digital-Islami-Indonesia/quran-api-go",
+    image: "/repos/quran-api-go.webp",
     tint: "oklch(0.6 0.11 155)",
   },
   {
@@ -124,6 +127,7 @@ export const featuredRepos: FeaturedRepo[] = [
     description: "Reverse engineering lovable in open source.",
     stars: "7",
     url: "https://github.com/wahyudesu/bisa-website-app",
+    image: "/repos/bisa-website-app.webp",
     tint: "oklch(0.55 0.12 300)",
   },
 ];
