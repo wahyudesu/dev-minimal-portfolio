@@ -2,7 +2,7 @@ import { r as __toESM } from "./assets/rolldown-runtime-SbdDWaPq.js";
 import { _ as splitSetCookieString, a as getStartOptions, c as MAX_FRAMED_STREAMS, d as TSS_FORMDATA_CONTEXT, f as TSS_SERVER_FUNCTION, g as parseSetCookie, h as mergeHeaders, i as safeObjectMerge, l as MAX_FRAME_PAYLOAD_SIZE, m as X_TSS_SERIALIZED, n as flattenMiddlewares, o as getStartContext, p as X_TSS_RAW_RESPONSE, r as createNullProtoObject, s as runWithStartContext, u as TSS_CONTENT_TYPE_FRAMED_VERSIONED } from "./assets/createServerFn-BRF51SdD.js";
 import { t as isRedirect } from "./assets/redirect-aNnXGE0H.js";
 import { S as rootRouteId, _ as createSieveCache, c as waitForReason, g as invariant, o as useRouter, p as createServerHistory, s as routerContext, u as _getRenderedMatches } from "./assets/useSelector-B0shOYZT.js";
-import { r as useLayoutEffect, t as getServerFnById } from "./assets/__23tanstack-start-server-fn-resolver-CIU2vRGX.js";
+import { r as useLayoutEffect, t as getServerFnById } from "./assets/__23tanstack-start-server-fn-resolver-B0Zw4vOf.js";
 import { t as isNotFound } from "./assets/not-found-BmcbrLcR.js";
 import { a as getScriptPreloadAttrs, c as resolveManifestCssLink, n as createInlineCssPlaceholderAsset, o as getStylesheetHref, r as createInlineCssStyleAsset, s as resolveManifestAssetLink } from "./assets/manifest-C_pJKPH_.js";
 import { t as createCsrfMiddleware } from "./assets/createCsrfMiddleware-DQNffyD7.js";
@@ -5728,7 +5728,7 @@ var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("./assets/_tanstack-start-manifest_v-URmI7jci.js");
+	const { tsrStartManifest } = await import("./assets/_tanstack-start-manifest_v-BYobkLah.js");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -6892,8 +6892,8 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./assets/router-0Sz5IMVu.js"),
-		import("./assets/start-CoyrtlF7.js"),
+		import("./assets/router-DRKD0a9g.js"),
+		import("./assets/start-ClAtOn-a.js"),
 		import("./assets/empty-plugin-adapters-BiGySXWX.js")
 	]);
 	return {

@@ -51,6 +51,28 @@ function AiOrb() {
   const { open: dockOpen, active, toggle } = useSidebar();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  // The orb only surfaces once the intro photo has slid under the header,
+  // so the photo reads as turning into it instead of two faces stacking up.
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const anchor = document.querySelector<HTMLElement>("[data-orb-anchor]");
+    if (!anchor) {
+      setRevealed(true);
+      return;
+    }
+    const header = rootRef.current?.closest("header");
+    const observer = new IntersectionObserver(
+      ([entry]) => setRevealed(!entry.isIntersecting),
+      { rootMargin: `-${header?.offsetHeight ?? 0}px 0px 0px 0px` },
+    );
+    observer.observe(anchor);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!revealed) setOpen(false);
+  }, [revealed]);
 
   useEffect(() => {
     if (!open) return;
@@ -75,17 +97,26 @@ function AiOrb() {
 
   return (
     <div ref={rootRef} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Chat with Wahyu's AI twin"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        title="Ask my AI twin"
-        className="-m-1.5 flex cursor-pointer items-center rounded-full p-1.5 outline-none transition-transform duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none"
+      <div
+        inert={!revealed}
+        aria-hidden={!revealed}
+        className={cn(
+          "transition-[opacity,scale] duration-500 [transition-timing-function:var(--ease-out-strong)] motion-reduce:transition-none",
+          revealed ? "scale-100 opacity-100" : "scale-90 opacity-0",
+        )}
       >
-        <LiveOrb size={28} className="opacity-70" />
-      </button>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Chat with Wahyu's AI twin"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          title="Ask my AI twin"
+          className="-m-1.5 flex cursor-pointer items-center rounded-full p-1.5 outline-none transition-transform duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none"
+        >
+          <LiveOrb size={28} className="opacity-70" />
+        </button>
+      </div>
 
       <div
         role="dialog"

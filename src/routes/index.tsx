@@ -46,7 +46,7 @@ function HomePage() {
             data-reveal-load
           >
             <div className="flex items-center gap-4">
-              <Avatar className="size-8 rounded-xl sm:size-12">
+              <Avatar data-orb-anchor className="size-8 rounded-xl sm:size-12">
                 <AvatarImage
                   src={profile.avatar}
                   alt={profile.name}
