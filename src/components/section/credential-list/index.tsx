@@ -29,6 +29,8 @@ function CredentialCard({ credential }: { credential: Credential }) {
       <div className="flex h-40 items-center justify-center px-3 pt-3 sm:h-40">
         <img
           src={credential.image}
+          srcSet={credential.srcSet}
+          sizes="(max-width: 640px) 280px, 460px"
           alt={`${credential.title} certificate — ${credential.issuer}`}
           width={credential.width}
           height={credential.height}

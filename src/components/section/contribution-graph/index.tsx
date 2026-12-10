@@ -62,6 +62,8 @@ export function FeaturedRepos() {
               {repo.image ? (
                 <img
                   src={repo.image}
+                  srcSet={repo.srcSet}
+                  sizes="(min-width: 40rem) 320px, calc(100vw - 3rem)"
                   alt=""
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : undefined}

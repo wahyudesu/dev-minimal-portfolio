@@ -91,6 +91,8 @@ export type FeaturedRepo = {
   url: string;
   /** Banner artwork; the card falls back to `tint` when absent. */
   image?: string;
+  /** Responsive candidates for the banner, e.g. "/x-640.webp 640w, /x.webp 1200w". */
+  srcSet?: string;
   /** Solid placeholder color for the banner. */
   tint: string;
 };
@@ -104,6 +106,7 @@ export const featuredRepos: FeaturedRepo[] = [
     stars: "800",
     url: "https://github.com/ahmadrosid/nakama",
     image: "/repos/nakama.webp",
+    srcSet: "/repos/nakama-640.webp 640w, /repos/nakama.webp 1200w",
     tint: "oklch(0.3 0.03 255)",
   },
   {
@@ -112,6 +115,8 @@ export const featuredRepos: FeaturedRepo[] = [
     stars: "115",
     url: "https://github.com/wahyudesu/Fastapi-AI-Production-Template",
     image: "/repos/fastapi-ai-production-template.webp",
+    srcSet:
+      "/repos/fastapi-ai-production-template-640.webp 640w, /repos/fastapi-ai-production-template.webp 1200w",
     tint: "oklch(0.62 0.11 200)",
   },
   {
@@ -120,6 +125,7 @@ export const featuredRepos: FeaturedRepo[] = [
     stars: "54",
     url: "https://github.com/Yayasan-Digital-Islami-Indonesia/quran-api-go",
     image: "/repos/quran-api-go.webp",
+    srcSet: "/repos/quran-api-go-640.webp 640w, /repos/quran-api-go.webp 1200w",
     tint: "oklch(0.6 0.11 155)",
   },
   {
@@ -128,6 +134,8 @@ export const featuredRepos: FeaturedRepo[] = [
     stars: "7",
     url: "https://github.com/wahyudesu/bisa-website-app",
     image: "/repos/bisa-website-app.webp",
+    srcSet:
+      "/repos/bisa-website-app-640.webp 640w, /repos/bisa-website-app.webp 1200w",
     tint: "oklch(0.55 0.12 300)",
   },
 ];
@@ -553,6 +561,8 @@ export type Credential = {
   issuer: string;
   /** Certificate artwork; webp rendered inside the carousel card. */
   image: string;
+  /** Responsive candidates for the artwork, e.g. "/x-480.webp 480w, /x.webp 1287w". */
+  srcSet?: string;
   /** Intrinsic artwork size, used for the image aspect ratio. */
   width: number;
   height: number;
@@ -565,6 +575,8 @@ export const credentials: Credential[] = [
     title: "Teaching AI Fluency",
     issuer: "Claude Academy",
     image: "/certificate/claude-academy-badge.webp",
+    srcSet:
+      "/certificate/claude-academy-badge-480.webp 480w, /certificate/claude-academy-badge-960.webp 960w, /certificate/claude-academy-badge.webp 1600w",
     width: 1600,
     height: 1172,
     href: "https://academy.claude.com/verify/d2b7008b412d0009e1d46f32e952a816",
@@ -573,6 +585,8 @@ export const credentials: Credential[] = [
     title: "Implementing AI in Business",
     issuer: "DataCamp",
     image: "/certificate/ai-business.webp",
+    srcSet:
+      "/certificate/ai-business-480.webp 480w, /certificate/ai-business-960.webp 960w, /certificate/ai-business.webp 1287w",
     width: 1287,
     height: 742,
     href: "https://www.datacamp.com/completed/statement-of-accomplishment/course/d758f80231e5e3ac72b943281964f337666126da",
@@ -581,6 +595,8 @@ export const credentials: Credential[] = [
     title: "AI Engineer for Data Scientists Associate",
     issuer: "DataCamp",
     image: "/certificate/ai-engineer.webp",
+    srcSet:
+      "/certificate/ai-engineer-480.webp 480w, /certificate/ai-engineer-960.webp 960w, /certificate/ai-engineer.webp 1283w",
     width: 1283,
     height: 737,
     href: "https://www.datacamp.com/certificate/AEDS0010393718964",

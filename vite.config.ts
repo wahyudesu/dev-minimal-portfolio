@@ -31,7 +31,9 @@ export default defineConfig({
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tailwindcss(),
     tanstackStart({
-      server: { build: { inlineCss: true } },
+      // External stylesheet: the document drops ~230 kB and the CSS is hashed,
+      // so it is cached across pages and repeat visits.
+      server: { build: { inlineCss: false } },
       prerender: {
         enabled: true,
       },
