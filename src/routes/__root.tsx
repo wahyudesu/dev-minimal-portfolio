@@ -91,6 +91,9 @@ export const Route = createRootRoute({
       {
         src: "https://rybbit.wahyuikbal.com/api/script.js?siteId=846994411821",
         defer: true,
+        // Sample rate 0 stops Rybbit from ever fetching replay.js (rrweb),
+        // while pageview analytics keep working. Raise it to re-enable.
+        "data-replay-sample-rate": "0",
       },
       ...jsonLd(personNode(), websiteNode(), profilePageNode()),
     ],
