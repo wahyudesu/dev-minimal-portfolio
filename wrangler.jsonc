@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "dev-portfolio",
+  "name": "dev-minimal-portfolio",
   // Set this to today's date
   "compatibility_date": "2026-11-27",
   // Populates process.env from secrets/vars (needed for OPENAI_* chat vars)
