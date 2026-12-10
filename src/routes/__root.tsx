@@ -4,33 +4,22 @@ import {
   HeadContent,
   Outlet,
   Scripts,
+  useRouterState,
 } from "@tanstack/react-router";
 import { Agentation } from "agentation";
 import { TanstackProvider } from "fumadocs-core/framework/tanstack";
 import { ThemeProvider } from "next-themes";
 import { NotFound } from "@/components/not-found";
 import { PortfolioShell } from "@/components/side-panels";
-import { profile, socials } from "@/data/portfolio";
-import { siteDescription, siteUrl } from "@/lib/shared";
+import { profile } from "@/data/portfolio";
+import { jsonLd, personNode, profilePageNode, websiteNode } from "@/lib/schema";
+import { isIndonesianRoute, siteDescription, siteUrl } from "@/lib/shared";
+import openRundeRegular from "@/styles/fonts/OpenRunde-Regular.woff2?url";
+import sourceSerif from "@/styles/fonts/source-serif-4-latin.woff2?url";
 import "@/styles/app.css";
 
-const title = `${profile.name} — ${profile.role}`;
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  url: siteUrl,
-  image: `${siteUrl}${profile.avatar}`,
-  jobTitle: profile.role,
-  email: profile.email.replace(/^mailto:/, ""),
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Surabaya",
-    addressCountry: "ID",
-  },
-  sameAs: socials.flatMap((social) => (social.href ? [social.href] : [])),
-};
+const title = `${profile.name} — AI Engineer & AI Speaker, Surabaya`;
+const ogImage = `${siteUrl}/og`;
 
 export const Route = createRootRoute({
   head: () => ({
@@ -48,22 +37,47 @@ export const Route = createRootRoute({
       { property: "og:url", content: siteUrl },
       { property: "og:title", content: title },
       { property: "og:description", content: siteDescription },
-      { property: "og:image", content: `${siteUrl}/og` },
+      { property: "og:image", content: ogImage },
+      { property: "og:image:secure_url", content: ogImage },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: `${profile.name} — ${profile.role}`,
+        content: title,
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:url", content: siteUrl },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: siteDescription },
-      { name: "twitter:image", content: `${siteUrl}/og` },
+      { name: "twitter:image", content: ogImage },
       {
         name: "twitter:image:alt",
-        content: `${profile.name} — ${profile.role}`,
+        content: title,
       },
     ],
     links: [
+      {
+        rel: "preload",
+        href: openRundeRegular,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: sourceSerif,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      { rel: "canonical", href: siteUrl },
+      {
+        rel: "alternate",
+        type: "text/markdown",
+        href: `${siteUrl}/llms-full.txt`,
+        title: "Full site as markdown",
+      },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
       {
@@ -78,10 +92,7 @@ export const Route = createRootRoute({
         src: "https://rybbit.wahyuikbal.com/api/script.js?siteId=846994411821",
         defer: true,
       },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(personJsonLd),
-      },
+      ...jsonLd(personNode(), websiteNode(), profilePageNode()),
     ],
   }),
   component: RootComponent,
@@ -89,8 +100,13 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
+  const lang = isIndonesianRoute(pathname) ? "id" : "en";
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <head>
         <script>document.documentElement.dataset.js=''</script>
         <HeadContent />

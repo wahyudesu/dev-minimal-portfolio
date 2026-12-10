@@ -2,18 +2,36 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { sections } from "@/data/portfolio";
+import { breadcrumbNode, itemListNode, jsonLd } from "@/lib/schema";
 import { siteUrl } from "@/lib/shared";
 import type { WorkItem } from "@/server/work";
 import { loadWorkItems } from "@/server/work";
 
 export const Route = createFileRoute("/work/")({
   loader: () => loadWorkItems(),
-  head: () => ({
+  head: ({ loaderData }) => ({
     meta: [
       { title: sections.work.title },
       { name: "description", content: sections.work.description },
+      { property: "og:title", content: sections.work.title },
+      { property: "og:description", content: sections.work.description },
+      { property: "og:url", content: `${siteUrl}/work` },
+      { property: "og:image", content: `${siteUrl}/og` },
     ],
     links: [{ rel: "canonical", href: `${siteUrl}/work` }],
+    scripts: jsonLd(
+      breadcrumbNode([
+        { name: "Home", path: "/" },
+        { name: sections.work.title, path: "/work" },
+      ]),
+      itemListNode(
+        "/work",
+        (loaderData ?? []).map((item) => ({
+          name: item.title,
+          path: `/work/${item.slug}`,
+        })),
+      ),
+    ),
   }),
   component: WorkPage,
 });
@@ -106,6 +124,17 @@ function WorkPage() {
           <WorkCard key={item.slug} item={item} />
         ))}
       </div>
+
+      <p className="mt-10 text-sm text-muted-foreground">
+        Working on something similar?{" "}
+        <Link
+          to="/jasa-ai"
+          className="text-foreground underline underline-offset-4"
+        >
+          See AI implementation services
+        </Link>
+        .
+      </p>
     </div>
   );
 }

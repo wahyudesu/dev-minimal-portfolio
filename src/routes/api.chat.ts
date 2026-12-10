@@ -37,7 +37,7 @@ const systemPrompt = [
   "",
   `Work section: ${sections.work.description}`,
   `Writing: ${sections.articles.mediumUrl}`,
-  "Contact: hello@wahyuikbal.com",
+  "Contact: why@wahyuikbal.com",
 ].join("\n");
 
 export const Route = createFileRoute("/api/chat")({

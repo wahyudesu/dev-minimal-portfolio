@@ -1,12 +1,85 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { docsLlms } from "@/lib/source";
+import { services } from "@/data/aeo";
+import { credentials, profile, socials, talks } from "@/data/portfolio";
+import { siteUrl } from "@/lib/shared";
+import { source } from "@/lib/source";
+
+/**
+ * Site index for language models, following the llmstxt.org convention:
+ * one H1, a blockquote summary, then link sections.
+ */
+function buildIndex() {
+  const work = source.getPages();
+  const lines: string[] = [];
+
+  lines.push(`# ${profile.name} — AI/ML Engineer & AI Speaker, Surabaya`, "");
+  lines.push(
+    "> AI/ML Engineer based in Surabaya, Indonesia. Builds production AI systems — RAG chatbots, LLM agents, and report automation — and speaks on AI engineering and data science.",
+    "",
+  );
+
+  lines.push("## Identity", "");
+  lines.push(`- Name: ${profile.name}`);
+  lines.push("- Role: AI/ML Engineer & AI Speaker");
+  lines.push(`- Location: ${profile.location}`);
+  lines.push("- Current: ML Engineer at Insignia.ai (https://insignia.co.id)");
+  lines.push("- Previously: Perfect10.ai, AIWorkerX, 80& Company");
+  lines.push(`- Email: ${profile.email.replace(/^mailto:/, "")}`);
+  for (const social of socials) {
+    if (social.href) lines.push(`- ${social.label}: ${social.href}`);
+  }
+  lines.push("");
+
+  lines.push("## Services (Bahasa Indonesia)", "");
+  lines.push(
+    `- [Jasa implementasi AI](${siteUrl}/jasa-ai): ${services
+      .map((service) => service.name)
+      .join("; ")}.`,
+  );
+  lines.push(
+    `- [AI speaker & trainer](${siteUrl}/pembicara-ai): tech talks, hands-on workshops, and corporate training on AI agents, data science, and AI engineering.`,
+  );
+  lines.push("");
+
+  lines.push("## Case studies", "");
+  for (const page of work) {
+    lines.push(
+      `- [${page.data.title}](${siteUrl}${page.url}) — ${page.data.company}: ${page.data.description ?? ""}`,
+    );
+    lines.push(`  - Markdown: ${siteUrl}${page.url}.md`);
+  }
+  lines.push("");
+
+  lines.push("## Speaking history", "");
+  for (const talk of talks) {
+    const organizer = talk.community ? ` — ${talk.community}` : "";
+    lines.push(`- ${talk.date}: ${talk.title}${organizer}`);
+  }
+  lines.push("");
+
+  lines.push("## Certifications", "");
+  for (const credential of credentials) {
+    lines.push(`- ${credential.title} — ${credential.issuer}`);
+  }
+  lines.push("");
+
+  lines.push("## Full text", "");
+  lines.push(`- ${siteUrl}/llms-full.txt — every case study in markdown`);
+  lines.push("");
+
+  return lines.join("\n");
+}
 
 export const Route = createFileRoute("/llms.txt")({
   server: {
     handlers: {
-      GET: async ({ request }) =>
-        (await docsLlms.serve(new URL(request.url).pathname)) ??
-        new Response(null, { status: 404 }),
+      GET: () =>
+        new Response(buildIndex(), {
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "public, max-age=86400",
+          },
+        }),
     },
   },
 });

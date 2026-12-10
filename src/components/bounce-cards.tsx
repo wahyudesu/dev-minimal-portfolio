@@ -278,11 +278,25 @@ const useBounceEngine = ({
     };
 
     const wake = () => {
-      if (raf || !alive) return;
+      if (!visible || raf || !alive) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
     wakeRef.current = wake;
+
+    // The fan sits below the fold and is display:none on small screens, so
+    // the spring simulation waits until it is actually on screen.
+    let visible = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? false;
+      if (visible) {
+        wake();
+      } else {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    });
+    observer.observe(root);
 
     const pick = (event: PointerEvent) => {
       const s = settingsRef.current;
@@ -355,11 +369,11 @@ const useBounceEngine = ({
     root.addEventListener("focusin", onFocus);
     root.addEventListener("focusout", onLeave);
     root.addEventListener("keydown", onKey);
-    wake();
 
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      observer.disconnect();
       wakeRef.current = null;
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerdown", onMove);

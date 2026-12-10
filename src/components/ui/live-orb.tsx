@@ -432,8 +432,9 @@ export function createLiveOrb(
   const resize = () => {
     const parent = canvas.parentElement;
     if (!parent) return false;
-    // Render at least 2x so the sphere edge stays crisp on 1x displays.
-    const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
+    // 2x is enough for the small header orb; 3x triples fragment work for no
+    // visible gain on phones.
+    const dpr = 2;
     const w = parent.clientWidth;
     const h = parent.clientHeight;
     if (w <= 0 || h <= 0) return false;
@@ -678,17 +679,37 @@ export function LiveOrb({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    instanceRef.current = createLiveOrb(canvas, {
-      variant,
-      color,
-      eyeColor,
-      colors,
-      interactive,
-      blink,
-      theme,
-      onHasGl: setHasGl,
-    });
+
+    let cancelled = false;
+    let started = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    // The orb is decorative. Starting it after hydration keeps the shader
+    // compile and first frames off the main thread while the page is loading.
+    const start = () => {
+      if (started || cancelled) return;
+      started = true;
+      if (timer !== undefined) clearTimeout(timer);
+      instanceRef.current = createLiveOrb(canvas, {
+        variant,
+        color,
+        eyeColor,
+        colors,
+        interactive,
+        blink,
+        theme,
+        onHasGl: setHasGl,
+      });
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(start, { timeout: 2000 });
+    }
+    timer = setTimeout(start, 1200);
+
     return () => {
+      cancelled = true;
+      if (timer !== undefined) clearTimeout(timer);
       instanceRef.current?.destroy();
       instanceRef.current = null;
     };

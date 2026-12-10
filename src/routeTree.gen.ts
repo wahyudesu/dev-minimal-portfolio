@@ -10,8 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JasaAiRouteImport } from './routes/jasa-ai'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as PembicaraAiRouteImport } from './routes/pembicara-ai'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorkRouteRouteImport } from './routes/work/route'
 import { Route as ApiChatRouteImport } from './routes/api.chat'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
@@ -27,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JasaAiRoute = JasaAiRouteImport.update({
+  id: '/jasa-ai',
+  path: '/jasa-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
   id: '/llms-full.txt',
   path: '/llms-full.txt',
@@ -35,6 +43,16 @@ const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PembicaraAiRoute = PembicaraAiRouteImport.update({
+  id: '/pembicara-ai',
+  path: '/pembicara-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkRouteRoute = WorkRouteRouteImport.update({
@@ -87,8 +105,11 @@ const OgWorkSplatRoute = OgWorkSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/work': typeof WorkRouteRouteWithChildren
+  '/jasa-ai': typeof JasaAiRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/pembicara-ai': typeof PembicaraAiRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
   '/api/search': typeof ApiSearchRoute
   '/og/$': typeof OgSplatRoute
@@ -100,8 +121,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/jasa-ai': typeof JasaAiRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/pembicara-ai': typeof PembicaraAiRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
   '/api/search': typeof ApiSearchRoute
   '/og/$': typeof OgSplatRoute
@@ -115,8 +139,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/work': typeof WorkRouteRouteWithChildren
+  '/jasa-ai': typeof JasaAiRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/pembicara-ai': typeof PembicaraAiRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
   '/api/search': typeof ApiSearchRoute
   '/og/$': typeof OgSplatRoute
@@ -131,8 +158,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/work'
+    | '/jasa-ai'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/pembicara-ai'
+    | '/sitemap.xml'
     | '/api/chat'
     | '/api/search'
     | '/og/$'
@@ -144,8 +174,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/jasa-ai'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/pembicara-ai'
+    | '/sitemap.xml'
     | '/api/chat'
     | '/api/search'
     | '/og/$'
@@ -158,8 +191,11 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/work'
+    | '/jasa-ai'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/pembicara-ai'
+    | '/sitemap.xml'
     | '/api/chat'
     | '/api/search'
     | '/og/$'
@@ -173,8 +209,11 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WorkRouteRoute: typeof WorkRouteRouteWithChildren
+  JasaAiRoute: typeof JasaAiRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  PembicaraAiRoute: typeof PembicaraAiRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiSearchRoute: typeof ApiSearchRoute
   OgSplatRoute: typeof OgSplatRoute
@@ -191,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/jasa-ai': {
+      id: '/jasa-ai'
+      path: '/jasa-ai'
+      fullPath: '/jasa-ai'
+      preLoaderRoute: typeof JasaAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/llms-full.txt': {
       id: '/llms-full.txt'
       path: '/llms-full.txt'
@@ -203,6 +249,20 @@ declare module '@tanstack/react-router' {
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pembicara-ai': {
+      id: '/pembicara-ai'
+      path: '/pembicara-ai'
+      fullPath: '/pembicara-ai'
+      preLoaderRoute: typeof PembicaraAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work': {
@@ -290,8 +350,11 @@ const WorkRouteRouteWithChildren = WorkRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WorkRouteRoute: WorkRouteRouteWithChildren,
+  JasaAiRoute: JasaAiRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  PembicaraAiRoute: PembicaraAiRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiChatRoute: ApiChatRoute,
   ApiSearchRoute: ApiSearchRoute,
   OgSplatRoute: OgSplatRoute,

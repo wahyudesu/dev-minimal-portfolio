@@ -20,7 +20,7 @@ export const Route = createFileRoute("/og/work/$")({
           title: page.data.title,
           description: page.data.description,
           site: appName,
-          format: "webp",
+          format: "png",
         });
       },
     },

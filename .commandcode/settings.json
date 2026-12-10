@@ -30,7 +30,8 @@
       "Shell(netstat:*)",
       "Shell(which:*)",
       "Shell(node -e try{require.resolve('sharp');console.log('sharp yes')}catch{console.log('no sharp')})",
-      "Shell(gh:*)"
+      "Shell(gh:*)",
+      "Shell(npx biome check src/routes/index.tsx)"
     ],
     "deny": [],
     "defaultMode": "default"

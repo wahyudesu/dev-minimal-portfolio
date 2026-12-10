@@ -68,6 +68,24 @@ function Page() {
       >
         <Content path={path} />
       </Suspense>
+
+      <nav
+        aria-label="Case study links"
+        className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-5 text-sm"
+      >
+        <Link
+          to="/work"
+          className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        >
+          All case studies
+        </Link>
+        <Link
+          to="/jasa-ai"
+          className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        >
+          AI implementation services
+        </Link>
+      </nav>
     </article>
   );
 }

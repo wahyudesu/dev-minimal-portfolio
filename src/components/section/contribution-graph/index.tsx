@@ -45,7 +45,7 @@ export function FeaturedRepos() {
       />
 
       <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-y-8">
-        {featuredRepos.map((repo) => (
+        {featuredRepos.map((repo, index) => (
           <a
             key={repo.name}
             href={repo.url}
@@ -57,11 +57,14 @@ export function FeaturedRepos() {
               className="aspect-[2/1] w-full overflow-hidden rounded-xl ring-1 ring-foreground/10 transition-transform duration-300 group-hover:-translate-y-0.5"
               style={{ backgroundColor: repo.tint }}
             >
+              {/* The first banner is the LCP candidate on tall mobile
+                  viewports; the rest stay lazy. */}
               {repo.image ? (
                 <img
                   src={repo.image}
                   alt=""
-                  loading="lazy"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : undefined}
                   decoding="async"
                   className="size-full object-cover"
                 />

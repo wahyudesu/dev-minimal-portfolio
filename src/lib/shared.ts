@@ -8,7 +8,16 @@ export const docsImageRoute = "/og/work";
 export const siteUrl = "https://wahyuikbal.com";
 
 export const siteDescription =
-  "AI/ML engineer helping growing and enterprise companies build solutions that actually work — from data security to production. Leading TechFusion and a coding club at KaburAjaDulu, creating content, and contributing to open source.";
+  "AI Engineer and AI speaker in Surabaya. Builds production AI systems — RAG chatbots, LLM agents, automation — and trains teams on data science and AI.";
+
+/** Routes served in Bahasa Indonesia; everything else is English. */
+export const indonesianRoutes = ["/jasa-ai", "/pembicara-ai"];
+
+export function isIndonesianRoute(pathname: string) {
+  return indonesianRoutes.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`),
+  );
+}
 
 export const gitConfig = {
   user: "wahyudesu",
@@ -19,7 +28,8 @@ export const gitConfig = {
 const getImageUrl = createGetUrl(docsImageRoute);
 
 export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {
-  const segments = [...page.slugs, "image.webp"];
+  // png, not webp: several social and AI scrapers still skip webp og images.
+  const segments = [...page.slugs, "image.png"];
 
   return { segments, url: getImageUrl(segments, page.locale) };
 }

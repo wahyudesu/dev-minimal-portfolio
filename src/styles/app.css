@@ -377,12 +377,28 @@ html > body[data-scroll-locked] {
   }
 }
 
+/* Load-time reveals move only: fading above-the-fold copy in delays LCP,
+   because the element is not painted until its opacity rises. */
+@keyframes reveal-up-load {
+  from {
+    transform: translateY(14px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
 html[data-js] [data-reveal]:not([data-revealed]):not([data-reveal-load]) {
   opacity: 0;
   transform: translateY(14px);
 }
 
-[data-reveal-load],
+[data-reveal-load] {
+  animation: reveal-up-load 700ms var(--ease-out-strong) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
 html[data-js] [data-reveal][data-revealed] {
   animation: reveal-up var(--reveal-duration) var(--ease-out-strong) both;
   animation-delay: var(--reveal-delay, 0ms);
