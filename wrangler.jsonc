@@ -9,6 +9,21 @@
     "nodejs_compat_populate_process_env"
   ],
   "main": "@tanstack/react-start/server-entry",
+  // Prerendered pages are routed through the Worker so `Accept: text/markdown`
+  // negotiation and markdown 404 bodies work in production. Assets that are
+  // not listed here are still served directly from the static asset store.
+  "assets": {
+    "run_worker_first": [
+      "/",
+      "/work",
+      "/work/*",
+      "/jasa-ai",
+      "/pembicara-ai",
+      "/about",
+      "/contact",
+      "/privacy"
+    ]
+  },
   "observability": {
     "enabled": true
   }

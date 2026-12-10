@@ -207,6 +207,35 @@ export function SiteFooter() {
           ))}
         </p>
         <div className="flex flex-col items-start gap-1 sm:items-end">
+          <nav
+            aria-label="Site links"
+            className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"
+          >
+            <a
+              href="/about"
+              className="transition-colors hover:text-foreground"
+            >
+              About
+            </a>
+            <a
+              href="/contact"
+              className="transition-colors hover:text-foreground"
+            >
+              Contact
+            </a>
+            <a
+              href="/privacy"
+              className="transition-colors hover:text-foreground"
+            >
+              Privacy
+            </a>
+            <a
+              href="/llms.txt"
+              className="transition-colors hover:text-foreground"
+            >
+              llms.txt
+            </a>
+          </nav>
           <DockHint />
           <p className="text-xs text-muted-foreground">
             Last updated {credits.lastUpdated}

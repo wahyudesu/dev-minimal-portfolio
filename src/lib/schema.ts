@@ -1,4 +1,5 @@
 import { currentCompany, profile, socials, type Talk } from "@/data/portfolio";
+import { buildOrganizationNode } from "@/lib/agent-docs";
 import { siteUrl } from "@/lib/shared";
 
 const abs = (path: string) => `${siteUrl}${path}`;
@@ -6,6 +7,7 @@ const abs = (path: string) => `${siteUrl}${path}`;
 /** Stable node ids let answer engines join the person, site and pages. */
 export const PERSON_ID = `${siteUrl}/#person`;
 export const WEBSITE_ID = `${siteUrl}/#website`;
+export const ORGANIZATION_ID = `${siteUrl}/#organization`;
 
 export type Crumb = { name: string; path: string };
 
@@ -100,6 +102,18 @@ export function profilePageNode(path = "/") {
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: { "@id": PERSON_ID },
   };
+}
+
+export function organizationNode() {
+  return buildOrganizationNode({
+    name: `${profile.name} — AI Engineering`,
+    url: siteUrl,
+    email: profile.email.replace(/^mailto:/, ""),
+    locality: "Surabaya",
+    region: "East Java",
+    country: "ID",
+    languages: ["en", "id"],
+  });
 }
 
 export function breadcrumbNode(items: Crumb[]) {

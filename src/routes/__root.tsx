@@ -9,11 +9,17 @@ import {
 import { Agentation } from "agentation";
 import { TanstackProvider } from "fumadocs-core/framework/tanstack";
 import { ThemeProvider } from "next-themes";
-import { NotFound } from "@/components/not-found";
 import { AgentTools } from "@/components/agent-tools";
+import { NotFound } from "@/components/not-found";
 import { PortfolioShell } from "@/components/side-panels";
 import { profile } from "@/data/portfolio";
-import { jsonLd, personNode, profilePageNode, websiteNode } from "@/lib/schema";
+import {
+  jsonLd,
+  organizationNode,
+  personNode,
+  profilePageNode,
+  websiteNode,
+} from "@/lib/schema";
 import { isIndonesianRoute, siteDescription, siteUrl } from "@/lib/shared";
 import openRundeRegular from "@/styles/fonts/OpenRunde-Regular.woff2?url";
 import sourceSerif from "@/styles/fonts/source-serif-4-latin.woff2?url";
@@ -101,7 +107,12 @@ export const Route = createRootRoute({
         // while pageview analytics keep working. Raise it to re-enable.
         "data-replay-sample-rate": "0",
       },
-      ...jsonLd(personNode(), websiteNode(), profilePageNode()),
+      ...jsonLd(
+        personNode(),
+        organizationNode(),
+        websiteNode(),
+        profilePageNode(),
+      ),
     ],
   }),
   component: RootComponent,

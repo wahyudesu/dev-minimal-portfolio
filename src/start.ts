@@ -1,32 +1,122 @@
+import { redirect } from "@tanstack/react-router";
 import {
-  createMiddleware,
   createCsrfMiddleware,
+  createMiddleware,
   createStart,
 } from "@tanstack/react-start";
 import { isMarkdownPreferred } from "fumadocs-core/negotiation";
-import { redirect } from "@tanstack/react-router";
-import { docsRoute } from "@/lib/shared";
+import {
+  aboutPage,
+  contactPage,
+  privacyPage,
+  renderNotFoundMarkdown,
+  renderPageMarkdown,
+} from "@/lib/agent-docs";
+import {
+  homeMarkdown,
+  servicesMarkdown,
+  speakingMarkdown,
+  workIndexMarkdown,
+} from "@/lib/page-markdown";
+
+const MARKDOWN_CONTENT_TYPE = "text/markdown; charset=utf-8";
+
+/** Pages that answer `Accept: text/markdown` with a markdown representation. */
+const markdownRoutes: Record<string, () => string> = {
+  "/": homeMarkdown,
+  "/work": workIndexMarkdown,
+  "/jasa-ai": servicesMarkdown,
+  "/pembicara-ai": speakingMarkdown,
+  "/about": () => renderPageMarkdown(aboutPage),
+  "/contact": () => renderPageMarkdown(contactPage),
+  "/privacy": () => renderPageMarkdown(privacyPage),
+};
+
+const workDetailPattern = /^\/work\/[^/]+$/;
 
 const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
-const llmMiddleware = createMiddleware().server(({ next, request }) => {
+function normalizePath(pathname: string) {
+  const trimmed = pathname.replace(/\/+$/, "");
+  return trimmed === "" ? "/" : trimmed;
+}
+
+function appendVary(headers: Headers, value: string) {
+  const current = headers.get("Vary");
+  if (!current) {
+    headers.set("Vary", value);
+    return;
+  }
+  const existing = current.split(",").map((part) => part.trim().toLowerCase());
+  if (!existing.includes(value.toLowerCase())) {
+    headers.set("Vary", `${current}, ${value}`);
+  }
+}
+
+function markdownResponse(body: string, status = 200) {
+  return new Response(body, {
+    status,
+    headers: {
+      "Content-Type": MARKDOWN_CONTENT_TYPE,
+      "Cache-Control": "public, max-age=300",
+      Vary: "Accept",
+    },
+  });
+}
+
+const llmMiddleware = createMiddleware().server(async ({ next, request }) => {
+  if (request.method !== "GET") return next();
+
   const url = new URL(request.url);
+  const path = normalizePath(url.pathname);
+  const wantsMarkdown = isMarkdownPreferred(request);
+  const isWorkDetail = workDetailPattern.test(path) && !path.endsWith(".md");
 
-  // files like `/docs/page.md` are served by their routes
-  if (
-    url.pathname.startsWith(docsRoute) &&
-    !/\.(md|txt)$/.test(url.pathname) &&
-    isMarkdownPreferred(request)
-  ) {
-    url.pathname += ".md";
+  if (wantsMarkdown) {
+    const build = markdownRoutes[path];
+    if (build) return markdownResponse(build());
 
-    // this URL has two representations, selected by `Accept`
-    throw redirect({ href: url.href, headers: { Vary: "Accept" } });
+    // Case studies already have a per-page markdown mirror at `<slug>.md`.
+    if (isWorkDetail) {
+      url.pathname = `${path}.md`;
+      throw redirect({ href: url.href, headers: { Vary: "Accept" } });
+    }
   }
 
-  return next();
+  const result = await next();
+  const { response } = result;
+
+  // A missing page still answers agents in their preferred format. The Start
+  // handler rejects a non-HTML `Accept` with 406 before routing, so both
+  // statuses mean "no page here" for page-like paths.
+  const pageLike =
+    !path.startsWith("/api/") &&
+    !path.startsWith("/og") &&
+    !/\.[a-z0-9]+$/i.test(path);
+  if (
+    wantsMarkdown &&
+    (response.status === 404 || (response.status === 406 && pageLike))
+  ) {
+    return markdownResponse(renderNotFoundMarkdown(path), 404);
+  }
+
+  if (path in markdownRoutes || isWorkDetail) {
+    // The URL has two representations, so shared caches must key on Accept.
+    const headers = new Headers(response.headers);
+    appendVary(headers, "Accept");
+    return {
+      ...result,
+      response: new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      }),
+    };
+  }
+
+  return result;
 });
 
 export const startInstance = createStart(() => {

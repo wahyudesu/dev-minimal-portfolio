@@ -1,5 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { type CSSProperties, useRef } from "react";
+import { SectionTitle } from "@/components/blocks";
 import { BrandLink } from "@/components/brand-mark";
 import { ArticleList } from "@/components/section/article-list";
 import { FeaturedRepos } from "@/components/section/contribution-graph";
@@ -15,6 +16,7 @@ import { Component as HoverLink } from "@/components/ui/hover-link-animation";
 import { Separator } from "@/components/ui/separator";
 import { currentCompany, previousCompanies, profile } from "@/data/portfolio";
 import { useReveal } from "@/hooks/use-reveal";
+import { homeAbout } from "@/lib/agent-docs";
 import { siteDescription, siteUrl } from "@/lib/shared";
 import { loadHomeData } from "@/server/portfolio";
 
@@ -203,6 +205,50 @@ function HomePage() {
 
           <div data-reveal={6}>
             <ArticleList articles={articles} />
+          </div>
+
+          <div className="mt-12 sm:mt-24" data-reveal={7}>
+            <SectionTitle title="About" />
+            <div className="max-w-2xl space-y-8">
+              {homeAbout.map((block) => (
+                <section key={block.heading ?? block.body[0]}>
+                  {block.heading ? (
+                    <h3 className="font-heading text-lg leading-tight font-normal tracking-normal text-foreground">
+                      {block.heading}
+                    </h3>
+                  ) : null}
+                  {block.body.map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="mt-2 text-sm leading-relaxed text-muted-foreground"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                  {block.bullets?.length ? (
+                    <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
+                      {block.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </section>
+              ))}
+            </div>
+            <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <Link
+                to="/about"
+                className="text-foreground underline underline-offset-4"
+              >
+                More about the background
+              </Link>
+              <Link
+                to="/contact"
+                className="text-foreground underline underline-offset-4"
+              >
+                Contact
+              </Link>
+            </p>
           </div>
 
           {/* Off the clock hidden for now. */}

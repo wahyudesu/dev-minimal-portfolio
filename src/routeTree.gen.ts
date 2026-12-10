@@ -10,10 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as JasaAiRouteImport } from './routes/jasa-ai'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PembicaraAiRouteImport } from './routes/pembicara-ai'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorkRouteRouteImport } from './routes/work/route'
 import { Route as ApiChatRouteImport } from './routes/api.chat'
@@ -28,6 +31,16 @@ import { Route as OgWorkSplatRouteImport } from './routes/og/work/$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JasaAiRoute = JasaAiRouteImport.update({
@@ -48,6 +61,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const PembicaraAiRoute = PembicaraAiRouteImport.update({
   id: '/pembicara-ai',
   path: '/pembicara-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -105,10 +123,13 @@ const OgWorkSplatRoute = OgWorkSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/work': typeof WorkRouteRouteWithChildren
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/jasa-ai': typeof JasaAiRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pembicara-ai': typeof PembicaraAiRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
   '/api/search': typeof ApiSearchRoute
@@ -121,10 +142,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/jasa-ai': typeof JasaAiRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pembicara-ai': typeof PembicaraAiRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
   '/api/search': typeof ApiSearchRoute
@@ -139,10 +163,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/work': typeof WorkRouteRouteWithChildren
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/jasa-ai': typeof JasaAiRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pembicara-ai': typeof PembicaraAiRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
   '/api/search': typeof ApiSearchRoute
@@ -158,10 +185,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/work'
+    | '/about'
+    | '/contact'
     | '/jasa-ai'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/pembicara-ai'
+    | '/privacy'
     | '/sitemap.xml'
     | '/api/chat'
     | '/api/search'
@@ -174,10 +204,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/contact'
     | '/jasa-ai'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/pembicara-ai'
+    | '/privacy'
     | '/sitemap.xml'
     | '/api/chat'
     | '/api/search'
@@ -191,10 +224,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/work'
+    | '/about'
+    | '/contact'
     | '/jasa-ai'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/pembicara-ai'
+    | '/privacy'
     | '/sitemap.xml'
     | '/api/chat'
     | '/api/search'
@@ -209,10 +245,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WorkRouteRoute: typeof WorkRouteRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
   JasaAiRoute: typeof JasaAiRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   PembicaraAiRoute: typeof PembicaraAiRoute
+  PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiSearchRoute: typeof ApiSearchRoute
@@ -228,6 +267,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jasa-ai': {
@@ -256,6 +309,13 @@ declare module '@tanstack/react-router' {
       path: '/pembicara-ai'
       fullPath: '/pembicara-ai'
       preLoaderRoute: typeof PembicaraAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -350,10 +410,13 @@ const WorkRouteRouteWithChildren = WorkRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WorkRouteRoute: WorkRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
   JasaAiRoute: JasaAiRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   PembicaraAiRoute: PembicaraAiRoute,
+  PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiChatRoute: ApiChatRoute,
   ApiSearchRoute: ApiSearchRoute,

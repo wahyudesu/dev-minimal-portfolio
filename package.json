@@ -11,6 +11,7 @@
     "deploy": "npm run build && wrangler deploy",
     "cf-typegen": "wrangler types",
     "types:check": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
     "lint": "biome check",
     "format": "biome format --write"
   },

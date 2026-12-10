@@ -11,6 +11,9 @@ const staticRoutes = [
   { path: "/work", changefreq: "monthly", priority: "0.8" },
   { path: "/jasa-ai", changefreq: "monthly", priority: "0.9" },
   { path: "/pembicara-ai", changefreq: "monthly", priority: "0.9" },
+  { path: "/about", changefreq: "monthly", priority: "0.6" },
+  { path: "/contact", changefreq: "monthly", priority: "0.6" },
+  { path: "/privacy", changefreq: "yearly", priority: "0.4" },
 ];
 
 function escapeXml(value: string) {

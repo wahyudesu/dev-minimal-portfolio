@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { services } from "@/data/aeo";
 import { credentials, profile, socials, talks } from "@/data/portfolio";
+import { agentWhenToUse } from "@/lib/agent-docs";
 import { siteUrl } from "@/lib/shared";
 import { source } from "@/lib/source";
 
@@ -30,6 +31,8 @@ function buildIndex() {
   }
   lines.push("");
 
+  lines.push(agentWhenToUse, "");
+
   lines.push("## Services (Bahasa Indonesia)", "");
   lines.push(
     `- [Jasa implementasi AI](${siteUrl}/jasa-ai): ${services
@@ -38,6 +41,18 @@ function buildIndex() {
   );
   lines.push(
     `- [AI speaker & trainer](${siteUrl}/pembicara-ai): tech talks, hands-on workshops, and corporate training on AI agents, data science, and AI engineering.`,
+  );
+  lines.push("");
+
+  lines.push("## Trust pages", "");
+  lines.push(
+    `- [About](${siteUrl}/about): background, open source, speaking, credentials.`,
+  );
+  lines.push(
+    `- [Contact](${siteUrl}/contact): email, what to include, other profiles.`,
+  );
+  lines.push(
+    `- [Privacy](${siteUrl}/privacy): analytics, AI assistant handling, no ads or data selling.`,
   );
   lines.push("");
 
