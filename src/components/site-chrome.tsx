@@ -60,7 +60,7 @@ export function SiteHeader() {
         }}
       />
       <div className="page-width relative flex h-16 items-center sm:h-20">
-        <LiveOrb size={28} />
+        <LiveOrb size={28} className="opacity-70" />
         <div className="ml-auto flex items-center gap-1">
           <TooltipProvider>
             <ThemeToggle />

@@ -354,7 +354,7 @@ html > body[data-scroll-locked] {
   margin-inline: auto;
   width: 100%;
   max-width: 44rem;
-  padding-inline: 1.25rem;
+  padding-inline: 1.5rem;
   @media (min-width: 40rem) {
     padding-inline: 2rem;
   }

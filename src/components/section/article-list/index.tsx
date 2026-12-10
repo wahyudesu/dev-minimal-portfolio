@@ -93,11 +93,24 @@ export function ArticleList({ articles }: { articles: Article[] }) {
                   <h3 className="text-sm leading-snug font-medium text-foreground underline-offset-4">
                     {row.article.title}
                   </h3>
-                  <span className="hidden text-right text-xs tabular-nums text-muted-foreground sm:block">
-                    {row.article.readingTime ?? row.label}
+                  <span className="relative hidden text-right text-xs tabular-nums text-muted-foreground sm:block">
+                    <span
+                      className={
+                        row.article.readingTime
+                          ? "transition-opacity duration-200 group-hover:opacity-0"
+                          : undefined
+                      }
+                    >
+                      {row.label}
+                    </span>
+                    {row.article.readingTime ? (
+                      <span className="absolute inset-0 text-right opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                        {row.article.readingTime}
+                      </span>
+                    ) : null}
                   </span>
                   <span className="flex items-center gap-2 text-xs tabular-nums text-muted-foreground sm:hidden">
-                    <span>{row.article.readingTime ?? row.label}</span>
+                    <span>{row.label}</span>
                   </span>
                 </a>
               );

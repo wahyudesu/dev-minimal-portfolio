@@ -6,7 +6,7 @@ import { ArticleList } from "@/components/section/article-list";
 import { FeaturedRepos } from "@/components/section/contribution-graph";
 import { CredentialList } from "@/components/section/credential-list";
 import { ExperienceFan } from "@/components/section/experience-fan";
-import { OffTheClock } from "@/components/section/off-the-clock";
+// import { OffTheClock } from "@/components/section/off-the-clock";
 import { ProfileConnections } from "@/components/section/profile-connections";
 import { SpeakingList } from "@/components/section/speaking-list";
 import { SuggestionBar } from "@/components/section/suggestion-bar";
@@ -41,7 +41,7 @@ function HomePage() {
         <div ref={revealRef} className="page-width pt-8 sm:pt-14">
           <section
             aria-label="Introduction"
-            className="pb-4 [--reveal-delay:80ms]"
+            className="pb-4 [--reveal-delay:500ms]"
             data-reveal={0}
             data-reveal-load
           >
@@ -107,7 +107,7 @@ function HomePage() {
           </div>
 
           <div
-            className="[--reveal-delay:240ms]"
+            className="[--reveal-delay:800ms]"
             data-reveal={1}
             data-reveal-load
           >
@@ -115,7 +115,7 @@ function HomePage() {
           </div>
 
           <div
-            className="mt-12 sm:mt-24 [--reveal-delay:420ms]"
+            className="mt-12 sm:mt-24 [--reveal-delay:1100ms]"
             data-reveal={2}
             data-reveal-load
           >
@@ -146,9 +146,10 @@ function HomePage() {
             </div>
           </div>
 
-          <div className="mt-12 sm:mt-24" data-reveal={8}>
+          {/* Off the clock hidden for now. */}
+          {/* <div className="mt-12 sm:mt-24" data-reveal={8}>
             <OffTheClock />
-          </div>
+          </div> */}
 
           {/* Contribution calendar hidden for now. */}
           <div data-reveal={9}>
