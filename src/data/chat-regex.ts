@@ -52,7 +52,7 @@ export const regexReplies: RegexReply[] = [
   {
     pattern: /\b(contact|hubungi|email|line|linkedin)\b/i,
     reply:
-      "Kamu bisa hubungi Wahyu via:\n• Email: why@wahyuikbal.com\n• LinkedIn: linkedin.com/in/wahyuikbalmaulana\n• Instagram: @wahyuikbal_m",
+      "Kamu bisa hubungi Wahyu via:\nEmail: why@wahyuikbal.com\nLinkedIn: linkedin.com/in/wahyuikbalmaulana\nInstagram: @wahyuikbal_m",
   },
   {
     pattern: /\b(kolaborasi|kerja\b.*bareng|collab)\b/i,
@@ -64,7 +64,7 @@ export const regexReplies: RegexReply[] = [
   {
     pattern: /\b(project|proyek)\b/i,
     reply:
-      "Beberapa project Wahyu:\n• RAG Chatbot Aktuaria & Tax Chatbot\n• FastAPI Production Template\n• Database Report Automation\n• Website company profile\nMau tau detail project tertentu?",
+      "Beberapa project Wahyu:\nRAG Chatbot Aktuaria & Tax Chatbot\nFastAPI Production Template\nDatabase Report Automation\nWebsite company profile\nMau tau detail project tertentu?",
   },
   {
     pattern: /\b(fastapi)\b/i,

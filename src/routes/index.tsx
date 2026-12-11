@@ -50,7 +50,7 @@ function HomePage() {
             <div
               className="flex items-center gap-4"
               data-reveal-load
-              style={{ "--reveal-delay": "100ms" } as CSSProperties}
+              style={{ "--reveal-delay": "60ms" } as CSSProperties}
             >
               <Avatar data-orb-anchor className="size-8 rounded-xl sm:size-12">
                 <AvatarImage
@@ -78,7 +78,7 @@ function HomePage() {
                   data-reveal-load
                   style={
                     {
-                      "--reveal-delay": `${260 + index * 200}ms`,
+                      "--reveal-delay": `${160 + index * 120}ms`,
                     } as CSSProperties
                   }
                 >
@@ -103,7 +103,7 @@ function HomePage() {
             <div
               className="mt-6 flex flex-col gap-4 text-sm text-muted-foreground sm:mt-10 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
               data-reveal-load
-              style={{ "--reveal-delay": "660ms" } as CSSProperties}
+              style={{ "--reveal-delay": "420ms" } as CSSProperties}
             >
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
                 <span>{profile.currentLabel}</span>
@@ -167,13 +167,13 @@ function HomePage() {
           <div
             className="mt-3 mb-5"
             data-reveal-load
-            style={{ "--reveal-delay": "860ms" } as CSSProperties}
+            style={{ "--reveal-delay": "540ms" } as CSSProperties}
           >
             <Separator />
           </div>
 
           <div
-            className="[--reveal-delay:1000ms]"
+            className="[--reveal-delay:660ms]"
             data-reveal={1}
             data-reveal-load
           >
@@ -181,7 +181,7 @@ function HomePage() {
           </div>
 
           <div
-            className="mt-12 sm:mt-24 [--reveal-delay:1250ms]"
+            className="mt-12 sm:mt-24 [--reveal-delay:820ms]"
             data-reveal={2}
             data-reveal-load
           >

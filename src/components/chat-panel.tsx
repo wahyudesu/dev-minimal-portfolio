@@ -162,7 +162,7 @@ export default function ChatPanel({
                             message.role === "user" ? "default" : "muted"
                           }
                         >
-                          <BubbleContent>
+                          <BubbleContent className="whitespace-pre-line">
                             {text}
                             {(regexStreamingId === message.id ||
                               (status === "streaming" &&

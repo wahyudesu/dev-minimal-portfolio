@@ -377,14 +377,15 @@ html > body[data-scroll-locked] {
   }
 }
 
-/* Load-time reveals move only: fading above-the-fold copy in delays LCP,
-   because the element is not painted until its opacity rises. */
+/* Load-time reveals fade in from nothing so each hero block appears in turn. */
 @keyframes reveal-up-load {
   from {
+    opacity: 0;
     transform: translateY(14px);
   }
 
   to {
+    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -395,7 +396,7 @@ html[data-js] [data-reveal]:not([data-revealed]):not([data-reveal-load]) {
 }
 
 [data-reveal-load] {
-  animation: reveal-up-load 700ms var(--ease-out-strong) both;
+  animation: reveal-up-load 400ms var(--ease-out-strong) both;
   animation-delay: var(--reveal-delay, 0ms);
 }
 
