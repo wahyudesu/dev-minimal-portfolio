@@ -16,5 +16,8 @@
     "lib": "@/lib",
     "hooks": "@/hooks",
     "utils": "@/lib/cn"
+  },
+  "registries": {
+    "@magicui": "https://magicui.design/r/{name}"
   }
 }

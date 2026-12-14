@@ -43,7 +43,8 @@
       "Shell(curl -sS -i --max-time 25 -X POST https://wahyuikbal.com/api/chat -H Content-Type: application/json --data {\"messages\":[{\"id\":\"1\",\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"text\":\"hi\"}]}]})",
       "Shell(curl -sS -i --max-time 20 http://43.134.15.94:3001/v1/models -H Authorization: Bearer test)",
       "Shell(sleep:*)",
-      "Shell(curl -s -o /tmp/commandcode-1000/-home-wahyudesu-Workspace-dev-minimal-portfolio/7367d396-a280-41d5-93af-78341bd01738/scratchpad/og-before.png -w %{http_code} %{content_type}\\n http://localhost:3000/og)"
+      "Shell(curl -s -o /tmp/commandcode-1000/-home-wahyudesu-Workspace-dev-minimal-portfolio/7367d396-a280-41d5-93af-78341bd01738/scratchpad/og-before.png -w %{http_code} %{content_type}\\n http://localhost:3000/og)",
+      "Shell(nmcli:*)"
     ],
     "deny": [],
     "defaultMode": "default"

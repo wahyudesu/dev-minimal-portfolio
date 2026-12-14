@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { AsciiFire } from "@/components/ascii-fire";
 import { HeaderPanels, useSidebar } from "@/components/side-panels";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { Component as HoverLink } from "@/components/ui/hover-link-animation";
@@ -213,6 +214,7 @@ export function SiteFooter() {
           </p>
         </div>
       </div>
+      <AsciiFire />
     </footer>
   );
 }

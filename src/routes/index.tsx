@@ -47,12 +47,13 @@ function HomePage() {
       <main className="flex-1">
         <div ref={revealRef} className="page-width pt-8 sm:pt-14">
           <section aria-label="Introduction" className="pb-4">
-            <div
-              className="flex items-center gap-4"
-              data-reveal-load
-              style={{ "--reveal-delay": "60ms" } as CSSProperties}
-            >
-              <Avatar data-orb-anchor className="size-8 rounded-xl sm:size-12">
+            <div className="flex items-center gap-4">
+              <Avatar
+                data-orb-anchor
+                data-reveal-load
+                className="size-8 rounded-xl sm:size-12"
+                style={{ "--reveal-delay": "500ms" } as CSSProperties}
+              >
                 <AvatarImage
                   src={profile.avatar}
                   alt={profile.name}
@@ -62,10 +63,18 @@ function HomePage() {
                 <AvatarFallback className="rounded-xl">WIM</AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <h1 className="font-heading text-lg tracking-normal text-foreground sm:text-xl">
+                <h1
+                  data-reveal-load
+                  className="font-heading text-lg tracking-normal text-foreground sm:text-xl"
+                  style={{ "--reveal-delay": "500ms" } as CSSProperties}
+                >
                   {profile.name}
                 </h1>
-                <p className="text-xs font-medium text-muted-foreground">
+                <p
+                  data-reveal-load
+                  className="text-xs font-medium text-muted-foreground"
+                  style={{ "--reveal-delay": "500ms" } as CSSProperties}
+                >
                   {profile.role} · {profile.location}
                 </p>
               </div>
@@ -78,7 +87,7 @@ function HomePage() {
                   data-reveal-load
                   style={
                     {
-                      "--reveal-delay": `${160 + index * 120}ms`,
+                      "--reveal-delay": `${600 + index * 120}ms`,
                     } as CSSProperties
                   }
                 >
@@ -103,7 +112,7 @@ function HomePage() {
             <div
               className="mt-6 flex flex-col gap-4 text-sm text-muted-foreground sm:mt-10 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
               data-reveal-load
-              style={{ "--reveal-delay": "420ms" } as CSSProperties}
+              style={{ "--reveal-delay": "860ms" } as CSSProperties}
             >
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
                 <span>{profile.currentLabel}</span>
@@ -167,13 +176,13 @@ function HomePage() {
           <div
             className="mt-3 mb-5"
             data-reveal-load
-            style={{ "--reveal-delay": "540ms" } as CSSProperties}
+            style={{ "--reveal-delay": "980ms" } as CSSProperties}
           >
             <Separator />
           </div>
 
           <div
-            className="[--reveal-delay:660ms]"
+            className="[--reveal-delay:1100ms]"
             data-reveal={1}
             data-reveal-load
           >
@@ -181,7 +190,7 @@ function HomePage() {
           </div>
 
           <div
-            className="mt-12 sm:mt-24 [--reveal-delay:820ms]"
+            className="mt-12 sm:mt-24 [--reveal-delay:1260ms]"
             data-reveal={2}
             data-reveal-load
           >
