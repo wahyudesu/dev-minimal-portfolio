@@ -27,6 +27,25 @@ export function ThemeToggle() {
   );
 }
 
+/** Discoverable hint for the "/" shortcut that opens the dock. */
+function DockHint() {
+  const { toggle } = useSidebar();
+  return (
+    <button
+      type="button"
+      onClick={() => toggle("chat")}
+      aria-keyshortcuts="/"
+      className="hidden items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground sm:flex"
+    >
+      Press
+      <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-muted px-1 font-sans text-[11px] font-medium text-foreground">
+        /
+      </kbd>
+      to open the dock
+    </button>
+  );
+}
+
 /** Orb mascot: a click reveals a quick intro that opens the AI chat. */
 function AiOrb() {
   const { open: dockOpen, active, toggle } = useSidebar();
@@ -187,9 +206,12 @@ export function SiteFooter() {
             </span>
           ))}
         </p>
-        <p className="text-xs text-muted-foreground">
-          Last updated {credits.lastUpdated}
-        </p>
+        <div className="flex flex-col items-start gap-1 sm:items-end">
+          <DockHint />
+          <p className="text-xs text-muted-foreground">
+            Last updated {credits.lastUpdated}
+          </p>
+        </div>
       </div>
     </footer>
   );
