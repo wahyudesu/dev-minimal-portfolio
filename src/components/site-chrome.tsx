@@ -27,25 +27,6 @@ export function ThemeToggle() {
   );
 }
 
-/** Discoverable hint for the "/" shortcut that opens the dock. */
-function DockHint() {
-  const { toggle } = useSidebar();
-  return (
-    <button
-      type="button"
-      onClick={() => toggle("chat")}
-      aria-keyshortcuts="/"
-      className="hidden items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground sm:flex"
-    >
-      Press
-      <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-muted px-1 font-sans text-[11px] font-medium text-foreground">
-        /
-      </kbd>
-      to open the dock
-    </button>
-  );
-}
-
 /** Orb mascot: a click reveals a quick intro that opens the AI chat. */
 function AiOrb() {
   const { open: dockOpen, active, toggle } = useSidebar();
@@ -175,7 +156,7 @@ export function SiteHeader() {
   );
 }
 
-/** Credits on the left, shortcut hint and last-updated date on the right. */
+/** Credits on the left, last-updated date on the right. */
 export function SiteFooter() {
   const { credits } = profile;
   return (
@@ -206,41 +187,9 @@ export function SiteFooter() {
             </span>
           ))}
         </p>
-        <div className="flex flex-col items-start gap-1 sm:items-end">
-          <nav
-            aria-label="Site links"
-            className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"
-          >
-            <a
-              href="/about"
-              className="transition-colors hover:text-foreground"
-            >
-              About
-            </a>
-            <a
-              href="/contact"
-              className="transition-colors hover:text-foreground"
-            >
-              Contact
-            </a>
-            <a
-              href="/privacy"
-              className="transition-colors hover:text-foreground"
-            >
-              Privacy
-            </a>
-            <a
-              href="/llms.txt"
-              className="transition-colors hover:text-foreground"
-            >
-              llms.txt
-            </a>
-          </nav>
-          <DockHint />
-          <p className="text-xs text-muted-foreground">
-            Last updated {credits.lastUpdated}
-          </p>
-        </div>
+        <p className="text-xs text-muted-foreground">
+          Last updated {credits.lastUpdated}
+        </p>
       </div>
     </footer>
   );
