@@ -38,6 +38,29 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
+const securityHeaders: Record<string, string> = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "DENY",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+};
+
+const securityMiddleware = createMiddleware().server(async ({ next }) => {
+  const result = await next();
+  const headers = new Headers(result.response.headers);
+  for (const [name, value] of Object.entries(securityHeaders)) {
+    headers.set(name, value);
+  }
+  return {
+    ...result,
+    response: new Response(result.response.body, {
+      status: result.response.status,
+      statusText: result.response.statusText,
+      headers,
+    }),
+  };
+});
+
 function normalizePath(pathname: string) {
   const trimmed = pathname.replace(/\/+$/, "");
   return trimmed === "" ? "/" : trimmed;
@@ -121,6 +144,6 @@ const llmMiddleware = createMiddleware().server(async ({ next, request }) => {
 
 export const startInstance = createStart(() => {
   return {
-    requestMiddleware: [csrfMiddleware, llmMiddleware],
+    requestMiddleware: [securityMiddleware, csrfMiddleware, llmMiddleware],
   };
 });

@@ -10,6 +10,11 @@ const baseURL =
 const apiKey = process.env.OPENAI_API_KEY?.trim();
 const modelId = process.env.OPENAI_MODEL?.trim() || "auto";
 
+const MAX_MESSAGES = 20;
+const MAX_MESSAGE_CHARS = 2_000;
+const MAX_TOTAL_CHARS = 8_000;
+const MAX_OUTPUT_TOKENS = 400;
+
 const openai = createOpenAICompatible({
   name: "openai-compatible",
   baseURL,
@@ -56,15 +61,45 @@ export const Route = createFileRoute("/api/chat")({
           return new Response("Chat is not configured", { status: 503 });
         }
 
-        const body = (await request.json()) as { messages?: UIMessage[] };
-        const messages = body.messages ?? [];
-        if (messages.length === 0) {
-          return new Response("Missing messages", { status: 400 });
+        const origin = request.headers.get("origin");
+        if (origin) {
+          try {
+            if (new URL(origin).host !== new URL(request.url).host) {
+              return new Response("Forbidden", { status: 403 });
+            }
+          } catch {
+            return new Response("Forbidden", { status: 403 });
+          }
+        }
+
+        const body = (await request
+          .json()
+          .catch(() => null)) as { messages?: UIMessage[] } | null;
+        const tooMany = (body?.messages?.length ?? 0) > MAX_MESSAGES;
+        const messages = (body?.messages ?? []).slice(-MAX_MESSAGES);
+        if (messages.length === 0 || tooMany) {
+          return new Response("Invalid messages", { status: 400 });
+        }
+
+        let totalChars = 0;
+        for (const message of messages) {
+          const chars = message.parts.reduce(
+            (sum, part) => sum + (part.type === "text" ? part.text.length : 0),
+            0,
+          );
+          if (chars > MAX_MESSAGE_CHARS) {
+            return new Response("Message too long", { status: 413 });
+          }
+          totalChars += chars;
+        }
+        if (totalChars > MAX_TOTAL_CHARS) {
+          return new Response("Conversation too long", { status: 413 });
         }
 
         const result = streamText({
           model: openai(modelId),
           instructions: systemPrompt,
+          maxOutputTokens: MAX_OUTPUT_TOKENS,
           messages: await convertToModelMessages(messages),
           onError: ({ error }) => {
             console.error("[api/chat] stream error:", error);

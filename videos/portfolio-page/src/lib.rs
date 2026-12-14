@@ -1,10 +1,11 @@
 //! A 9:16 portfolio page film for wahyuikbal.com.
 //!
-//! The page starts tilted at -14 degrees and slowly straightens while its content
-//! reveals word by word, sharpening from a blur. Everything is drawn as SVG each
-//! frame; the tilted page and the word timelines do the motion.
+//! The page sits on an isometric three-quarter plane while its content reveals
+//! word by word, then the whole page rotates forward and to the right until it
+//! faces the viewer flat. Everything is drawn as SVG each frame; the projected
+//! page matrix and the word timelines do the motion.
 use fframes::{
-    AudioMap, Color, Duration, FFramesContext, FontQuery, Frame, Rotate, Scale, Svgr, Transform,
+    AudioMap, Color, Duration, FFramesContext, FontQuery, Frame, Scale, Svgr, Transform,
     Video, animation::{Easing, KeyFramesAnimation},
     include_media_dir,
 };
@@ -33,6 +34,32 @@ const CONTENT_LEFT: f32 = 390.0;
 const CENTER_X: f64 = 540.0;
 const CENTER_Y: f64 = 960.0;
 const PAGE_SCALE: f64 = 1.02;
+
+/// Orthographic projection of the page plane posed in 3D, as an SVG matrix.
+///
+/// The page starts rotated about Y (turned to the right) and X (leaning back),
+/// with a slight roll; the projection compresses those axes the way a
+/// three-quarter isometric board does. The `z` axis is dropped because the page
+/// is a flat plane; orthographic projection keeps the mapping affine, which SVG
+/// can draw directly.
+fn page_transform(pitch_deg: f32, yaw_deg: f32, roll_deg: f32) -> String {
+    let (sin_pitch, cos_pitch) = pitch_deg.to_radians().sin_cos();
+    let (sin_yaw, cos_yaw) = yaw_deg.to_radians().sin_cos();
+    let (sin_roll, cos_roll) = roll_deg.to_radians().sin_cos();
+
+    let a = cos_yaw * cos_roll;
+    let b = cos_yaw * sin_roll;
+    let c = sin_pitch * sin_yaw * cos_roll - cos_pitch * sin_roll;
+    let d = sin_pitch * sin_yaw * sin_roll + cos_pitch * cos_roll;
+
+    let a = a as f64;
+    let b = b as f64;
+    let c = c as f64;
+    let d = d as f64;
+    let e = CENTER_X - (a * CENTER_X + c * CENTER_Y);
+    let f = CENTER_Y - (b * CENTER_X + d * CENTER_Y);
+    format!("matrix({a} {b} {c} {d} {e} {f})")
+}
 
 #[derive(Clone, Copy)]
 enum Align {
@@ -230,7 +257,7 @@ impl Video for PortfolioPageVideo<'_> {
     const BACKGROUND_COLOR: Color = Color::hex(BG);
 
     fn duration(&self) -> Duration<'_> {
-        Duration::Seconds(12.0)
+        Duration::Seconds(16.0)
     }
 
     fn audio(&self) -> AudioMap<'_> {
@@ -238,9 +265,16 @@ impl Video for PortfolioPageVideo<'_> {
     }
 
     fn render_frame<'a>(&'a self, mut frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a> {
-        let angle = frame.animate(&fframes::timeline!(
-            at 0.0, duration 10.5, animate -14.0_f32 => -0.002_f32,
-            Easing::CubicBezier(0.22, 1.0, 0.36, 1.0),
+        // The page holds its isometric pose while every block appears, then the
+        // camera settles it forward and to the right over five seconds.
+        let pitch = frame.animate(&fframes::timeline!(
+            at 9.60, duration 5.0, animate 21.0_f32 => -0.003_f32, Easing::EaseInOut,
+        ));
+        let yaw = frame.animate(&fframes::timeline!(
+            at 9.60, duration 5.2, animate 32.0_f32 => 0.003_f32, Easing::EaseInOut,
+        ));
+        let roll = frame.animate(&fframes::timeline!(
+            at 9.50, duration 4.8, animate -7.0_f32 => -0.003_f32, Easing::EaseInOut,
         ));
 
         let mut defs = Vec::new();
@@ -282,10 +316,7 @@ impl Video for PortfolioPageVideo<'_> {
                     {defs}
                 </defs>
 
-                <g transform={Transform {
-                    rotate: Rotate { angle: angle as f64, origin: Some((CENTER_X, CENTER_Y)) },
-                    ..Default::default()
-                }}>
+                <g transform={page_transform(pitch, yaw, roll)}>
                     <g transform={Transform {
                         translate_x: CENTER_X * (1.0 - PAGE_SCALE),
                         translate_y: CENTER_Y * (1.0 - PAGE_SCALE),

@@ -2,6 +2,17 @@ import type { Article } from "@/data/portfolio";
 
 const FEED_URL = "https://medium.com/feed/@wahyuikbal";
 
+// Cache the parsed list at the edge so only one request per TTL reaches Medium,
+// regardless of worker isolates or cold starts.
+const CACHE_KEY = "https://wahyuikbal.com/.cache/medium-articles";
+const CACHE_TTL_SECONDS = 60 * 60 * 6;
+const CACHE_TTL_MS = CACHE_TTL_SECONDS * 1000;
+
+function edgeCache(): Cache | null {
+  if (typeof caches === "undefined") return null;
+  return (caches as unknown as { default?: Cache }).default ?? null;
+}
+
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
   month: "short",
@@ -98,7 +109,7 @@ export function parseMediumFeed(xml: string): Article[] {
     .filter((article) => article.title && article.url);
 }
 
-export async function getMediumArticles(): Promise<Article[]> {
+async function fetchMediumArticles(): Promise<Article[]> {
   try {
     const response = await fetch(FEED_URL, {
       headers: {
@@ -112,4 +123,44 @@ export async function getMediumArticles(): Promise<Article[]> {
   } catch {
     return [];
   }
+}
+
+export async function getMediumArticles(): Promise<Article[]> {
+  const cache = edgeCache();
+
+  if (cache) {
+    try {
+      const hit = await cache.match(CACHE_KEY);
+      if (hit) {
+        const cachedAt = Number(hit.headers.get("x-cached-at") ?? 0);
+        if (Date.now() - cachedAt < CACHE_TTL_MS) {
+          return (await hit.json()) as Article[];
+        }
+        await cache.delete(CACHE_KEY);
+      }
+    } catch {
+      // A cache failure should never break the page; fall through to the feed.
+    }
+  }
+
+  const articles = await fetchMediumArticles();
+
+  if (cache && articles.length > 0) {
+    try {
+      await cache.put(
+        CACHE_KEY,
+        new Response(JSON.stringify(articles), {
+          headers: {
+            "content-type": "application/json",
+            "cache-control": `public, max-age=${CACHE_TTL_SECONDS}`,
+            "x-cached-at": String(Date.now()),
+          },
+        }),
+      );
+    } catch {
+      // Ignore cache writes; the next request just fetches again.
+    }
+  }
+
+  return articles;
 }

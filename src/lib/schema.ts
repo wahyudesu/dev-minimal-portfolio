@@ -42,8 +42,7 @@ export function personNode() {
     url: siteUrl,
     image: abs(profile.avatar),
     jobTitle: "AI/ML Engineer & AI Speaker",
-    description:
-      "AI/ML Engineer based in Surabaya, Indonesia. Builds production AI systems — RAG chatbots, automation, and LLM agents — and speaks on AI engineering and data science.",
+    description: profile.statement,
     email: profile.email.replace(/^mailto:/, ""),
     address: {
       "@type": "PostalAddress",
