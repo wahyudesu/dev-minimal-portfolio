@@ -107,6 +107,9 @@ importers:
       takumi-js:
         specifier: ^2.20.0
         version: 2.22.1(csstype@3.2.4)(react@19.3.1)
+      trazo-stickers:
+        specifier: ^0.8.0
+        version: 0.8.0(react@19.3.1)
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.4.0
@@ -3163,6 +3166,20 @@ packages:
 
   tr46@0.0.3:
     resolution: {integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==}
+
+  trazo-stickers@0.8.0:
+    resolution: {integrity: sha512-3tlKuG2oBiUDMLAfjq3Ex94t3A55h6A08biGtEMnHOT6dEOyxUUhCV/nNvi6p2QONu/NKLUBzBjjZ78q+wCXvg==}
+    peerDependencies:
+      react: '>=18.0.0'
+      svelte: ^5.0.0
+      vue: ^3.0.0
+    peerDependenciesMeta:
+      react:
+        optional: true
+      svelte:
+        optional: true
+      vue:
+        optional: true
 
   trim-lines@3.0.1:
     resolution: {integrity: sha512-kRj8B+YHZCc9kQYdWfJB2/oUl9rA99qbowYYBtr4ui4mZyAQ2JpvVBd/6U2YloATfqBhBTSMhTpgBHtU0Mf3Rg==}
@@ -6488,6 +6505,10 @@ snapshots:
       picomatch: 4.0.7
 
   tr46@0.0.3: {}
+
+  trazo-stickers@0.8.0(react@19.3.1):
+    optionalDependencies:
+      react: 19.3.1
 
   trim-lines@3.0.1: {}
 

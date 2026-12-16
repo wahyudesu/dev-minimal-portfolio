@@ -184,6 +184,12 @@ html > body[data-scroll-locked] {
   --font-source-serif: 'Source Serif 4', ui-serif, Georgia, serif;
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --reveal-duration: 1100ms;
+  /* transitions.dev — Texts reveal */
+  --stagger-dur: 500ms;
+  --stagger-distance: 12px;
+  --stagger-stagger: 40ms;
+  --stagger-blur: 3px;
+  --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme {
@@ -282,6 +288,12 @@ html > body[data-scroll-locked] {
   --band: oklch(0.968 0.003 90);
   /* Polaroid card border around speaking posters. */
   --speaking-card-border: oklch(1 0 0);
+  /* GitHub contribution heatmap intensity ramp. */
+  --heatmap-level-0: oklch(0.92 0 0);
+  --heatmap-level-1: #334155;
+  --heatmap-level-2: #64748b;
+  --heatmap-level-3: #94a3b8;
+  --heatmap-level-4: #e2e8f0;
 }
 
 .dark {
@@ -321,6 +333,12 @@ html > body[data-scroll-locked] {
   --paper-soft: oklch(0.185 0 0);
   --band: oklch(0.178 0 0);
   --speaking-card-border: oklch(0.09 0 0);
+  /* Keep the heatmap ramp muted in dark mode instead of near-white. */
+  --heatmap-level-0: oklch(0.27 0 0);
+  --heatmap-level-1: #334155;
+  --heatmap-level-2: #475569;
+  --heatmap-level-3: #64748b;
+  --heatmap-level-4: #94a3b8;
 }
 
 @layer base {
@@ -419,6 +437,64 @@ html[data-js] [data-reveal][data-revealed] {
   html[data-js] [data-reveal]:not([data-revealed]) {
     opacity: 1;
     filter: none;
+  }
+}
+
+/* transitions.dev — Texts reveal. Lines rise in with a blurred stagger;
+   `.is-shown` on the parent flips them to rest. */
+.t-stagger-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(var(--stagger-distance));
+  filter: blur(var(--stagger-blur));
+  transition:
+    opacity var(--stagger-dur) var(--stagger-ease),
+    transform var(--stagger-dur) var(--stagger-ease),
+    filter var(--stagger-dur) var(--stagger-ease);
+  transition-delay: calc(
+    var(--stagger-base-delay, 0ms) + var(--stagger-stagger) *
+      var(--stagger-line, 0)
+  );
+  will-change: transform, opacity, filter;
+}
+.t-stagger > :nth-child(1) {
+  --stagger-line: 0;
+}
+.t-stagger > :nth-child(2) {
+  --stagger-line: 1;
+}
+.t-stagger > :nth-child(3) {
+  --stagger-line: 2;
+}
+.t-stagger > :nth-child(4) {
+  --stagger-line: 3;
+}
+.t-stagger > :nth-child(5) {
+  --stagger-line: 4;
+}
+.t-stagger.is-shown .t-stagger-line {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+.t-stagger.is-hiding .t-stagger-line {
+  opacity: 0;
+  transform: translateY(0);
+  filter: blur(0);
+  transition:
+    opacity 200ms ease,
+    transform 0s linear,
+    filter 0s linear;
+  transition-delay: 0s;
+}
+html:not([data-js]) .t-stagger-line {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-stagger-line {
+    transition: none !important;
   }
 }
 

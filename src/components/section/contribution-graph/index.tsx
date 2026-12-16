@@ -1,6 +1,9 @@
 import { ArrowUpRight, Star } from "lucide-react";
 import { SectionTitle } from "@/components/blocks";
-import { CalendarHeatmap } from "@/components/calendar-heatmap";
+import {
+  type ContributionDay,
+  GitHubCalendar,
+} from "@/components/ui/github-map";
 import { featuredRepos, otherRepos } from "@/data/portfolio";
 import { type CalendarDay, CONTRIBUTIONS } from "@/lib/heatmap";
 
@@ -17,32 +20,51 @@ function GithubIcon({ className }: { className?: string }) {
   );
 }
 
+function toContributionDays(data: CalendarDay[] | null): ContributionDay[] {
+  return (data ?? CONTRIBUTIONS).map((day) => ({
+    date: new Date(day.t).toISOString().slice(0, 10),
+    count: day.value,
+  }));
+}
+
 /** Contribution grid fed by real GitHub data, falling back to the sample series. */
 export function ContributionGraph({ data }: { data: CalendarDay[] | null }) {
   return (
-    <div>
-      <SectionTitle
-        title="Contribution activity"
-        more={{ label: "More on GitHub", href: "https://github.com/wahyudesu" }}
-      />
-      <CalendarHeatmap
-        fullData={data ?? CONTRIBUTIONS}
-        label="contributions"
-        hue="var(--success)"
-        cell={16}
+    <div className="mb-8">
+      <p className="mb-3 text-xs font-medium text-muted-foreground">
+        Contribution activity
+      </p>
+      <GitHubCalendar
+        data={toContributionDays(data)}
+        colors={[
+          "var(--heatmap-level-0, oklch(0.92 0 0))",
+          "var(--heatmap-level-1, #334155)",
+          "var(--heatmap-level-2, #64748b)",
+          "var(--heatmap-level-3, #94a3b8)",
+          "var(--heatmap-level-4, #e2e8f0)",
+        ]}
+        showCounts={true}
+        showLegend={true}
+        stickers={[]}
       />
     </div>
   );
 }
 
 /** Featured repositories below the contribution graph. */
-export function FeaturedRepos() {
+export function FeaturedRepos({
+  contributions,
+}: {
+  contributions: CalendarDay[] | null;
+}) {
   return (
     <div className="mb-8 sm:mb-10">
       <SectionTitle
         title="Open Source Contributions"
         more={{ label: "More on GitHub", href: "https://github.com/wahyudesu" }}
       />
+
+      <ContributionGraph data={contributions} />
 
       <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-y-8">
         {featuredRepos.map((repo, index) => (
@@ -54,22 +76,28 @@ export function FeaturedRepos() {
             className="group -m-2 flex min-w-0 flex-col gap-2 rounded-2xl p-2 transition-colors duration-200 hover:bg-muted"
           >
             <div
-              className="aspect-[2/1] w-full overflow-hidden rounded-xl ring-1 ring-foreground/10 transition-transform duration-300 group-hover:-translate-y-0.5"
+              className="relative aspect-[2/1] w-full overflow-hidden rounded-xl ring-1 ring-foreground/10 transition-transform duration-300 group-hover:-translate-y-0.5"
               style={{ backgroundColor: repo.tint }}
             >
               {/* The first banner is the LCP candidate on tall mobile
                   viewports; the rest stay lazy. */}
               {repo.image ? (
-                <img
-                  src={repo.image}
-                  srcSet={repo.srcSet}
-                  sizes="(min-width: 40rem) 320px, calc(100vw - 3rem)"
-                  alt=""
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : undefined}
-                  decoding="async"
-                  className="size-full object-cover"
-                />
+                <>
+                  <img
+                    src={repo.image}
+                    srcSet={repo.srcSet}
+                    sizes="(min-width: 40rem) 320px, calc(100vw - 3rem)"
+                    alt=""
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : undefined}
+                    decoding="async"
+                    className="size-full object-cover"
+                  />
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/45 to-transparent"
+                  />
+                </>
               ) : null}
             </div>
             <div className="flex min-w-0 items-center justify-between gap-3 px-0.5 pt-1">

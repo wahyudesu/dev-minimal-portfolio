@@ -27,7 +27,7 @@ function SocialButton({
     <Button
       variant="outline"
       size="xs"
-      className="rounded-full"
+      className="rounded-full border-transparent bg-muted hover:bg-muted/80 dark:bg-muted dark:hover:bg-muted/80"
       aria-label={`${social.label} · ${followers} followers`}
       render={<a href={social.href} target="_blank" rel="noreferrer" />}
     >
@@ -38,7 +38,10 @@ function SocialButton({
       <span className="tabular-nums">{followers}</span>
     </Button>
   ) : (
-    <Badge variant="outline" className="h-6 gap-1.5 py-0 opacity-60">
+    <Badge
+      variant="outline"
+      className="h-6 gap-1.5 border-transparent bg-muted py-0 opacity-60"
+    >
       <SocialGlyph
         name={social.icon}
         className="size-3 text-muted-foreground"

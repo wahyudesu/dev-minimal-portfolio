@@ -44,7 +44,16 @@
       "Shell(curl -sS -i --max-time 20 http://43.134.15.94:3001/v1/models -H Authorization: Bearer test)",
       "Shell(sleep:*)",
       "Shell(curl -s -o /tmp/commandcode-1000/-home-wahyudesu-Workspace-dev-minimal-portfolio/7367d396-a280-41d5-93af-78341bd01738/scratchpad/og-before.png -w %{http_code} %{content_type}\\n http://localhost:3000/og)",
-      "Shell(nmcli:*)"
+      "Shell(nmcli:*)",
+      "Shell(df:*)",
+      "Shell(free:*)",
+      "Shell(du:*)",
+      "Shell(sudo -n true 2 >& 1)",
+      "Shell(docker:*)",
+      "Shell(command:*)",
+      "Shell(ls -la ~/Documents/ArtCraft 2>&1; echo ---; find ~/.config -maxdepth 3 -iname '*wordcraft*' 2>/dev/null; find ~/.local/share -maxdepth 3 -iname '*wordcraft*' 2>/dev/null; find ~/.config -maxdepth 2 -iname '*omp*' 2>/dev/null; which omp opencode command-code 2>/dev/null; echo ---; cat ~/.config/opencode/opencode.json)",
+      "Shell(curl -sI --max-time 8 https://example.com)",
+      "Shell(stat -c '%y %n' TODO.md src/components/back-to-top.tsx src/components/site-chrome.tsx 2>/dev/null; git diff -- TODO.md | head -80)"
     ],
     "deny": [],
     "defaultMode": "default"

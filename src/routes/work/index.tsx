@@ -44,12 +44,18 @@ function WorkCard({ item }: { item: WorkItem }) {
 
   const content = (
     <>
-      <img
-        src={item.image}
-        alt={item.title}
-        className="aspect-16/10 w-full border-b border-white/25 object-cover"
-        loading="lazy"
-      />
+      <div className="relative aspect-16/10 w-full overflow-hidden border-b border-white/25">
+        <img
+          src={item.image}
+          alt={item.title}
+          className="size-full object-cover"
+          loading="lazy"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/40 to-transparent"
+        />
+      </div>
       <div className="flex flex-1 flex-col p-5 sm:p-7">
         <p className="text-xs font-medium tracking-wide text-white/85 uppercase">
           {item.company}

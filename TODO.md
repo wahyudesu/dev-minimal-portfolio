@@ -1,14 +1,5 @@
-- pindah tulisan Press [/] to open the dock di bawah, tepatnya di atasnya Last updated 3 December 2026
-
-- perbaiki AI Chat panelnya spy konek ke freellmapi
-- tambahin satu certificate lagi deh yaitu openai
-
-- bikin og images references -> https://www.ogimage.gallery/
-- animate with skills and references
-- hover brands & companies
-- isi regex output
-- finalisasi ai agent panel
-humans
-
-- cobak dibikin detail event yg pernah gw bikin
-- selected work nya coba diisi beberapa aja dulu,
+agents
+- ask AI orb modalnya jujur kegedean, bisa bikin lebih kecil ga ya ukurannya, pun nanti kotak ai nya juga ngikut kecil 
+- github heatmap yg baru, di dark theme, putihnya terlalu putih
+- gradasi hitamnya blum kelihatan di featured github project
+- tambahkan icon arrow atas yg bisa di klik di footer yg klo berada di bagian paling bawah nanti muncul dan diklik maka akan kembali di bagian paling atas

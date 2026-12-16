@@ -183,7 +183,10 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <EscapeCloses />
       <div className="flex min-h-screen sm:h-screen sm:overflow-hidden">
-        <div className="@container flex min-w-0 flex-1 flex-col sm:h-full sm:overflow-y-auto sm:overscroll-contain">
+        <div
+          data-scroll-root=""
+          className="@container flex min-w-0 flex-1 flex-col sm:h-full sm:overflow-y-auto sm:overscroll-contain"
+        >
           {children}
         </div>
         <Sidebar />
@@ -463,13 +466,20 @@ function ResumePanel() {
       <iframe
         src="/resume/CV.pdf#view=FitH"
         title="Curriculum Vitae — Wahyu Ikbal Maulana"
-        className="hidden min-h-0 w-full flex-1 rounded-xl border border-border bg-background sm:block"
+        className="hidden min-h-0 w-full flex-1 rounded-xl border border-border bg-background [@media(min-width:640px)_and_(pointer:fine)]:block"
       />
-      <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border bg-paper-soft px-6 py-10 text-center sm:hidden">
-        <FileText className="size-5 text-muted-foreground" strokeWidth={1.6} />
-        <p className="text-sm text-muted-foreground">
-          Mobile browsers can’t preview PDFs inline.
-        </p>
+      <div className="flex flex-1 flex-col items-center justify-center gap-4 rounded-xl border border-border bg-paper-soft px-6 py-10 text-center [@media(min-width:640px)_and_(pointer:fine)]:hidden">
+        <span className="grid size-10 place-items-center rounded-full bg-background text-muted-foreground">
+          <FileText className="size-5" strokeWidth={1.6} />
+        </span>
+        <div>
+          <p className="text-sm font-medium text-foreground">
+            Curriculum Vitae
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+            Open the PDF to read or download Wahyu’s full resume in a new tab.
+          </p>
+        </div>
         <Button
           size="sm"
           render={
@@ -481,7 +491,7 @@ function ResumePanel() {
             />
           }
         >
-          Open PDF
+          View résumé (PDF)
           <ArrowUpRight />
         </Button>
       </div>

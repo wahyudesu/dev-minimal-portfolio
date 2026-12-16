@@ -43,13 +43,19 @@ function WorkCard({ item }: { item: WorkItem }) {
       </div>
       <div className="mt-auto flex flex-col items-start gap-3 p-5 pt-0 sm:p-7 sm:pt-0">
         {item.image ? (
-          <img
-            src={item.image}
-            alt={item.title}
-            draggable={false}
-            loading="lazy"
-            className="aspect-4/3 w-40 rounded-xl border border-white/25 object-cover sm:w-52"
-          />
+          <div className="relative aspect-4/3 w-40 overflow-hidden rounded-xl border border-white/25 sm:w-52">
+            <img
+              src={item.image}
+              alt={item.title}
+              draggable={false}
+              loading="lazy"
+              className="size-full object-cover"
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/40 to-transparent"
+            />
+          </div>
         ) : (
           <div
             className="aspect-4/3 w-40 rounded-xl border border-white/25 sm:w-52"

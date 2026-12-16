@@ -32,13 +32,19 @@ function Content({ path }: { path: string }) {
         )}
       </header>
 
-      <img
-        src={page.image}
-        alt={page.title}
-        loading="lazy"
-        decoding="async"
-        className="mt-6 aspect-16/10 w-full rounded-2xl border border-border object-cover sm:mt-8"
-      />
+      <div className="relative mt-6 aspect-16/10 w-full overflow-hidden rounded-2xl border border-border sm:mt-8">
+        <img
+          src={page.image}
+          alt={page.title}
+          loading="lazy"
+          decoding="async"
+          className="size-full object-cover"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/40 to-transparent"
+        />
+      </div>
 
       <div className="prose mt-6 max-w-none sm:mt-8">
         <MDX components={getMDXComponents()} />

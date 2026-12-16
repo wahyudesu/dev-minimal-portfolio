@@ -314,14 +314,14 @@ export const socials: Social[] = [
   },
   {
     label: "Threads",
-    followers: "750",
-    href: "https://www.threads.com/@wahyuikbal_m",
+    followers: "990",
+    href: "https://www.threads.com/@wahyuikbal.ai",
     icon: "threads",
-    username: "@wahyuikbal_m",
+    username: "@wahyuikbal.ai",
   },
   {
     label: "Instagram",
-    followers: "3K",
+    followers: "1.1K",
     href: "https://www.instagram.com/wahyuikbal_m/",
     icon: "instagram",
     username: "@wahyuikbal_m",
@@ -336,14 +336,8 @@ export const socials: Social[] = [
   {
     label: "YouTube",
     icon: "youtube",
-    followers: "5K",
+    followers: "4.8K",
     href: "https://www.youtube.com/wahyuikbalmaulana",
-  },
-  {
-    label: "Medium",
-    icon: "medium",
-    followers: "62",
-    href: "https://medium.com/@wahyuikbal",
   },
 ];
 
@@ -384,6 +378,16 @@ export const collaborations: Collaboration[] = [
     name: "Fydemy",
     href: "https://fydemy.com",
     logo: "/brands/fydemy.svg",
+  },
+  {
+    name: "Yamaha",
+    href: "https://www.yamaha-motor.co.id/",
+    logo: "/brands/yamaha.webp",
+  },
+  {
+    name: "PT PAL",
+    href: "https://www.pal.co.id/",
+    logo: "/brands/pt-pal.webp",
   },
   { name: "TemanRemote" },
   { name: "Dentech" },

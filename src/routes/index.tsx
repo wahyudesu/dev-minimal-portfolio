@@ -13,6 +13,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Component as HoverLink } from "@/components/ui/hover-link-animation";
 import { Separator } from "@/components/ui/separator";
+import { TextsReveal } from "@/components/ui/texts-reveal";
 import { currentCompany, previousCompanies, profile } from "@/data/portfolio";
 import { useReveal } from "@/hooks/use-reveal";
 import { siteDescription, siteUrl } from "@/lib/shared";
@@ -36,7 +37,7 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const { articles, socialCounts } = Route.useLoaderData();
+  const { articles, contributions, socialCounts } = Route.useLoaderData();
   const revealRef = useRef<HTMLDivElement>(null);
   useReveal(revealRef);
 
@@ -62,34 +63,23 @@ function HomePage() {
                 />
                 <AvatarFallback className="rounded-xl">WIM</AvatarFallback>
               </Avatar>
-              <div className="min-w-0">
-                <h1
-                  data-reveal-load
-                  className="font-heading text-lg tracking-normal text-foreground sm:text-xl"
-                  style={{ "--reveal-delay": "500ms" } as CSSProperties}
-                >
+              <TextsReveal className="min-w-0" delay={500}>
+                <h1 className="t-stagger-line font-heading text-lg tracking-normal text-foreground sm:text-xl">
                   {profile.name}
                 </h1>
-                <p
-                  data-reveal-load
-                  className="text-xs font-medium text-muted-foreground"
-                  style={{ "--reveal-delay": "500ms" } as CSSProperties}
-                >
+                <p className="t-stagger-line text-xs font-medium text-muted-foreground">
                   {profile.role} · {profile.location}
                 </p>
-              </div>
+              </TextsReveal>
             </div>
-            <div className="mt-6 max-w-2xl space-y-5 leading-relaxed text-muted-foreground sm:mt-10 sm:space-y-7">
-              {profile.intro.map((paragraph, index) => (
+            <TextsReveal
+              className="mt-6 max-w-2xl space-y-5 leading-relaxed text-muted-foreground sm:mt-10 sm:space-y-7"
+              delay={600}
+            >
+              {profile.intro.map((paragraph) => (
                 <p
                   key={paragraph.map((part) => part.text).join("")}
-                  className="text-base"
-                  data-reveal-load
-                  style={
-                    {
-                      "--reveal-delay": `${600 + index * 120}ms`,
-                    } as CSSProperties
-                  }
+                  className="t-stagger-line text-base"
                 >
                   {paragraph.map((part) =>
                     "href" in part ? (
@@ -108,7 +98,7 @@ function HomePage() {
                   )}
                 </p>
               ))}
-            </div>
+            </TextsReveal>
             <div
               className="mt-6 flex flex-col gap-4 text-sm text-muted-foreground sm:mt-10 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
               data-reveal-load
@@ -194,7 +184,7 @@ function HomePage() {
             data-reveal={2}
             data-reveal-load
           >
-            <FeaturedRepos />
+            <FeaturedRepos contributions={contributions} />
           </div>
 
           {/* The card area spills wider than the page; the heading stays in the page-width flow. */}
