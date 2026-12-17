@@ -76,7 +76,7 @@ export function FeaturedRepos({
             className="group -m-2 flex min-w-0 flex-col gap-2 rounded-2xl p-2 transition-colors duration-200 hover:bg-muted"
           >
             <div
-              className="relative aspect-[2/1] w-full overflow-hidden rounded-xl ring-1 ring-foreground/10 transition-transform duration-300 group-hover:-translate-y-0.5"
+              className="relative aspect-[2/1] w-full overflow-hidden rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5"
               style={{ backgroundColor: repo.tint }}
             >
               {/* The first banner is the LCP candidate on tall mobile
@@ -95,7 +95,7 @@ export function FeaturedRepos({
                   />
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/45 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-background/50 to-transparent"
                   />
                 </>
               ) : null}

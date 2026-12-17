@@ -153,7 +153,7 @@ export function SiteFooter() {
   const { credits } = profile;
   return (
     <footer className="bg-background">
-      <div className="page-width flex flex-col items-start gap-1.5 py-10 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-2 sm:py-16">
+      <div className="page-width relative flex flex-col items-start gap-1.5 py-10 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-2 sm:py-16">
         <p className="text-sm text-muted-foreground">
           {credits.label}{" "}
           {credits.tools.map((tool, index) => (
@@ -185,9 +185,9 @@ export function SiteFooter() {
             Last updated {credits.lastUpdated}
           </p>
         </div>
+        <BackToTop className="absolute right-6 bottom-2 sm:right-8 sm:bottom-4" />
       </div>
       <AsciiFire />
-      <BackToTop />
     </footer>
   );
 }

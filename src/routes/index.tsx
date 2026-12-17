@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type CSSProperties, useRef } from "react";
 import { BrandLink } from "@/components/brand-mark";
+import { EmailHoverLink } from "@/components/email-hover-link";
 import { ArticleList } from "@/components/section/article-list";
 import { FeaturedRepos } from "@/components/section/contribution-graph";
 import { CredentialList } from "@/components/section/credential-list";
@@ -81,12 +82,22 @@ function HomePage() {
                   key={paragraph.map((part) => part.text).join("")}
                   className="t-stagger-line text-base"
                 >
-                  {paragraph.map((part) =>
-                    "href" in part ? (
+                  {paragraph.map((part) => {
+                    const href = "href" in part ? part.href : undefined;
+                    if (href?.startsWith("mailto:")) {
+                      return (
+                        <EmailHoverLink
+                          key={part.text}
+                          label={part.text}
+                          href={href}
+                        />
+                      );
+                    }
+                    return href ? (
                       <HoverLink
                         key={part.text}
                         as="a"
-                        href={part.href}
+                        href={href}
                         highlightColor="var(--background)"
                         className="text-foreground"
                       >
@@ -94,8 +105,8 @@ function HomePage() {
                       </HoverLink>
                     ) : (
                       <span key={part.text}>{part.text}</span>
-                    ),
-                  )}
+                    );
+                  })}
                 </p>
               ))}
             </TextsReveal>
