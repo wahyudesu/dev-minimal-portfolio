@@ -13,6 +13,7 @@
   // negotiation and markdown 404 bodies work in production. Assets that are
   // not listed here are still served directly from the static asset store.
   "assets": {
+    "binding": "ASSETS",
     "run_worker_first": [
       "/",
       "/work",
@@ -27,5 +28,5 @@
   "observability": {
     "enabled": true
   },
-  "vars": {},
+  "vars": {}
 }

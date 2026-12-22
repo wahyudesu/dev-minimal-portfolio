@@ -53,7 +53,11 @@
       "Shell(command:*)",
       "Shell(ls -la ~/Documents/ArtCraft 2>&1; echo ---; find ~/.config -maxdepth 3 -iname '*wordcraft*' 2>/dev/null; find ~/.local/share -maxdepth 3 -iname '*wordcraft*' 2>/dev/null; find ~/.config -maxdepth 2 -iname '*omp*' 2>/dev/null; which omp opencode command-code 2>/dev/null; echo ---; cat ~/.config/opencode/opencode.json)",
       "Shell(curl -sI --max-time 8 https://example.com)",
-      "Shell(stat -c '%y %n' TODO.md src/components/back-to-top.tsx src/components/site-chrome.tsx 2>/dev/null; git diff -- TODO.md | head -80)"
+      "Shell(stat -c '%y %n' TODO.md src/components/back-to-top.tsx src/components/site-chrome.tsx 2>/dev/null; git diff -- TODO.md | head -80)",
+      "Shell(npx skills add getopenscreen/openscreen --skill openscreen-demo -y)",
+      "Shell(curl -sSI https://wahyuikbal.com/)",
+      "Shell(curl -sS -H Accept: text/markdown -D - https://wahyuikbal.com/ -o /tmp/root.md)",
+      "Shell(git status --short; echo ---; cat .commandcode/settings.json 2>/dev/null | head -40; echo ---; ls .wrangler 2>/dev/null; ls .tanstack 2>/dev/null)"
     ],
     "deny": [],
     "defaultMode": "default"

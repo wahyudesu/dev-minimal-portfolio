@@ -1,3 +1,4 @@
+import { env } from "cloudflare:workers";
 import { redirect } from "@tanstack/react-router";
 import {
   createCsrfMiddleware,
@@ -105,6 +106,26 @@ const llmMiddleware = createMiddleware().server(async ({ next, request }) => {
     if (isWorkDetail) {
       url.pathname = `${path}.md`;
       throw redirect({ href: url.href, headers: { Vary: "Accept" } });
+    }
+  }
+
+  // These pages are prerendered to static HTML at build time. Serving the
+  // asset avoids re-rendering the whole page in the Worker on every request
+  // (the homepage SSR exceeds the Workers CPU limit).
+  if (import.meta.env.PROD && (path in markdownRoutes || isWorkDetail)) {
+    const assetUrl = new URL(
+      path === "/" ? "/index.html" : `${path}/index.html`,
+      url.origin,
+    );
+    const asset = await env.ASSETS.fetch(assetUrl);
+    if (asset.ok) {
+      const headers = new Headers(asset.headers);
+      appendVary(headers, "Accept");
+      return new Response(asset.body, {
+        status: asset.status,
+        statusText: asset.statusText,
+        headers,
+      });
     }
   }
 
