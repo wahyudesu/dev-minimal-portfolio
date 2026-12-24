@@ -44,6 +44,11 @@ function DockHint() {
         /
       </kbd>
       to open the dock
+      <span aria-hidden>·</span>
+      <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-muted px-1 font-sans text-[11px] font-medium text-foreground">
+        ?
+      </kbd>
+      for shortcuts
     </button>
   );
 }

@@ -31,9 +31,6 @@ function toContributionDays(data: CalendarDay[] | null): ContributionDay[] {
 export function ContributionGraph({ data }: { data: CalendarDay[] | null }) {
   return (
     <div className="mb-8">
-      <p className="mb-3 text-xs font-medium text-muted-foreground">
-        Contribution activity
-      </p>
       <GitHubCalendar
         data={toContributionDays(data)}
         colors={[
@@ -44,7 +41,7 @@ export function ContributionGraph({ data }: { data: CalendarDay[] | null }) {
           "var(--heatmap-level-4, #e2e8f0)",
         ]}
         showCounts={true}
-        showLegend={true}
+        showLegend={false}
         stickers={[]}
       />
     </div>

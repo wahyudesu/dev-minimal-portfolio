@@ -22,6 +22,7 @@ import {
   useState,
 } from "react";
 import type { ChatKick } from "@/components/chat-panel";
+import { KeyboardShortcuts } from "@/components/keyboard-shortcuts";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -182,6 +183,7 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
   return (
     <SidebarProvider>
       <EscapeCloses />
+      <KeyboardShortcuts />
       <div className="flex min-h-screen sm:h-screen sm:overflow-hidden">
         <div
           data-scroll-root=""
