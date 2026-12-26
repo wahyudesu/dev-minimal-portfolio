@@ -1,10 +1,11 @@
-import react from "@vitejs/plugin-react";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import { defineConfig } from "vite";
+import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import react from "@vitejs/plugin-react";
 import { fumadocsMdx } from "fumadocs-mdx/vite";
 import { nitro } from "nitro/vite";
-import { cloudflare } from "@cloudflare/vite-plugin";
+import { defineConfig } from "vite";
+import { workPublished } from "./src/lib/features.ts";
 
 export default defineConfig({
   server: {
@@ -36,6 +37,7 @@ export default defineConfig({
       server: { build: { inlineCss: false } },
       prerender: {
         enabled: true,
+        filter: (page) => workPublished || !page.path.startsWith("/work"),
       },
     }),
     react(),

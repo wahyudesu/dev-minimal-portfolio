@@ -45,7 +45,7 @@ export const regexReplies: RegexReply[] = [
   {
     pattern: /\b(previously|dulu|sebelumnya)\b.*\bwork(?:ed)?\b/i,
     reply:
-      "Wahyu sebelumnya kerja di Perfect10.ai, AIWorkerX, dan 80& Company.",
+      "Wahyu sebelumnya kerja di AIWorkerX, PT PAL ID x PENS, Perfect10.ai, dan 80& Company.",
   },
 
   // Contact
@@ -64,7 +64,7 @@ export const regexReplies: RegexReply[] = [
   {
     pattern: /\b(project|proyek)\b/i,
     reply:
-      "Beberapa project Wahyu:\nRAG Chatbot Aktuaria & Tax Chatbot\nFastAPI Production Template\nDatabase Report Automation\nWebsite company profile\nMau tau detail project tertentu?",
+      "Beberapa project Wahyu:\nTax & Legal Document Agent (Dify)\nLLMOps & Guardrails (Langfuse, LiteLLM)\nAI Meeting Assistant (LangGraph, PGVector)\nAI Marketing Intelligence (multi-agent)\nFastAPI Production Template",
   },
   {
     pattern: /\b(fastapi)\b/i,
@@ -72,14 +72,14 @@ export const regexReplies: RegexReply[] = [
       "FastAPI Project Template — starter kit production-ready buat ML/AI services. GitHub: github.com/wahyudesu/Fastapi-AI-Production-Template (115 stars)",
   },
   {
-    pattern: /\b(rag|chatbot|aktuaria|tax)\b/i,
+    pattern: /\b(rag|chatbot|agentic)\b/i,
     reply:
-      "Wahyu punya project RAG Chatbot untuk dokumen aktuaria & pajak. Sistemnya grounded — jawaban ada sumbernya, bukan random.",
+      "Wahyu punya pengalaman RAG chatbot pakai LlamaIndex dan LangChain — termasuk upgrading ke agentic RAG yang naikin akurasi dari 50% ke 80%+.",
   },
   {
-    pattern: /\b(database)\b.*\b(report|automation)\b/i,
+    pattern: /\b(langfuse|litellm|guardrail|llmops)\b/i,
     reply:
-      "Database Report Automation — pipeline otomatis yang convert raw query jadi report terjadwal. Coming soon!",
+      "Di Insignia.ai, Wahyu ngembangin LLMOps pakai Langfuse dan empat guardrail LiteLLM — content safety, PII protection, financial safety, dan responsible AI.",
   },
   {
     pattern: /\b(open\s+source)\b|\b(contribution)\b|\b(github)\b/i,

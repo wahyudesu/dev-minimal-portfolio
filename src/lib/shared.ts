@@ -5,6 +5,8 @@ export const appName = profile.name;
 export const docsRoute = "/work";
 export const docsImageRoute = "/og/work";
 
+export { workPublished } from "./features";
+
 export const siteUrl = "https://wahyuikbal.com";
 
 export const siteDescription =

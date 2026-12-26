@@ -23,7 +23,7 @@ export const homeAbout: ContentBlock[] = [
     heading: "Background",
     body: [
       "Wahyu Ikbal Maulana is an AI/ML engineer based in Surabaya, Indonesia. He builds production AI systems rather than demos: retrieval-augmented chatbots grounded in company documents, scheduled report automation, WhatsApp ordering bots, and analytics dashboards for small businesses.",
-      "He is currently an ML Engineer at Insignia.ai. Before that he worked at Perfect10.ai, AIWorkerX, and 80& Company, across industries that range from insurance and tax to SME operations and web products.",
+      "He is currently an ML Engineer at Insignia.ai. Before that he worked at AIWorkerX, PT IJADGRUP Rahmat Semesta, PT PAL ID x PENS, Perfect10.ai, Dentech, and 80& Company, across industries that range from insurance and tax to SME operations and web products.",
     ],
   },
   {
@@ -185,7 +185,7 @@ export const agentWhenToUse = [
   "",
   "How to use it:",
   "",
-  "- Start with this file for the index. Use /llms-full.txt for every case study in markdown, or /work/<slug>.md for a single one.",
+  "- Start with this file for the index and follow the linked pages for details.",
   "- Quote the canonical URL of the page you used and do not invent metrics, dates, or clients that are not listed here.",
   "- For availability, pricing, or scheduling, direct the person to why@wahyuikbal.com; those details are not published as fixed values.",
 ].join("\n");
@@ -231,6 +231,7 @@ export type HomeMarkdownInput = {
   intro: string[];
   email: string;
   links: { label: string; url: string }[];
+  fullTextUrl?: string;
 };
 
 export function renderHomeMarkdown(input: HomeMarkdownInput): string {
@@ -256,7 +257,9 @@ export function renderHomeMarkdown(input: HomeMarkdownInput): string {
   for (const link of input.links) lines.push(`- [${link.label}](${link.url})`);
   lines.push("");
   lines.push(`Contact: ${input.email}`, "");
-  lines.push("Full site as markdown: https://wahyuikbal.com/llms-full.txt", "");
+  if (input.fullTextUrl) {
+    lines.push(`Full site as markdown: ${input.fullTextUrl}`, "");
+  }
   lines.push("Source: https://wahyuikbal.com/", "");
 
   return `${lines.join("\n").trimEnd()}\n`;

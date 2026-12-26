@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { homeFaq } from "@/data/aeo";
 import { currentCompany, profile, sections } from "@/data/portfolio";
+import { workPublished } from "@/lib/shared";
 import { source } from "@/lib/source";
 
 const baseURL =
@@ -21,13 +22,15 @@ const openai = createOpenAICompatible({
   apiKey,
 });
 
-const workSummary = source
-  .getPages()
-  .map(
-    (page) =>
-      `- ${page.data.title} (${page.data.company}): ${page.data.description ?? ""}`,
-  )
-  .join("\n");
+const workSummary = workPublished
+  ? source
+      .getPages()
+      .map(
+        (page) =>
+          `- ${page.data.title} (${page.data.company}): ${page.data.description ?? ""}`,
+      )
+      .join("\n")
+  : "";
 
 /** Reference answers from the old homepage FAQ, kept as chat knowledge only. */
 const faqKnowledge = homeFaq
@@ -44,11 +47,16 @@ const systemPrompt = [
   "",
   `Current: ${profile.currentLabel} ${currentCompany.name}`,
   "",
-  `Case studies:\n${workSummary}`,
-  "",
+  ...(workPublished
+    ? [
+        `Case studies:\n${workSummary}`,
+        "",
+        `Work section: ${sections.work.description}`,
+        "",
+      ]
+    : []),
   `Reference answers:\n${faqKnowledge}`,
   "",
-  `Work section: ${sections.work.description}`,
   `Writing: ${sections.articles.mediumUrl}`,
   "Contact: why@wahyuikbal.com",
 ].join("\n");
@@ -72,9 +80,9 @@ export const Route = createFileRoute("/api/chat")({
           }
         }
 
-        const body = (await request
-          .json()
-          .catch(() => null)) as { messages?: UIMessage[] } | null;
+        const body = (await request.json().catch(() => null)) as {
+          messages?: UIMessage[];
+        } | null;
         const tooMany = (body?.messages?.length ?? 0) > MAX_MESSAGES;
         const messages = (body?.messages ?? []).slice(-MAX_MESSAGES);
         if (messages.length === 0 || tooMany) {

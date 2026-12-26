@@ -12,7 +12,7 @@ import {
   jsonLd,
   serviceNodes,
 } from "@/lib/schema";
-import { siteUrl } from "@/lib/shared";
+import { siteUrl, workPublished } from "@/lib/shared";
 
 const path = "/pembicara-ai";
 const title =
@@ -34,12 +34,16 @@ export const Route = createFileRoute("/pembicara-ai")({
     ],
     links: [
       { rel: "canonical", href: `${siteUrl}${path}` },
-      {
-        rel: "alternate",
-        type: "text/markdown",
-        href: `${siteUrl}/llms-full.txt`,
-        title: "Full site as markdown",
-      },
+      ...(workPublished
+        ? [
+            {
+              rel: "alternate",
+              type: "text/markdown",
+              href: `${siteUrl}/llms-full.txt`,
+              title: "Full site as markdown",
+            },
+          ]
+        : []),
     ],
     scripts: jsonLd(
       breadcrumbNode([

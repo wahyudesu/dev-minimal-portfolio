@@ -49,6 +49,20 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "fixing-motion-performance": {
+      "commit": "301548b627b2415413756e85203f1cd1d47b77b4",
+      "computedHash": "f9d9c68f117fdf33701fc8b103bfefda48903aa68bef70e157ae8f455c954daa",
+      "skillPath": "skills/fixing-motion-performance/SKILL.md",
+      "source": "ibelick/skills",
+      "sourceType": "github"
+    },
+    "humanizer-indonesia": {
+      "commit": "52bd8d3e61d4bba6656865fd0df051b77332ec4f",
+      "computedHash": "1eb43f1a4ba0a7943e78d9decc08c91605386c3b067d8243c7b8e63d3d8c39ab",
+      "skillPath": "SKILL.md",
+      "source": "adhiprib/humanizer-indonesia",
+      "sourceType": "github"
+    },
     "improve-animations": {
       "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
       "computedHash": "5c33add82a79754bec0d7ee3376525e24e77b34575d5ae29d0c204f730356eab",
@@ -56,11 +70,53 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "improve-ui": {
+      "commit": "301548b627b2415413756e85203f1cd1d47b77b4",
+      "computedHash": "7f913010ca7e6b5c224d928d4f2500438d7daacebb25f00e2f4df3bed513d51d",
+      "skillPath": "skills/improve-ui/SKILL.md",
+      "source": "ibelick/skills",
+      "sourceType": "github"
+    },
     "openscreen-demo": {
       "commit": "211cfab73c777d37fb39f1400e1170b10bd1cb71",
       "computedHash": "330e7d7cb43a8bc2cf7fa17e5ecb1ccff75edffc1edb673a25191b380b797df9",
       "skillPath": "plugin/skills/openscreen-demo/SKILL.md",
       "source": "getopenscreen/openscreen",
+      "sourceType": "github"
+    },
+    "photographing-software": {
+      "commit": "301548b627b2415413756e85203f1cd1d47b77b4",
+      "computedHash": "85b404202451bd350583b5eeac72106c3f9ec221a9f4bd110c9335e25b828a2d",
+      "skillPath": "skills/photographing-software/SKILL.md",
+      "source": "ibelick/skills",
+      "sourceType": "github"
+    },
+    "transitions-dev": {
+      "commit": "fbd2aee22cc504cd8e33a604e1d05efa34719b1b",
+      "computedHash": "e305ce269cd8463d75195dcb15cb5c82258f6d462284213fd1a213532b24eb2d",
+      "skillPath": "skills/transitions-dev/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    },
+    "transitions-ds": {
+      "commit": "fbd2aee22cc504cd8e33a604e1d05efa34719b1b",
+      "computedHash": "3601981155492f62eb9fe9aa56a5591b8c18bba02850ab2f209683dfb1bf8d80",
+      "skillPath": "skills/transitions-ds/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    },
+    "transitions-polish": {
+      "commit": "fbd2aee22cc504cd8e33a604e1d05efa34719b1b",
+      "computedHash": "37a0842bfb0d9778b9a01fdd83947749476a9549addc60b31c9b8bfe2b2d9aae",
+      "skillPath": "skills/transitions-polish/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    },
+    "transitions-ui-generation": {
+      "commit": "fbd2aee22cc504cd8e33a604e1d05efa34719b1b",
+      "computedHash": "b289c2f1738174065bfd09118c5dfd4b82c0e6f6d948787c2e1576bf4a0a92fd",
+      "skillPath": "skills/transitions-ui-generation/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
       "sourceType": "github"
     }
   },

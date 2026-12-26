@@ -55,7 +55,7 @@ export function FeaturedRepos({
   contributions: CalendarDay[] | null;
 }) {
   return (
-    <div className="mb-8 sm:mb-10">
+    <div className="dark -mx-6 mb-8 rounded-2xl bg-background p-6 text-foreground sm:-mx-8 sm:mb-10 sm:p-8">
       <SectionTitle
         title="Open Source Contributions"
         more={{ label: "More on GitHub", href: "https://github.com/wahyudesu" }}

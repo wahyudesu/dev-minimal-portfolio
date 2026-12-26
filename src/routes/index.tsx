@@ -15,6 +15,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Component as HoverLink } from "@/components/ui/hover-link-animation";
 import { Separator } from "@/components/ui/separator";
 import { TextsReveal } from "@/components/ui/texts-reveal";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { currentCompany, previousCompanies, profile } from "@/data/portfolio";
 import { useReveal } from "@/hooks/use-reveal";
 import { siteDescription, siteUrl } from "@/lib/shared";
@@ -73,43 +79,69 @@ function HomePage() {
                 </p>
               </TextsReveal>
             </div>
-            <TextsReveal
-              className="mt-6 max-w-2xl space-y-5 leading-relaxed text-muted-foreground sm:mt-10 sm:space-y-7"
-              delay={600}
-            >
-              {profile.intro.map((paragraph) => (
-                <p
-                  key={paragraph.map((part) => part.text).join("")}
-                  className="t-stagger-line text-base"
-                >
-                  {paragraph.map((part) => {
-                    const href = "href" in part ? part.href : undefined;
-                    if (href?.startsWith("mailto:")) {
-                      return (
-                        <EmailHoverLink
+            <TooltipProvider delay={1000}>
+              <TextsReveal
+                className="mt-6 max-w-2xl space-y-5 leading-relaxed text-muted-foreground sm:mt-10 sm:space-y-7"
+                delay={600}
+              >
+                {profile.intro.map((paragraph) => (
+                  <p
+                    key={paragraph.map((part) => part.text).join("")}
+                    className="t-stagger-line text-base"
+                  >
+                    {paragraph.map((part) => {
+                      const href = "href" in part ? part.href : undefined;
+                      const tooltip =
+                        "tooltip" in part ? part.tooltip : undefined;
+                      if (href?.startsWith("mailto:")) {
+                        return (
+                          <EmailHoverLink
+                            key={part.text}
+                            label={part.text}
+                            href={href}
+                          />
+                        );
+                      }
+                      if (href && tooltip) {
+                        return (
+                          <Tooltip key={part.text}>
+                            <TooltipTrigger
+                              render={
+                                <HoverLink
+                                  as="a"
+                                  href={href}
+                                  highlightColor="var(--background)"
+                                  className="text-foreground"
+                                  duration={1000}
+                                >
+                                  {part.text}
+                                </HoverLink>
+                              }
+                            />
+                            <TooltipContent sideOffset={6}>
+                              {tooltip}
+                            </TooltipContent>
+                          </Tooltip>
+                        );
+                      }
+                      return href ? (
+                        <HoverLink
                           key={part.text}
-                          label={part.text}
+                          as="a"
                           href={href}
-                        />
+                          highlightColor="var(--background)"
+                          className="text-foreground"
+                        >
+                          {part.text}
+                        </HoverLink>
+                      ) : (
+                        <span key={part.text}>{part.text}</span>
                       );
-                    }
-                    return href ? (
-                      <HoverLink
-                        key={part.text}
-                        as="a"
-                        href={href}
-                        highlightColor="var(--background)"
-                        className="text-foreground"
-                      >
-                        {part.text}
-                      </HoverLink>
-                    ) : (
-                      <span key={part.text}>{part.text}</span>
-                    );
-                  })}
-                </p>
-              ))}
-            </TextsReveal>
+                    })}
+                  </p>
+                ))}
+              </TextsReveal>
+            </TooltipProvider>
             <div
               className="mt-6 flex flex-col gap-4 text-sm text-muted-foreground sm:mt-10 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
               data-reveal-load

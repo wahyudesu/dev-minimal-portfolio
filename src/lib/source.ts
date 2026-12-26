@@ -3,7 +3,7 @@ import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
 import { pageSchema } from "fumadocs-core/source/schema";
 import { defineDocs } from "fumadocs-mdx/macro";
 import { z } from "zod";
-import { docsRoute } from "./shared";
+import { docsRoute, workPublished } from "./shared";
 
 export const docs = defineDocs({
   dir: "content/docs",
@@ -31,6 +31,7 @@ export const source = loader({
 });
 
 export const docsLlms = llms(source, {
+  filter: () => workPublished,
   renderPage: async (page) => `# ${page.data.title} (${page.url})
 
 ${await page.data.getText("processed")}`,

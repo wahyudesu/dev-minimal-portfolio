@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { services } from "@/data/aeo";
 import { credentials, profile, socials, talks } from "@/data/portfolio";
 import { agentWhenToUse } from "@/lib/agent-docs";
-import { siteUrl } from "@/lib/shared";
+import { siteUrl, workPublished } from "@/lib/shared";
 import { source } from "@/lib/source";
 
 /**
@@ -10,7 +10,7 @@ import { source } from "@/lib/source";
  * one H1, a blockquote summary, then link sections.
  */
 function buildIndex() {
-  const work = source.getPages();
+  const work = workPublished ? source.getPages() : [];
   const lines: string[] = [];
 
   lines.push(`# ${profile.name} — AI/ML Engineer & AI Speaker, Surabaya`, "");
@@ -24,7 +24,9 @@ function buildIndex() {
   lines.push("- Role: AI/ML Engineer & AI Speaker");
   lines.push(`- Location: ${profile.location}`);
   lines.push("- Current: ML Engineer at Insignia.ai (https://insignia.co.id)");
-  lines.push("- Previously: Perfect10.ai, AIWorkerX, 80& Company");
+  lines.push(
+    "- Previously: AIWorkerX, PT PAL ID x PENS, Perfect10.ai, 80& Company",
+  );
   lines.push(`- Email: ${profile.email.replace(/^mailto:/, "")}`);
   for (const social of socials) {
     if (social.href) lines.push(`- ${social.label}: ${social.href}`);
@@ -56,14 +58,16 @@ function buildIndex() {
   );
   lines.push("");
 
-  lines.push("## Case studies", "");
-  for (const page of work) {
-    lines.push(
-      `- [${page.data.title}](${siteUrl}${page.url}) — ${page.data.company}: ${page.data.description ?? ""}`,
-    );
-    lines.push(`  - Markdown: ${siteUrl}${page.url}.md`);
+  if (work.length) {
+    lines.push("## Case studies", "");
+    for (const page of work) {
+      lines.push(
+        `- [${page.data.title}](${siteUrl}${page.url}) — ${page.data.company}: ${page.data.description ?? ""}`,
+      );
+      lines.push(`  - Markdown: ${siteUrl}${page.url}.md`);
+    }
+    lines.push("");
   }
-  lines.push("");
 
   lines.push("## Speaking history", "");
   for (const talk of talks) {
@@ -78,9 +82,11 @@ function buildIndex() {
   }
   lines.push("");
 
-  lines.push("## Full text", "");
-  lines.push(`- ${siteUrl}/llms-full.txt — every case study in markdown`);
-  lines.push("");
+  if (workPublished) {
+    lines.push("## Full text", "");
+    lines.push(`- ${siteUrl}/llms-full.txt — every case study in markdown`);
+    lines.push("");
+  }
 
   return lines.join("\n");
 }

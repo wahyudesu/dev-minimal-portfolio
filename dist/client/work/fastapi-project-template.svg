@@ -9,6 +9,6 @@
   <circle cx="1080" cy="120" r="240" fill="#ffffff" opacity="0.08"/>
   <circle cx="160" cy="720" r="320" fill="#000000" opacity="0.12"/>
   <text x="80" y="150" font-family="system-ui, sans-serif" font-size="32" font-weight="600" letter-spacing="8" fill="#ffffff" opacity="0.75">OPEN SOURCE</text>
-  <text x="80" y="430" font-family="system-ui, sans-serif" font-size="66" font-weight="600" letter-spacing="-1" fill="#ffffff">FastAPI Project Template</text>
+  <text x="80" y="430" font-family="system-ui, sans-serif" font-size="76" font-weight="600" letter-spacing="-1" fill="#ffffff">FastAPI Project Template</text>
   <text x="80" y="720" font-family="system-ui, sans-serif" font-size="28" fill="#ffffff" opacity="0.7">Dummy cover — replace with a real project image</text>
 </svg>

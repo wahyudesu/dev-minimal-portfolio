@@ -24,15 +24,29 @@ export const profile = {
     ],
     [
       { text: "I also lead " },
-      { text: "TechFusion", href: "https://www.instagram.com/techfusion.id" },
+      {
+        text: "TechFusion",
+        href: "https://www.instagram.com/techfusion.id",
+        tooltip: "Technology community I lead on Instagram",
+      },
       { text: " (7k+ followers) and a coding club at " },
       {
         text: "KaburAjaDulu",
         href: "https://discord.gg/kaburajadulu",
+        tooltip: "Coding club I lead on Discord",
+      },
+      { text: " (26k+ members). I'm also part of " },
+      {
+        text: "C307 PENS",
+        href: "https://c307.pens.ac.id/",
+        tooltip: "CSRG — Cyber Security Research Group PENS",
       },
       {
-        text: " (26k+ members), create content daily, and actively contribute to open source. Open to collaboration? ",
+        text: ", create content daily, and actively contribute to open source.",
       },
+    ],
+    [
+      { text: "Open to collaboration? " },
       { text: "Say hi", href: "mailto:why@wahyuikbal.com" },
     ],
   ],
@@ -254,18 +268,25 @@ export const currentCompany: Company = {
 
 export const previousCompanies: Company[] = [
   {
-    name: "Perfect10.ai",
-    url: "https://perfect10.id",
-    logo: "/brands/perfect10.webp",
-    initial: "P",
-    tint: "oklch(0.58 0.2 255)",
-  },
-  {
     name: "AIWorkerX",
     url: "https://aiworkerx.com",
     logo: "/brands/aiworkerx.webp",
     initial: "A",
     tint: "oklch(0.62 0.2 340)",
+  },
+  {
+    name: "PT PAL ID x PENS",
+    url: "https://www.pal.co.id/",
+    logo: "/brands/pt-pal.webp",
+    initial: "P",
+    tint: "oklch(0.55 0.12 200)",
+  },
+  {
+    name: "Perfect10.ai",
+    url: "https://perfect10.id",
+    logo: "/brands/perfect10.webp",
+    initial: "P",
+    tint: "oklch(0.58 0.2 255)",
   },
   {
     name: "80& Company",

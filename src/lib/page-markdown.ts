@@ -11,7 +11,7 @@ import {
   renderHomeMarkdown,
   renderPageMarkdown,
 } from "@/lib/agent-docs";
-import { siteUrl } from "@/lib/shared";
+import { siteUrl, workPublished } from "@/lib/shared";
 import { source } from "@/lib/source";
 
 function introParagraphs() {
@@ -30,13 +30,16 @@ export function homeMarkdown() {
     links: [
       { label: "AI implementation services", url: `${siteUrl}/jasa-ai` },
       { label: "AI speaker & trainer", url: `${siteUrl}/pembicara-ai` },
-      { label: "Selected work", url: `${siteUrl}/work` },
+      ...(workPublished
+        ? [{ label: "Selected work", url: `${siteUrl}/work` }]
+        : []),
       { label: "About", url: `${siteUrl}/about` },
       { label: "Contact", url: `${siteUrl}/contact` },
       { label: "Privacy", url: `${siteUrl}/privacy` },
       { label: "Site index for AI assistants", url: `${siteUrl}/llms.txt` },
       { label: "Sitemap", url: `${siteUrl}/sitemap.xml` },
     ],
+    fullTextUrl: workPublished ? `${siteUrl}/llms-full.txt` : undefined,
   });
 }
 

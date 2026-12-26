@@ -57,7 +57,12 @@
       "Shell(npx skills add getopenscreen/openscreen --skill openscreen-demo -y)",
       "Shell(curl -sSI https://wahyuikbal.com/)",
       "Shell(curl -sS -H Accept: text/markdown -D - https://wahyuikbal.com/ -o /tmp/root.md)",
-      "Shell(git status --short; echo ---; cat .commandcode/settings.json 2>/dev/null | head -40; echo ---; ls .wrangler 2>/dev/null; ls .tanstack 2>/dev/null)"
+      "Shell(git status --short; echo ---; cat .commandcode/settings.json 2>/dev/null | head -40; echo ---; ls .wrangler 2>/dev/null; ls .tanstack 2>/dev/null)",
+      "Shell(which skills 2>/dev/null; npx --no-install skills --version 2>/dev/null; ls ~/.local/share/mise/installs/node/*/bin/ 2>/dev/null | grep -i skill; ls ~/.agents/skills 2>/dev/null | head)",
+      "Shell(curl -s https://api.github.com/repos/adhiprib/humanizer-indonesia)",
+      "Shell(curl -s https://api.github.com/repos/adhiprib/humanizer-indonesia/git/trees/HEAD?recursive=1)",
+      "Shell(npx --no-install skills --help 2 >& 1)",
+      "Shell(curl -s https://raw.githubusercontent.com/adhiprib/humanizer-indonesia/HEAD/SKILL.md)"
     ],
     "deny": [],
     "defaultMode": "default"

@@ -20,7 +20,12 @@ import {
   profilePageNode,
   websiteNode,
 } from "@/lib/schema";
-import { isIndonesianRoute, siteDescription, siteUrl } from "@/lib/shared";
+import {
+  isIndonesianRoute,
+  siteDescription,
+  siteUrl,
+  workPublished,
+} from "@/lib/shared";
 import openRundeRegular from "@/styles/fonts/OpenRunde-Regular.woff2?url";
 import sourceSerif from "@/styles/fonts/source-serif-4-latin.woff2?url";
 import "@/styles/app.css";
@@ -84,12 +89,16 @@ export const Route = createRootRoute({
         type: "application/json",
         href: `${siteUrl}/.well-known/ard.json`,
       },
-      {
-        rel: "alternate",
-        type: "text/markdown",
-        href: `${siteUrl}/llms-full.txt`,
-        title: "Full site as markdown",
-      },
+      ...(workPublished
+        ? [
+            {
+              rel: "alternate",
+              type: "text/markdown",
+              href: `${siteUrl}/llms-full.txt`,
+              title: "Full site as markdown",
+            },
+          ]
+        : []),
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
       {

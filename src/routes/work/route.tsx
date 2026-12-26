@@ -1,7 +1,11 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, notFound, Outlet } from "@tanstack/react-router";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { workPublished } from "@/lib/shared";
 
 export const Route = createFileRoute("/work")({
+  beforeLoad: () => {
+    if (!workPublished) throw notFound();
+  },
   component: WorkLayout,
 });
 

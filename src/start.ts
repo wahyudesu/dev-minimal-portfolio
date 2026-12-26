@@ -19,13 +19,14 @@ import {
   speakingMarkdown,
   workIndexMarkdown,
 } from "@/lib/page-markdown";
+import { workPublished } from "@/lib/shared";
 
 const MARKDOWN_CONTENT_TYPE = "text/markdown; charset=utf-8";
 
 /** Pages that answer `Accept: text/markdown` with a markdown representation. */
 const markdownRoutes: Record<string, () => string> = {
   "/": homeMarkdown,
-  "/work": workIndexMarkdown,
+  ...(workPublished ? { "/work": workIndexMarkdown } : {}),
   "/jasa-ai": servicesMarkdown,
   "/pembicara-ai": speakingMarkdown,
   "/about": () => renderPageMarkdown(aboutPage),
@@ -96,7 +97,8 @@ const llmMiddleware = createMiddleware().server(async ({ next, request }) => {
   const url = new URL(request.url);
   const path = normalizePath(url.pathname);
   const wantsMarkdown = isMarkdownPreferred(request);
-  const isWorkDetail = workDetailPattern.test(path) && !path.endsWith(".md");
+  const isWorkDetail =
+    workPublished && workDetailPattern.test(path) && !path.endsWith(".md");
 
   if (wantsMarkdown) {
     const build = markdownRoutes[path];

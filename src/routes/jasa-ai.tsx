@@ -6,7 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { proofStats, serviceSteps, services, servicesFaq } from "@/data/aeo";
 import { profile } from "@/data/portfolio";
 import { breadcrumbNode, faqNode, jsonLd, serviceNodes } from "@/lib/schema";
-import { siteUrl } from "@/lib/shared";
+import { siteUrl, workPublished } from "@/lib/shared";
 
 const path = "/jasa-ai";
 const title = "Jasa AI Engineer Surabaya — Implementasi AI, RAG & Automation";
@@ -27,12 +27,16 @@ export const Route = createFileRoute("/jasa-ai")({
     ],
     links: [
       { rel: "canonical", href: `${siteUrl}${path}` },
-      {
-        rel: "alternate",
-        type: "text/markdown",
-        href: `${siteUrl}/llms-full.txt`,
-        title: "Full site as markdown",
-      },
+      ...(workPublished
+        ? [
+            {
+              rel: "alternate",
+              type: "text/markdown",
+              href: `${siteUrl}/llms-full.txt`,
+              title: "Full site as markdown",
+            },
+          ]
+        : []),
     ],
     scripts: jsonLd(
       breadcrumbNode([
@@ -170,15 +174,17 @@ function ServicesPage() {
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-sm">
-              <Link
-                to="/work"
-                className="inline-flex items-center gap-1.5 text-foreground underline underline-offset-4"
-              >
-                Lihat studi kasus yang sudah dikerjakan
-                <ArrowRight className="size-4" />
-              </Link>
-            </p>
+            {workPublished && (
+              <p className="mt-4 text-sm">
+                <Link
+                  to="/work"
+                  className="inline-flex items-center gap-1.5 text-foreground underline underline-offset-4"
+                >
+                  Lihat studi kasus yang sudah dikerjakan
+                  <ArrowRight className="size-4" />
+                </Link>
+              </p>
+            )}
           </section>
 
           <section aria-labelledby="faq" className="mt-12 sm:mt-16">

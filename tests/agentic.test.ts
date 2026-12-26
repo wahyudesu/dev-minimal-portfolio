@@ -88,7 +88,7 @@ test("agent guidance names concrete jobs and entry points", () => {
   assert.match(agentWhenToUse, /## When to use this site/);
   assert.match(agentWhenToUse, /RAG/);
   assert.match(agentWhenToUse, /speaker or trainer/);
-  assert.match(agentWhenToUse, /\/llms-full\.txt/);
+  assert.match(agentWhenToUse, /Start with this file for the index/);
 });
 
 test("organization node has email, postal address, and a contact point", () => {
