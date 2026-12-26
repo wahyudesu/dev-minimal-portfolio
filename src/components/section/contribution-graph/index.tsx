@@ -27,19 +27,22 @@ function toContributionDays(data: CalendarDay[] | null): ContributionDay[] {
   }));
 }
 
+/** Fixed dark-theme ramp so the commit calendar looks the same in both themes. */
+const HEATMAP_COLORS = [
+  "oklch(0.27 0 0)",
+  "#334155",
+  "#475569",
+  "#64748b",
+  "#94a3b8",
+] as const;
+
 /** Contribution grid fed by real GitHub data, falling back to the sample series. */
 export function ContributionGraph({ data }: { data: CalendarDay[] | null }) {
   return (
     <div className="mb-8">
       <GitHubCalendar
         data={toContributionDays(data)}
-        colors={[
-          "var(--heatmap-level-0, oklch(0.92 0 0))",
-          "var(--heatmap-level-1, #334155)",
-          "var(--heatmap-level-2, #64748b)",
-          "var(--heatmap-level-3, #94a3b8)",
-          "var(--heatmap-level-4, #e2e8f0)",
-        ]}
+        colors={HEATMAP_COLORS}
         showCounts={true}
         showLegend={false}
         stickers={[]}
@@ -55,7 +58,7 @@ export function FeaturedRepos({
   contributions: CalendarDay[] | null;
 }) {
   return (
-    <div className="dark -mx-6 mb-8 rounded-2xl bg-background p-6 text-foreground sm:-mx-8 sm:mb-10 sm:p-8">
+    <div className="mb-8 sm:mb-10">
       <SectionTitle
         title="Open Source Contributions"
         more={{ label: "More on GitHub", href: "https://github.com/wahyudesu" }}

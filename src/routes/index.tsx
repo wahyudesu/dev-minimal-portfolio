@@ -79,7 +79,7 @@ function HomePage() {
                 </p>
               </TextsReveal>
             </div>
-            <TooltipProvider delay={1000}>
+            <TooltipProvider delay={800}>
               <TextsReveal
                 className="mt-6 max-w-2xl space-y-5 leading-relaxed text-muted-foreground sm:mt-10 sm:space-y-7"
                 delay={600}
