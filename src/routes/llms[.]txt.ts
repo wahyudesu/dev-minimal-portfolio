@@ -24,9 +24,7 @@ function buildIndex() {
   lines.push("- Role: AI/ML Engineer & AI Speaker");
   lines.push(`- Location: ${profile.location}`);
   lines.push("- Current: ML Engineer at Insignia.ai (https://insignia.co.id)");
-  lines.push(
-    "- Previously: AIWorkerX, PT PAL ID x PENS, Perfect10.ai, 80& Company",
-  );
+  lines.push("- Previously: AIWorkerX, Perfect10.ai, 80& Company");
   lines.push(`- Email: ${profile.email.replace(/^mailto:/, "")}`);
   for (const social of socials) {
     if (social.href) lines.push(`- ${social.label}: ${social.href}`);

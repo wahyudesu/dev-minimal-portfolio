@@ -23,7 +23,7 @@ export const homeAbout: ContentBlock[] = [
     heading: "Background",
     body: [
       "Wahyu Ikbal Maulana is an AI/ML engineer based in Surabaya, Indonesia. He builds production AI systems rather than demos: retrieval-augmented chatbots grounded in company documents, scheduled report automation, WhatsApp ordering bots, and analytics dashboards for small businesses.",
-      "He is currently an ML Engineer at Insignia.ai. Before that he worked at AIWorkerX, PT IJADGRUP Rahmat Semesta, PT PAL ID x PENS, Perfect10.ai, Dentech, and 80& Company, across industries that range from insurance and tax to SME operations and web products.",
+      "He is currently an ML Engineer at Insignia.ai. Before that he worked at AIWorkerX, PT IJADGRUP Rahmat Semesta, Perfect10.ai, Dentech, and 80& Company, across industries that range from insurance and tax to SME operations and web products.",
     ],
   },
   {

@@ -45,7 +45,7 @@ export const regexReplies: RegexReply[] = [
   {
     pattern: /\b(previously|dulu|sebelumnya)\b.*\bwork(?:ed)?\b/i,
     reply:
-      "Wahyu sebelumnya kerja di AIWorkerX, PT PAL ID x PENS, Perfect10.ai, dan 80& Company.",
+      "Wahyu sebelumnya kerja di AIWorkerX, Perfect10.ai, dan 80& Company.",
   },
 
   // Contact

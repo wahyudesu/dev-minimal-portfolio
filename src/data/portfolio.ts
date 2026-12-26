@@ -275,13 +275,6 @@ export const previousCompanies: Company[] = [
     tint: "oklch(0.62 0.2 340)",
   },
   {
-    name: "PT PAL ID x PENS",
-    url: "https://www.pal.co.id/",
-    logo: "/brands/pt-pal.webp",
-    initial: "P",
-    tint: "oklch(0.55 0.12 200)",
-  },
-  {
     name: "Perfect10.ai",
     url: "https://perfect10.id",
     logo: "/brands/perfect10.webp",
