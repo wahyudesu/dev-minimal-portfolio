@@ -27,9 +27,9 @@ function toContributionDays(data: CalendarDay[] | null): ContributionDay[] {
   }));
 }
 
-/** Fixed dark-theme ramp so the commit calendar looks the same in both themes. */
+// Empty days follow the page theme; days with numbers keep the dark ramp.
 const HEATMAP_COLORS = [
-  "oklch(0.27 0 0)",
+  "var(--heatmap-level-0, oklch(0.92 0 0))",
   "#334155",
   "#475569",
   "#64748b",
