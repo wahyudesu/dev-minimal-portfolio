@@ -62,7 +62,13 @@
       "Shell(curl -s https://api.github.com/repos/adhiprib/humanizer-indonesia)",
       "Shell(curl -s https://api.github.com/repos/adhiprib/humanizer-indonesia/git/trees/HEAD?recursive=1)",
       "Shell(npx --no-install skills --help 2 >& 1)",
-      "Shell(curl -s https://raw.githubusercontent.com/adhiprib/humanizer-indonesia/HEAD/SKILL.md)"
+      "Shell(curl -s https://raw.githubusercontent.com/adhiprib/humanizer-indonesia/HEAD/SKILL.md)",
+      "Shell(ls node_modules | grep -Ei 'three|playwright|puppeteer|sharp|canvas' ; echo \"---global---\"; which playwright chromium chromium-browser google-chrome chrome 2>/dev/null; echo \"---skills---\"; ls .agents/skills .claude/skills 2>/dev/null; echo \"---devices---\"; find / -iname '*device-frames*' -maxdepth 6 2>/dev/null | head)",
+      "Shell(/home/wahyudesu/.local/bin/openscreen:*)",
+      "Shell(curl -sS --retry 20 --retry-delay 1 --retry-all-errors -o /dev/null -w '%{http_code}\\n' http://localhost:3000/)",
+      "Shell(mkdir:*)",
+      "Shell(chromium:*)",
+      "Shell(kill:*)"
     ],
     "deny": [],
     "defaultMode": "default"

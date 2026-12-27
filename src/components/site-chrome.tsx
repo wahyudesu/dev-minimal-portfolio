@@ -21,7 +21,7 @@ export function ThemeToggle() {
     <Tooltip>
       <TooltipTrigger
         render={
-          <AnimatedThemeToggler className="size-8 p-0 text-foreground hover:bg-muted" />
+          <AnimatedThemeToggler className="size-8 rounded-full bg-muted p-0 text-foreground hover:bg-muted/80" />
         }
       />
       <TooltipContent>Switch between light and dark mode</TooltipContent>

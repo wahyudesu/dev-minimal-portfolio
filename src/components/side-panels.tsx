@@ -163,11 +163,12 @@ export function HeaderPanels() {
         <TooltipTrigger
           render={
             <Button
-              variant={selected ? "secondary" : "ghost"}
+              variant="secondary"
               size="icon"
               aria-label={label}
               aria-pressed={selected}
               onClick={() => toggle(key)}
+              className={cn("rounded-full", selected && "ring-1 ring-border")}
             >
               <Icon className="size-[18px]" strokeWidth={1.8} />
             </Button>

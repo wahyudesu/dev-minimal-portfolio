@@ -21,6 +21,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "device-frames": {
+      "commit": "301548b627b2415413756e85203f1cd1d47b77b4",
+      "computedHash": "fb373ad850c221c406bd44eb1126a2cacabc8a48741f18264e7f9f8d73be1499",
+      "skillPath": "skills/device-frames/SKILL.md",
+      "source": "ibelick/skills",
+      "sourceType": "github"
+    },
     "emil-design-eng": {
       "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
       "computedHash": "e1b377ccde1d32743d1d3f7d8626629deb8055c9114d180c184697928cc66cc6",
