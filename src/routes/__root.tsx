@@ -30,7 +30,7 @@ import openRundeRegular from "@/styles/fonts/OpenRunde-Regular.woff2?url";
 import sourceSerif from "@/styles/fonts/source-serif-4-latin.woff2?url";
 import "@/styles/app.css";
 
-const title = `${profile.name} — AI Engineer & AI Speaker, Surabaya`;
+const title = `${profile.name}`;
 const ogImage = `${siteUrl}/og`;
 
 export const Route = createRootRoute({

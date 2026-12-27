@@ -26,7 +26,7 @@ import { useReveal } from "@/hooks/use-reveal";
 import { siteDescription, siteUrl } from "@/lib/shared";
 import { loadHomeData } from "@/server/portfolio";
 
-const title = "Wahyu Ikbal Maulana — AI Engineer & AI Speaker, Surabaya";
+const title = "Wahyu Ikbal Maulana";
 
 export const Route = createFileRoute("/")({
   loader: () => loadHomeData(),
