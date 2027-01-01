@@ -68,7 +68,8 @@
       "Shell(curl -sS --retry 20 --retry-delay 1 --retry-all-errors -o /dev/null -w '%{http_code}\\n' http://localhost:3000/)",
       "Shell(mkdir:*)",
       "Shell(chromium:*)",
-      "Shell(kill:*)"
+      "Shell(kill:*)",
+      "Shell(curl -sL https://c307.pens.ac.id/news/0c5b3009-4482-4e78-9ff5-96071e2ff6c7)"
     ],
     "deny": [],
     "defaultMode": "default"

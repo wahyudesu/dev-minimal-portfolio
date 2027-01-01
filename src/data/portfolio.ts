@@ -198,8 +198,19 @@ export type Article = {
   readingTime?: string;
   url: string;
 };
-// Replace this list with the Medium feed once the author URL is provided.
-export const articles: Article[] = [];
+// Curated articles published outside Medium, merged into the Articles list.
+export const externalArticles: Article[] = [
+  {
+    slug: "we-self-hosted-artex-ai-on-a-server",
+    title:
+      "We Self-Hosted ARTEX AI on a Server: What It Takes to Adapt to AI Pentest Orchestrators",
+    excerpt:
+      "Catatan eksperimen self-hosting ARTEX di DGX Spark, perbandingan dengan Decepticon, Strix, dan HexStrike, temuan lapangan, serta langkah adaptasi bagi defender.",
+    date: "Dec 30, 2026",
+    readingTime: "9 min read",
+    url: "https://c307.pens.ac.id/news/0c5b3009-4482-4e78-9ff5-96071e2ff6c7",
+  },
+];
 
 /**
  * "Off the clock" bento gallery. Image fields stay optional until real photos

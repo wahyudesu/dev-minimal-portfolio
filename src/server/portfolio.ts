@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import type { Article } from "@/data/portfolio";
 import { getContributions } from "@/lib/github-contributions";
 import type { CalendarDay } from "@/lib/heatmap";
-import { getMediumArticles } from "@/lib/medium";
+import { getArticles } from "@/lib/medium";
 import { getSocialCounts, type SocialCounts } from "@/lib/social-data";
 
 export type HomeData = {
@@ -21,7 +21,7 @@ export const loadHomeData = createServerFn({ method: "GET" }).handler(
     if (cached && Date.now() - cached.at < TTL) return cached.data;
 
     const [articles, contributions, socialCounts] = await Promise.all([
-      getMediumArticles(),
+      getArticles(),
       getContributions(),
       getSocialCounts(),
     ]);

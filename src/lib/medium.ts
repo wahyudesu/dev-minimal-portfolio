@@ -1,4 +1,4 @@
-import type { Article } from "@/data/portfolio";
+import { type Article, externalArticles } from "@/data/portfolio";
 
 const FEED_URL = "https://medium.com/feed/@wahyuikbal";
 
@@ -90,6 +90,17 @@ function slugOf(link: string) {
   return path.split("/").filter(Boolean).at(-1) ?? link;
 }
 
+const MAX_ARTICLES = 5;
+
+function byNewest(a: Article, b: Article) {
+  return Date.parse(b.date) - Date.parse(a.date);
+}
+
+/** Merge the Medium feed with curated external articles, newest first. */
+export function mergeArticles(medium: Article[]): Article[] {
+  return [...medium, ...externalArticles].sort(byNewest).slice(0, MAX_ARTICLES);
+}
+
 export function parseMediumFeed(xml: string): Article[] {
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
     .slice(0, 5)
@@ -125,7 +136,7 @@ async function fetchMediumArticles(): Promise<Article[]> {
   }
 }
 
-export async function getMediumArticles(): Promise<Article[]> {
+export async function getArticles(): Promise<Article[]> {
   const cache = edgeCache();
 
   if (cache) {
@@ -134,7 +145,7 @@ export async function getMediumArticles(): Promise<Article[]> {
       if (hit) {
         const cachedAt = Number(hit.headers.get("x-cached-at") ?? 0);
         if (Date.now() - cachedAt < CACHE_TTL_MS) {
-          return (await hit.json()) as Article[];
+          return mergeArticles((await hit.json()) as Article[]);
         }
         await cache.delete(CACHE_KEY);
       }
@@ -143,13 +154,13 @@ export async function getMediumArticles(): Promise<Article[]> {
     }
   }
 
-  const articles = await fetchMediumArticles();
+  const medium = await fetchMediumArticles();
 
-  if (cache && articles.length > 0) {
+  if (cache && medium.length > 0) {
     try {
       await cache.put(
         CACHE_KEY,
-        new Response(JSON.stringify(articles), {
+        new Response(JSON.stringify(medium), {
           headers: {
             "content-type": "application/json",
             "cache-control": `public, max-age=${CACHE_TTL_SECONDS}`,
@@ -162,5 +173,5 @@ export async function getMediumArticles(): Promise<Article[]> {
     }
   }
 
-  return articles;
+  return mergeArticles(medium);
 }
